@@ -1,0 +1,1 @@
+[ ] Strings ending with `_MSG_ID` should be read as an UINT and not a String !!
