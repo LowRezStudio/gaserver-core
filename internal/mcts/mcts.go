@@ -133,6 +133,7 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 			entries = append(entries, entry)
 		}
 		return entries, nil
+	// TODO: WTF? fix this dataset bs
 	case 6: // DataSet type
 		fieldId := uint16(0)
 		if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
@@ -144,47 +145,48 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 			Field:  field,
 		}
 
-		rowSet := RowSet{}
-		var rowCount16 uint16
-		var rowCount32 uint32
-		if err := binary.Read(reader, binary.LittleEndian, &rowCount16); err != nil {
+		var rowSetCount uint32
+		var rowSetCount16 uint16
+		var rowSetCount32 uint32
+		if err := binary.Read(reader, binary.LittleEndian, &rowSetCount16); err != nil {
 			return nil, fmt.Errorf("failed to read row count: %w", err)
 		}
 
-		if rowCount16 == 0xFFFF {
-			if err := binary.Read(reader, binary.LittleEndian, &rowCount32); err != nil {
+		if rowSetCount16 == 0xFFFF {
+			if err := binary.Read(reader, binary.LittleEndian, &rowSetCount32); err != nil {
 				return nil, fmt.Errorf("failed to read row count: %w", err)
 			}
 
-			rowSet.RowCount = rowCount32
+			rowSetCount = rowSetCount32
 		} else {
-			rowSet.RowCount = uint32(rowCount16)
+			rowSetCount = uint32(rowSetCount16)
 		}
 
-		for len(rowSet.Rows) < int(rowSet.RowCount) {
-			var rows []Row
+		rowSets := []RowSet{}
+		for len(rowSets) < int(rowSetCount) {
 			var entryCount uint16
 			if err := binary.Read(reader, binary.LittleEndian, &entryCount); err != nil {
-				return nil, fmt.Errorf("failed to read entry count: %w", err)
+				return nil, fmt.Errorf("failed to read row count: %w", err)
 			}
+
+			_entries := []Entry{}
 
 			i := 0
 			for i < int(entryCount) {
-				_entries, err := UnmarshalEntry(reader)
+				__entries, err := UnmarshalEntry(reader)
 				if err != nil {
-					return nil, fmt.Errorf("failed to unmarshal entry: %w", err)
+					return nil, err
 				}
 
-				rows = append(rows, Row{
-					EntryCount: entryCount,
-					Entries:    _entries,
-				})
+				i += len(__entries)
 
-				i += len(_entries)
+				_entries = append(_entries, __entries...)
 			}
-			rowSet.Rows = append(rowSet.Rows, rows...)
+
+			rowSets = append(rowSets, RowSet{RowCount: uint32(rowSetCount), Rows: []Row{{EntryCount: entryCount, Entries: _entries}}})
 		}
-		entry.RowData = append(entry.RowData, rowSet)
+
+		entry.RowData = rowSets
 		entries = append(entries, entry)
 		return entries, nil
 	case 7: // GUID Type
