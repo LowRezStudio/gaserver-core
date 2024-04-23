@@ -12,12 +12,12 @@ import (
 )
 
 type Entry struct {
-	Header    uint16
-	Field     Field
-	UTF32     bool
-	Data      any
-	GroupData []Entry
-	RowSets   []RowSet
+	Header       uint16
+	Field        Field
+	UTF32        bool
+	Data         any
+	GroupEntries []Entry
+	RowSets      []RowSet
 }
 
 type RowSet struct {
@@ -32,19 +32,19 @@ type Row struct {
 
 func (e *Entry) MarshalJSON() ([]byte, error) {
 	return json.Marshal(&struct {
-		Header    uint16   `json:"-"`
-		Field     Field    `json:"field,omitempty"`
-		UTF32     bool     `json:"utf32,omitempty"`
-		Data      any      `json:"data,omitempty"`
-		GroupData []Entry  `json:"group_data,omitempty"`
-		RowSets   []RowSet `json:"rowsets,omitempty"`
+		Header       uint16   `json:"-"`
+		Field        Field    `json:"field,omitempty"`
+		UTF32        bool     `json:"utf32,omitempty"`
+		Data         any      `json:"data,omitempty"`
+		GroupEntries []Entry  `json:"group_data,omitempty"`
+		RowSets      []RowSet `json:"rowsets,omitempty"`
 	}{
-		Header:    e.Header,
-		Field:     e.Field,
-		UTF32:     e.UTF32,
-		Data:      e.ReadData(),
-		GroupData: e.GroupData,
-		RowSets:   e.RowSets,
+		Header:       e.Header,
+		Field:        e.Field,
+		UTF32:        e.UTF32,
+		Data:         e.ReadData(),
+		GroupEntries: e.GroupEntries,
+		RowSets:      e.RowSets,
 	})
 }
 
@@ -179,8 +179,8 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 		}
 	default:
 		if e.Field.Type == Grouped {
-			groupSize := uint16(len(e.GroupData))
-			firstFieldType := uint16(e.GroupData[0].Field.Type)
+			groupSize := uint16(len(e.GroupEntries))
+			firstFieldType := uint16(e.GroupEntries[0].Field.Type)
 
 			switch FieldType(firstFieldType) {
 			case Byte, Unsigned:
@@ -198,13 +198,13 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 				return err
 			}
 
-			for _, entry := range e.GroupData {
+			for _, entry := range e.GroupEntries {
 				if err := binary.Write(buf, binary.LittleEndian, Fields[entry.Field.Name].Index); err != nil {
 					return fmt.Errorf("failed to write field id: %w", err)
 				}
 			}
 
-			for _, entry := range e.GroupData {
+			for _, entry := range e.GroupEntries {
 				if err := binary.Write(buf, binary.LittleEndian, entry.Data.([]byte)); err != nil {
 					return fmt.Errorf("failed to write entry data: %w", err)
 				}

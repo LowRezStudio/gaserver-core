@@ -29,7 +29,7 @@ func handleHello(conn net.Conn) error {
 				Field: mcts.Field{
 					Type: mcts.Grouped,
 				},
-				GroupData: []mcts.Entry{
+				GroupEntries: []mcts.Entry{
 					{
 						Field: mcts.Field{
 							Type: mcts.Byte,
@@ -50,7 +50,7 @@ func handleHello(conn net.Conn) error {
 				Field: mcts.Field{
 					Type: mcts.Grouped,
 				},
-				GroupData: []mcts.Entry{
+				GroupEntries: []mcts.Entry{
 					{
 						Field: mcts.Field{
 							Type: mcts.Long,
@@ -78,10 +78,45 @@ func handleHello(conn net.Conn) error {
 	packet.Data = data
 	packet.Encrypt()
 	packet.Send(conn)
-
 	return nil
 }
 
 func handlePlayerSVCUserLogin(conn net.Conn) error {
+	packet := mcts.Packet{
+		Encrypted:    0x01,
+		FunctionName: "PLAYER_SVC_USER_LOGIN_STATUS",
+		Entries: []mcts.Entry{
+			{
+				Field: mcts.Field{
+					Type: mcts.Grouped,
+				},
+				GroupEntries: []mcts.Entry{
+					{
+						Field: mcts.Field{
+							Type: mcts.Int,
+							Name: "MSG_ID",
+						},
+						Data: []byte{0x15, 0x5A, 0x9D, 0x3B},
+					},
+					{
+						Field: mcts.Field{
+							Type: mcts.Int,
+							Name: "CONNECTION_HANDLE",
+						},
+						Data: []byte{0x12, 0x95, 0x0B, 0x00},
+					},
+				},
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		return err
+	}
+
+	packet.Data = data
+	packet.Encrypt()
+	packet.Send(conn)
 	return nil
 }

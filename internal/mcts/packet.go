@@ -2,12 +2,12 @@ package mcts
 
 import (
 	"bytes"
+	"crypto/cipher"
 	"encoding/binary"
 	"errors"
 	"fmt"
 	"net"
 
-	"golang.org/x/crypto/salsa20"
 	"xiloe.fr/paserver/internal/utils"
 )
 
@@ -21,15 +21,17 @@ type Packet struct {
 	Entries      []Entry `json:"entries,omitempty"`
 }
 
-var EncKey, DecKey = [32]byte{}, [32]byte{}
-var EncIV, DecIV = [8]byte{}, [8]byte{}
+var Key = [32]byte{}
+var IV = [8]byte{}
+var Enc cipher.Stream
+var Dec cipher.Stream
 
 func (p *Packet) Encrypt() {
-	salsa20.XORKeyStream(p.Data, p.Data, EncIV[:], &EncKey)
+	Enc.XORKeyStream(p.Data, p.Data)
 }
 
 func (p *Packet) Decrypt() {
-	salsa20.XORKeyStream(p.Data, p.Data, DecIV[:], &DecKey)
+	Dec.XORKeyStream(p.Data, p.Data)
 }
 
 func (p *Packet) Send(conn net.Conn) error {
@@ -96,7 +98,7 @@ func (p *Packet) Marshal() ([]byte, error) {
 	// Write the entry count
 	for _, entry := range p.Entries {
 		if entry.Field.Type == Grouped {
-			p.EntryCount += uint16(len(entry.GroupData))
+			p.EntryCount += uint16(len(entry.GroupEntries))
 		} else {
 			p.EntryCount++
 		}

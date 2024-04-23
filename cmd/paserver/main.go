@@ -8,6 +8,7 @@ import (
 	"net"
 	"sync"
 
+	"github.com/davidlazar/go-crypto/salsa20"
 	"xiloe.fr/paserver/internal/mcts"
 )
 
@@ -106,12 +107,12 @@ func processPacket(packet *mcts.Packet, wg *sync.WaitGroup, conn net.Conn) {
 		}
 
 		if packet.FunctionName == "HELLO" {
-			copy(mcts.EncKey[:], packet.Entries[0].Data.([]byte))
-			copy(mcts.EncIV[:], packet.Entries[1].Data.([]byte))
-			copy(mcts.DecKey[:], packet.Entries[0].Data.([]byte))
-			copy(mcts.DecIV[:], packet.Entries[1].Data.([]byte))
+			copy(mcts.Key[:], packet.Entries[0].Data.([]byte))
+			copy(mcts.IV[:], packet.Entries[1].Data.([]byte))
+			mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:])
+			mcts.Dec = salsa20.New(&mcts.Key, mcts.IV[:])
 
-			fmt.Printf("Received HELLO packet, key: %s, iv: %s\n\n", hex.EncodeToString(mcts.EncKey[:]), hex.EncodeToString(mcts.EncIV[:]))
+			fmt.Printf("Received HELLO packet, key: %s, iv: %s\n\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
 
 			err := handleHello(conn)
 			if err != nil {
