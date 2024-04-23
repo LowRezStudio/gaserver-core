@@ -89,10 +89,6 @@ func (e *Entry) ReadData() any {
 	return nil
 }
 
-func (e *Entry) Unmarshal() error {
-	return nil
-}
-
 func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 	var entryHeader, headerType, headerParam uint16
 	entries := []Entry{}
@@ -299,11 +295,3 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 		return nil, fmt.Errorf("unknown entry type %d", headerType)
 	}
 }
-
-// func readField(reader *bytes.Reader) (Field, error) {
-// 	var fieldId uint16
-// 	if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
-// 		return Field{}, fmt.Errorf("failed to read field id: %w", err)
-// 	}
-// 	return FieldIndex[fieldId], nil
-// }

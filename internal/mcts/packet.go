@@ -5,6 +5,8 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+
+	"golang.org/x/crypto/salsa20"
 )
 
 type Packet struct {
@@ -17,12 +19,15 @@ type Packet struct {
 	Entries      []Entry `json:"entries,omitempty"`
 }
 
+var EncKey, DecKey = [32]byte{}, [32]byte{}
+var EncIV, DecIV = [8]byte{}, [8]byte{}
+
 func (p *Packet) Encrypt() {
-	// TODO: Implement encryption
+	salsa20.XORKeyStream(p.Data, p.Data, EncIV[:], &EncKey)
 }
 
 func (p *Packet) Decrypt() {
-	// TODO: Implement decryption
+	salsa20.XORKeyStream(p.Data, p.Data, DecIV[:], &DecKey)
 }
 
 func (p *Packet) Unmarshal() error {

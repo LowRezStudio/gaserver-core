@@ -29,6 +29,7 @@ const (
 	Blob
 	AccountId   = 0x0209
 	CharacterId = 0x0309
+	ClanId      = 0x0409
 	PlayerId    = 0x0909
 	QueueId     = 0x0A09
 	Custom      = 0xFFFE
@@ -74,6 +75,8 @@ func (t FieldType) String() string {
 		return "AccountId"
 	case CharacterId:
 		return "CharacterId"
+	case ClanId:
+		return "ClanId"
 	case PlayerId:
 		return "PlayerId"
 	case QueueId:
