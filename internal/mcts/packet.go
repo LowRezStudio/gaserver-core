@@ -12,11 +12,11 @@ import (
 )
 
 type Packet struct {
-	Size         uint16  `json:"size,omitempty"`
-	Encrypted    uint16  `json:"encrypted,omitempty"`
+	Size         uint16  `json:"size"`
+	Encrypted    uint16  `json:"encrypted"`
 	FunctionHash uint32  `json:"-"`
-	FunctionName string  `json:"function_name,omitempty"`
-	EntryCount   uint16  `json:"entry_count,omitempty"`
+	FunctionName string  `json:"function_name"`
+	EntryCount   uint16  `json:"entry_count"`
 	Data         []byte  `json:"-"`
 	Entries      []Entry `json:"entries,omitempty"`
 }

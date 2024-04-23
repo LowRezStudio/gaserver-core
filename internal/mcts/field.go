@@ -27,13 +27,14 @@ const (
 	DataSet
 	Guid
 	Blob
-	AccountId   = 0x0209
-	CharacterId = 0x0309
-	ClanId      = 0x0409
-	PlayerId    = 0x0909
-	QueueId     = 0x0A09
-	Custom      = 0xFFFE
-	Grouped     = 0xFFFF
+	AccountId     = 0x0209
+	CharacterId   = 0x0309
+	ClanId        = 0x0409
+	MapInstanceId = 0x0709
+	PlayerId      = 0x0909
+	QueueId       = 0x0A09
+	Custom        = 0xFFFE
+	Grouped       = 0xFFFF
 )
 
 type Field struct {
@@ -77,6 +78,8 @@ func (t FieldType) String() string {
 		return "CharacterId"
 	case ClanId:
 		return "ClanId"
+	case MapInstanceId:
+		return "MapInstanceId"
 	case PlayerId:
 		return "PlayerId"
 	case QueueId:
