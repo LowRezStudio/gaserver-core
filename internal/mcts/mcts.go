@@ -73,7 +73,7 @@ func (e *Entry) ReadData() any {
 		}
 		str, _ := utils.UTF16toUTF8(e.Data.([]byte))
 		return str
-	case Byte, Unsigned, Short, Int, Long, Id, AccountId, CharacterId, PlayerId, QueueId:
+	case Byte, Unsigned, Short, Int, Long, Id, AccountId, CharacterId, ClanId, InstanceId, MatchId, PlayerId, QueueId, ServerId, TeamId:
 		switch len(e.Data.([]byte)) {
 		case 1:
 			return uint8(e.Data.([]byte)[0])
