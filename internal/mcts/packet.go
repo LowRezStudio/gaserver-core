@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"net"
 
 	"golang.org/x/crypto/salsa20"
 	"xiloe.fr/paserver/internal/utils"
@@ -29,6 +30,19 @@ func (p *Packet) Encrypt() {
 
 func (p *Packet) Decrypt() {
 	salsa20.XORKeyStream(p.Data, p.Data, DecIV[:], &DecKey)
+}
+
+func (p *Packet) Send(conn net.Conn) error {
+	packetSize := make([]byte, 2)
+	binary.LittleEndian.PutUint16(packetSize, p.Size)
+
+	p.Data = append([]byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}, p.Data...)
+
+	if _, err := conn.Write(p.Data); err != nil {
+		return fmt.Errorf("failed to send packet: %w", err)
+	}
+
+	return nil
 }
 
 func (p *Packet) Unmarshal() error {
@@ -80,7 +94,14 @@ func (p *Packet) Marshal() ([]byte, error) {
 	}
 
 	// Write the entry count
-	p.EntryCount = uint16(len(p.Entries))
+	for _, entry := range p.Entries {
+		if entry.Field.Type == Grouped {
+			p.EntryCount += uint16(len(entry.GroupData))
+		} else {
+			p.EntryCount++
+		}
+	}
+
 	if err := binary.Write(buf, binary.LittleEndian, p.EntryCount); err != nil {
 		return nil, fmt.Errorf("failed to write entry count: %w", err)
 	}
@@ -92,5 +113,6 @@ func (p *Packet) Marshal() ([]byte, error) {
 		}
 	}
 
+	p.Size = uint16(len(buf.Bytes()))
 	return buf.Bytes(), nil
 }

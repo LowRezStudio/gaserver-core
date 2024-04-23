@@ -40,7 +40,7 @@ type Field struct {
 	Header uint16
 	Type   FieldType
 	Name   string
-	Index  uint
+	Index  uint16
 }
 
 func (t FieldType) String() string {
@@ -94,7 +94,7 @@ func (f *Field) MarshalJSON() ([]byte, error) {
 		Header uint16 `json:"-"`
 		Type   string `json:"type,omitempty"`
 		Name   string `json:"name,omitempty"`
-		Index  uint   `json:"-"`
+		Index  uint16 `json:"-"`
 	}{
 		Header: f.Header,
 		Type:   f.Type.String(),
@@ -124,7 +124,7 @@ func LoadFieldsFromFile(filename string) error {
 	FieldIndex = []Field{}
 	reader := io.Reader(file)
 
-	index := uint(0)
+	index := uint16(0)
 	for {
 		var fieldHeader, fieldType uint16
 		var fieldName strings.Builder
