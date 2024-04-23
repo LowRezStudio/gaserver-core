@@ -17,7 +17,7 @@ type Entry struct {
 	UTF32     bool
 	Data      []byte
 	GroupData []byte
-	RowData   []RowSet
+	RowSets   []RowSet
 }
 
 type RowSet struct {
@@ -37,14 +37,14 @@ func (e *Entry) MarshalJSON() ([]byte, error) {
 		UTF32     bool     `json:"utf32,omitempty"`
 		Data      any      `json:"data,omitempty"`
 		GroupData []byte   `json:"group_data,omitempty"`
-		RowData   []RowSet `json:"row_data,omitempty"`
+		RowSets   []RowSet `json:"rowsets,omitempty"`
 	}{
 		Header:    e.Header,
 		Field:     e.Field,
 		UTF32:     e.UTF32,
 		Data:      e.ReadData(),
 		GroupData: e.GroupData,
-		RowData:   e.RowData,
+		RowSets:   e.RowSets,
 	})
 }
 
@@ -145,48 +145,55 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 			Field:  field,
 		}
 
-		var rowSetCount uint32
-		var rowSetCount16 uint16
-		var rowSetCount32 uint32
-		if err := binary.Read(reader, binary.LittleEndian, &rowSetCount16); err != nil {
+		var rowCount uint32
+		var rowCount16 uint16
+		var rowCount32 uint32
+		if err := binary.Read(reader, binary.LittleEndian, &rowCount16); err != nil {
 			return nil, fmt.Errorf("failed to read row count: %w", err)
 		}
 
-		if rowSetCount16 == 0xFFFF {
-			if err := binary.Read(reader, binary.LittleEndian, &rowSetCount32); err != nil {
+		if rowCount16 == 0xFFFF {
+			if err := binary.Read(reader, binary.LittleEndian, &rowCount32); err != nil {
 				return nil, fmt.Errorf("failed to read row count: %w", err)
 			}
 
-			rowSetCount = rowSetCount32
+			rowCount = rowCount32
 		} else {
-			rowSetCount = uint32(rowSetCount16)
+			rowCount = uint32(rowCount16)
 		}
 
-		rowSets := []RowSet{}
-		for len(rowSets) < int(rowSetCount) {
+		rows := []Row{}
+		for len(rows) < int(rowCount) {
 			var entryCount uint16
 			if err := binary.Read(reader, binary.LittleEndian, &entryCount); err != nil {
 				return nil, fmt.Errorf("failed to read row count: %w", err)
 			}
 
-			_entries := []Entry{}
+			rowEntries := []Entry{}
 
 			i := 0
 			for i < int(entryCount) {
-				__entries, err := UnmarshalEntry(reader)
+				_rowEntries, err := UnmarshalEntry(reader)
 				if err != nil {
 					return nil, err
 				}
 
-				i += len(__entries)
+				i += len(_rowEntries)
 
-				_entries = append(_entries, __entries...)
+				rowEntries = append(rowEntries, _rowEntries...)
 			}
 
-			rowSets = append(rowSets, RowSet{RowCount: uint32(rowSetCount), Rows: []Row{{EntryCount: entryCount, Entries: _entries}}})
+			rows = append(rows, Row{
+				EntryCount: entryCount,
+				Entries:    rowEntries,
+			})
 		}
 
-		entry.RowData = rowSets
+		entry.RowSets = append(entry.RowSets, RowSet{
+			RowCount: rowCount,
+			Rows:     rows,
+		})
+
 		entries = append(entries, entry)
 		return entries, nil
 	case 7: // GUID Type
@@ -288,9 +295,9 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 		entry.Data = str
 		entries = append(entries, entry)
 		return entries, nil
+	default:
+		return nil, fmt.Errorf("unknown entry type %d", headerType)
 	}
-
-	return entries, nil
 }
 
 // func readField(reader *bytes.Reader) (Field, error) {
