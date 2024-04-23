@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"golang.org/x/crypto/salsa20"
+	"xiloe.fr/paserver/internal/utils"
 )
 
 type Packet struct {
@@ -14,7 +15,7 @@ type Packet struct {
 	Encrypted    uint16  `json:"encrypted,omitempty"`
 	FunctionHash uint32  `json:"-"`
 	FunctionName string  `json:"function_name,omitempty"`
-	FieldCount   uint16  `json:"field_count,omitempty"`
+	EntryCount   uint16  `json:"entry_count,omitempty"`
 	Data         []byte  `json:"-"`
 	Entries      []Entry `json:"entries,omitempty"`
 }
@@ -45,13 +46,13 @@ func (p *Packet) Unmarshal() error {
 	p.FunctionName = Functions[p.FunctionHash]
 
 	// Get the field count
-	if err := binary.Read(reader, binary.LittleEndian, &p.FieldCount); err != nil {
+	if err := binary.Read(reader, binary.LittleEndian, &p.EntryCount); err != nil {
 		return fmt.Errorf("failed to read field count: %w", err)
 	}
 
 	i := 0
 	p.Entries = []Entry{}
-	for i < int(p.FieldCount) {
+	for i < int(p.EntryCount) {
 		entries, err := UnmarshalEntry(reader)
 		if err != nil {
 			return err
@@ -62,4 +63,34 @@ func (p *Packet) Unmarshal() error {
 	}
 
 	return nil
+}
+
+func (p *Packet) Marshal() ([]byte, error) {
+	if p.FunctionName == "" {
+		return nil, errors.New("function name is empty")
+	}
+
+	buf := new(bytes.Buffer)
+	buf.WriteByte(0x00) // Add the first byte
+
+	// Write the function hash
+	p.FunctionHash = utils.FNV1_32(p.FunctionName)
+	if err := binary.Write(buf, binary.LittleEndian, p.FunctionHash); err != nil {
+		return nil, fmt.Errorf("failed to write function hash: %w", err)
+	}
+
+	// Write the entry count
+	p.EntryCount = uint16(len(p.Entries))
+	if err := binary.Write(buf, binary.LittleEndian, p.EntryCount); err != nil {
+		return nil, fmt.Errorf("failed to write entry count: %w", err)
+	}
+
+	// Write the entries
+	for _, entry := range p.Entries {
+		if err := entry.Marshal(buf); err != nil {
+			return nil, err
+		}
+	}
+
+	return buf.Bytes(), nil
 }

@@ -15,7 +15,7 @@ type Entry struct {
 	Header    uint16
 	Field     Field
 	UTF32     bool
-	Data      []byte
+	Data      any
 	GroupData []byte
 	RowSets   []RowSet
 }
@@ -51,41 +51,70 @@ func (e *Entry) MarshalJSON() ([]byte, error) {
 func (e *Entry) ReadData() any {
 	switch e.Field.Type {
 	case Double, Float:
-		if len(e.Data) < 4 { // Not sure if this is correct
+		if len(e.Data.([]byte)) < 4 { // Not sure if this is correct
 			return 0
 		}
-		if len(e.Data) == 4 {
-			return math.Float32frombits(binary.LittleEndian.Uint32(e.Data))
+		if len(e.Data.([]byte)) == 4 {
+			return math.Float32frombits(binary.LittleEndian.Uint32(e.Data.([]byte)))
 		}
-		return math.Float64frombits(binary.LittleEndian.Uint64(e.Data))
+		return math.Float64frombits(binary.LittleEndian.Uint64(e.Data.([]byte)))
 	case DateTime:
 		var low, high uint32
-		low = binary.LittleEndian.Uint32(e.Data[:4])
-		high = binary.LittleEndian.Uint32(e.Data[4:])
+		low = binary.LittleEndian.Uint32(e.Data.([]byte)[:4])
+		high = binary.LittleEndian.Uint32(e.Data.([]byte)[4:])
 		return utils.FiletimeToTime(low, high).String()
 	case Guid:
-		return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", e.Data[0:4], e.Data[4:6], e.Data[6:8], e.Data[8:10], e.Data[10:])
+		return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", e.Data.([]byte)[0:4], e.Data.([]byte)[4:6], e.Data.([]byte)[6:8], e.Data.([]byte)[8:10], e.Data.([]byte)[10:])
 	case String: // TODO: Handle UTF-32 and UTF-16
 		if e.UTF32 {
-			str, _ := utils.UTF32toUTF8(e.Data)
+			str, _ := utils.UTF32toUTF8(e.Data.([]byte))
 			return str
 		}
-		str, _ := utils.UTF16toUTF8(e.Data)
+		str, _ := utils.UTF16toUTF8(e.Data.([]byte))
 		return str
 	case Byte, Unsigned, Short, Int, Long, Id, AccountId, CharacterId, PlayerId, QueueId:
-		switch len(e.Data) {
+		switch len(e.Data.([]byte)) {
 		case 1:
-			return uint8(e.Data[0])
+			return uint8(e.Data.([]byte)[0])
 		case 2:
-			return binary.LittleEndian.Uint16(e.Data)
+			return binary.LittleEndian.Uint16(e.Data.([]byte))
 		case 4:
-			return binary.LittleEndian.Uint32(e.Data)
+			return binary.LittleEndian.Uint32(e.Data.([]byte))
 		case 8:
-			return binary.LittleEndian.Uint64(e.Data)
+			return binary.LittleEndian.Uint64(e.Data.([]byte))
 		}
 	default:
 		return e.Data
 	}
+	return nil
+}
+
+func (e *Entry) Marshal(buf *bytes.Buffer) error {
+	// switch e.Field.Type {
+	// 	case Double, Float:
+	// 		if len(e.Data) == 4 {
+	// 			if err := binary.Write(buf, binary.LittleEndian, binary.LittleEndian.Uint32(e.Data)); err != nil {
+	// 				return fmt.Errorf("failed to write float data: %w", err)
+	// 			}
+	// 		} else {
+	// 			if err := binary.Write(buf, binary.LittleEndian, binary.LittleEndian.Uint64(e.Data)); err != nil {
+	// 				return fmt.Errorf("failed to write double data: %w", err)
+	// 			}
+	// 		}
+	// 	case DateTime:
+	// 		if len(e.Data) != 8 {
+	// 			return errors.New("invalid datetime data")
+	// 		}
+
+	// 		if err := binary.Write(buf, binary.LittleEndian, binary.LittleEndian.Uint32(e.Data[:4])); err != nil {
+	// 			return fmt.Errorf("failed to write datetime low data: %w", err)
+	// 		}
+
+	// 		if err := binary.Write(buf, binary.LittleEndian, binary.LittleEndian.Uint32(e.Data[4:])); err != nil {
+	// 			return fmt.Errorf("failed to write datetime high data: %w", err)
+	// 		}
+	// }
+
 	return nil
 }
 
@@ -122,14 +151,18 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 		// TODO: Maybe use "any" type instead of byte slice
 		for _, entry := range _entries {
 			entry.Data = make([]byte, readSize[headerType])
-			if err := binary.Read(reader, binary.LittleEndian, &entry.Data); err != nil {
-				return nil, fmt.Errorf("failed to read float data: %w", err)
+			dataBytes, ok := entry.Data.([]byte)
+			if !ok {
+				return nil, errors.New("failed to convert entry data to byte slice")
 			}
+			if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
+				return nil, fmt.Errorf("failed to read entry data: %w", err)
+			}
+			entry.Data = dataBytes
 
 			entries = append(entries, entry)
 		}
 		return entries, nil
-	// TODO: WTF? fix this dataset bs
 	case 6: // DataSet type
 		fieldId := uint16(0)
 		if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
@@ -215,9 +248,14 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 		}
 
 		entry.Data = make([]byte, 16)
-		if err := binary.Read(reader, binary.LittleEndian, &entry.Data); err != nil {
+		dataBytes, ok := entry.Data.([]byte)
+		if !ok {
+			return nil, errors.New("failed to convert entry data to byte slice")
+		}
+		if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
 			return nil, fmt.Errorf("failed to read GUID data: %w", err)
 		}
+		entry.Data = dataBytes
 
 		entries = append(entries, entry)
 		return entries, nil
@@ -242,9 +280,14 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 		}
 
 		entry.Data = make([]byte, length)
-		if err := binary.Read(reader, binary.LittleEndian, &entry.Data); err != nil {
+		dataBytes, ok := entry.Data.([]byte)
+		if !ok {
+			return nil, errors.New("failed to convert entry data to byte slice")
+		}
+		if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
 			return nil, fmt.Errorf("failed to read BLOB data: %w", err)
 		}
+		entry.Data = dataBytes
 
 		entries = append(entries, entry)
 		return entries, nil
@@ -294,4 +337,8 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 	default:
 		return nil, fmt.Errorf("unknown entry type %d", headerType)
 	}
+}
+
+func makeFieldHeader(headerType, headerParam uint16) uint16 {
+	return (headerType << 12) | headerParam
 }
