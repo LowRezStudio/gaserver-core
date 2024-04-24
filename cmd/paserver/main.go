@@ -96,6 +96,11 @@ func readPacket(reader *bufio.Reader) (*mcts.Packet, error) {
 	}, nil
 }
 
+var handlers = map[string]func(mcts.Packet, net.Conn) error{
+	"HELLO":                 handleHello,
+	"PLAYER_SVC_USER_LOGIN": handlePlayerSVCUserLogin,
+}
+
 func processPacket(packet *mcts.Packet, wg *sync.WaitGroup, conn net.Conn) {
 	defer wg.Done()
 
@@ -118,11 +123,17 @@ func processPacket(packet *mcts.Packet, wg *sync.WaitGroup, conn net.Conn) {
 
 			fmt.Printf("Received HELLO packet, key: %s, iv: %s\n\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
 
-			err := handleHello(conn)
+			err := handleHello(*packet, conn)
 			if err != nil {
 				fmt.Println("Error handling HELLO packet:", err)
 				return
 			}
+		}
+
+		err = handlers[packet.FunctionName](*packet, conn)
+		if err != nil {
+			fmt.Println("Error handling packet:", err)
+			return
 		}
 	} else if packet.Encrypted == 1 {
 		// Process encrypted data
@@ -133,12 +144,10 @@ func processPacket(packet *mcts.Packet, wg *sync.WaitGroup, conn net.Conn) {
 			return
 		}
 
-		if packet.FunctionName == "PLAYER_SVC_USER_LOGIN" {
-			err := handlePlayerSVCUserLogin(conn)
-			if err != nil {
-				fmt.Println("Error handling PLAYER_SVC_USER_LOGIN packet:", err)
-				return
-			}
+		err = handlers[packet.FunctionName](*packet, conn)
+		if err != nil {
+			fmt.Println("Error handling packet:", err)
+			return
 		}
 
 		fmt.Printf("Received encrypted data:\n%s\n", hex.Dump(packet.Data))

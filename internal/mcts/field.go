@@ -47,6 +47,7 @@ type Field struct {
 	Index  uint16
 }
 
+// TODO: make this cleaner
 func (t FieldType) String() string {
 	switch t {
 	case Byte:
