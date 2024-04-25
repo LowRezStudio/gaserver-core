@@ -8,8 +8,8 @@ import (
 	"xiloe.fr/paserver/internal/mcts"
 )
 
-func handlePing(p mcts.Packet, conn net.Conn) error {
-	packet := mcts.Packet{
+func handlePing(p *mcts.Packet, conn *net.Conn) error {
+	packet := &mcts.Packet{
 		Encrypted:    0x01,
 		FunctionName: "PING",
 		Entries: []mcts.Entry{
@@ -29,14 +29,14 @@ func handlePing(p mcts.Packet, conn net.Conn) error {
 	}
 
 	packet.Data = data
-	packet.Send(conn)
+	packet.Send(*conn)
 
 	fmt.Println("Sent PING packet back to the client")
 	return nil
 }
 
-func handleHello(p mcts.Packet, conn net.Conn) error {
-	packet := mcts.Packet{
+func handleHello(p *mcts.Packet, conn *net.Conn) error {
+	packet := &mcts.Packet{
 		Encrypted:    0x01,
 		FunctionName: "HELLO",
 		Entries: []mcts.Entry{
@@ -77,39 +77,34 @@ func handleHello(p mcts.Packet, conn net.Conn) error {
 	}
 
 	packet.Data = data
-	packet.Send(conn)
+	packet.Send(*conn)
 	return nil
 }
 
-func handlePlayerSVCUserLogin(p mcts.Packet, conn net.Conn) error {
+func handlePlayerSVCUserLogin(p *mcts.Packet, conn *net.Conn) error {
 	str, err := p.Entries[0].DataSet.Rows[0].Entries[0].ReadString()
 	if err != nil {
 		return err
 	}
-	fmt.Println("Received PLAYER_SVC_USER_LOGIN packet from:", str)
+	fmt.Println("Received a login request for:", str)
 
-	err = updateLoginStatus(conn, 1000167209)
+	err = updateLoginStatus(*conn, 51918)
 	if err != nil {
 		return err
 	}
 	time.Sleep(1 * time.Second)
-	err = updateLoginStatus(conn, 1000167208)
+	err = updateLoginStatus(*conn, 224516)
 	if err != nil {
 		return err
 	}
 	time.Sleep(1 * time.Second)
-	err = updateLoginStatus(conn, 1000167219)
-	if err != nil {
-		return err
-	}
-	time.Sleep(1 * time.Second)
-	err = updateLoginStatus(conn, 1000167562)
+	err = updateLoginStatus(*conn, 1000167209)
 	if err != nil {
 		return err
 	}
 	time.Sleep(1 * time.Second)
 
-	err = playerSVCUserLoginResponse(conn)
+	err = playerSVCUserLoginResponse(*conn)
 	if err != nil {
 		return err
 	}
@@ -118,7 +113,7 @@ func handlePlayerSVCUserLogin(p mcts.Packet, conn net.Conn) error {
 }
 
 func updateLoginStatus(conn net.Conn, msgID int) error {
-	packet := mcts.Packet{
+	packet := &mcts.Packet{
 		Encrypted:    0x01,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_STATUS",
 		Entries: []mcts.Entry{
@@ -158,7 +153,7 @@ func updateLoginStatus(conn net.Conn, msgID int) error {
 }
 
 func playerSVCUserLoginResponse(conn net.Conn) error {
-	packet := mcts.Packet{
+	packet := &mcts.Packet{
 		Encrypted:    0x01,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_RESPONSE",
 		Entries: []mcts.Entry{
@@ -348,7 +343,264 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 					Type: mcts.DataSet,
 					Name: "DATA_SET_MAP_GAMES",
 				},
-				DataSet: mcts.RowSet{},
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: []mcts.Entry{
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "MAP_FILENAME",
+									},
+									Data:  "Shootingrange_P",
+									UTF32: true,
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "GAME_CLASS_NAME",
+									},
+									UTF32: true,
+									Data:  "TgGame.TgGame_Paladins_ShootingRange",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "PARAMETERS",
+									},
+									Data: "",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "CLOSE_ON_EMPTY_FLAG",
+									},
+									UTF32: true,
+									Data:  "y",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "TEAM_REQUIRED_FLAG",
+									},
+									UTF32: true,
+									Data:  "n",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Byte,
+										Name: "NON_COMBAT",
+									},
+									Data: uint8(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "TEAM_COUNT_MIN",
+									},
+									Data: uint32(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "TEAM_COUNT_MAX",
+									},
+									Data: uint32(5),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "SEASON_VALUE_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "DESC_MSG_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PLAYER_CAP_HARD",
+									},
+									Data: uint32(5),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PLAYER_CAP_SOFT",
+									},
+									Data: uint32(5),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "MAX_PLAYERS_PER_TEAM",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "MAP_TYPE",
+									},
+									Data: uint32(847),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "MAP_GAME_ID",
+									},
+									Data: uint32(1644),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "NAME_MSG_ID",
+									},
+									Data: uint32(185327),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "FRIENDLY_NAME_MSG_ID",
+									},
+									Data: uint32(185326),
+								},
+							},
+						},
+						{
+							Entries: []mcts.Entry{
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "MAP_FILENAME",
+									},
+									Data:  "Shootingrange_P",
+									UTF32: true,
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "GAME_CLASS_NAME",
+									},
+									UTF32: true,
+									Data:  "TgGame.TgGame_Paladins_ShootingRange",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "PARAMETERS",
+									},
+									Data: "",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "CLOSE_ON_EMPTY_FLAG",
+									},
+									UTF32: true,
+									Data:  "y",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "TEAM_REQUIRED_FLAG",
+									},
+									UTF32: true,
+									Data:  "n",
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Byte,
+										Name: "NON_COMBAT",
+									},
+									Data: uint8(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "TEAM_COUNT_MIN",
+									},
+									Data: uint32(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "TEAM_COUNT_MAX",
+									},
+									Data: uint32(5),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "SEASON_VALUE_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "DESC_MSG_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PLAYER_CAP_HARD",
+									},
+									Data: uint32(150),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PLAYER_CAP_SOFT",
+									},
+									Data: uint32(140),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "MAX_PLAYERS_PER_TEAM",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "MAP_TYPE",
+									},
+									Data: uint32(10100),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "MAP_GAME_ID",
+									},
+									Data: uint32(1615),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "NAME_MSG_ID",
+									},
+									Data: uint32(185329),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "FRIENDLY_NAME_MSG_ID",
+									},
+									Data: uint32(185328),
+								},
+							},
+						},
+					},
+				},
 			},
 			{
 				Field: mcts.Field{
@@ -376,7 +628,30 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 					Type: mcts.DataSet,
 					Name: "DATA_SET_JSON",
 				},
-				DataSet: mcts.RowSet{},
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: []mcts.Entry{
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "NAME",
+									},
+									Data:  "landingpanel",
+									UTF32: true,
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.String,
+										Name: "NAME",
+									},
+									UTF32: true,
+									Data:  "seasonticket",
+								},
+							},
+						},
+					},
+				},
 			},
 			{
 				Field: mcts.Field{
@@ -737,6 +1012,9 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 	}
 
 	packet.Data = data
+
+	//fmt.Println("SVC User Login Response packet:", len(packet.Data))
+
 	packet.Send(conn)
 	return nil
 }

@@ -21,17 +21,19 @@ type Packet struct {
 	Entries      []Entry `json:"entries,omitempty"`
 }
 
-var Key, DecKey = [32]byte{}, [32]byte{}
-var IV, DecIV = [8]byte{}, [8]byte{}
+var Key = [32]byte{}
+var IV = [8]byte{}
 var Enc cipher.Stream
 var Dec cipher.Stream
 
 func (p *Packet) Encrypt() {
 	Enc.XORKeyStream(p.Data, p.Data)
+	//fmt.Println("Encrypted packet:", hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Decrypt() {
 	Dec.XORKeyStream(p.Data, p.Data)
+	//fmt.Println("Decrypted packet:", hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Send(conn net.Conn) error {
@@ -49,6 +51,8 @@ func (p *Packet) Send(conn net.Conn) error {
 		return fmt.Errorf("failed to send packet: %w", err)
 	}
 
+	fmt.Println("Sent packet:", p.Size)
+
 	return nil
 }
 
@@ -56,8 +60,6 @@ func (p *Packet) Unmarshal() error {
 	if len(p.Data) < 5 {
 		return errors.New("packet data is too short")
 	}
-
-	fmt.Printf("Data: %x\n", p.Data)
 
 	reader := bytes.NewReader(p.Data)
 	zeroByte := make([]byte, 1)

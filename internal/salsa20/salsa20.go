@@ -3,7 +3,6 @@ package salsa20
 import (
 	"crypto/cipher"
 	"encoding/binary"
-	"fmt"
 
 	"golang.org/x/crypto/salsa20/salsa"
 )
@@ -16,13 +15,10 @@ type salsaCipher struct {
 	x       [BlockSize]byte
 	nx      int
 	counter uint64
-	ttype   string
 }
 
-func New(key *[32]byte, nonce []byte, ttype string) cipher.Stream {
+func New(key *[32]byte, nonce []byte) cipher.Stream {
 	c := new(salsaCipher)
-	c.ttype = ttype
-
 	if len(nonce) == 24 {
 		var subKey [32]byte
 		var hNonce [16]byte
@@ -74,8 +70,6 @@ func (c *salsaCipher) blocks(dst, src []byte) {
 	binary.LittleEndian.PutUint64(nonce[8:], c.counter)
 	salsa.XORKeyStream(dst, src, &nonce, c.key)
 	c.counter += uint64(len(src)) / 64
-
-	fmt.Println(c.ttype, " - Counter:", c.counter)
 }
 
 func xorBytes(dst, a, b []byte) int {
