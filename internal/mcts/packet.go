@@ -38,6 +38,10 @@ func (p *Packet) Send(conn net.Conn) error {
 	packetSize := make([]byte, 2)
 	binary.LittleEndian.PutUint16(packetSize, p.Size)
 
+	if p.Encrypted == 1 {
+		p.Encrypt()
+	}
+
 	p.Data = append([]byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}, p.Data...)
 
 	if _, err := conn.Write(p.Data); err != nil {

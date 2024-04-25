@@ -177,6 +177,30 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 		if err := binary.Write(buf, binary.LittleEndian, strLength); err != nil {
 			return fmt.Errorf("failed to write string length: %w", err)
 		}
+
+		if e.UTF32 {
+			switch e.Data.(type) {
+			case string:
+				utf32 := utils.UTF8toUTF32(e.Data.(string))
+				if err := binary.Write(buf, binary.LittleEndian, utf32); err != nil {
+					return fmt.Errorf("failed to write UTF-32 string: %w", err)
+				}
+			default:
+				return errors.New("data is not a string")
+			}
+
+		} else {
+			switch e.Data.(type) {
+			case string:
+				utf16, _ := utils.UTF8toUTF16(e.Data.(string))
+				if err := binary.Write(buf, binary.LittleEndian, utf16); err != nil {
+					return fmt.Errorf("failed to write UTF-16 string: %w", err)
+				}
+			default:
+				return errors.New("data is not a string")
+			}
+		}
+		return nil
 	default:
 		if e.Field.Type == Grouped {
 			groupSize := uint16(len(e.GroupEntries))
@@ -205,7 +229,7 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 			}
 
 			for _, entry := range e.GroupEntries {
-				if err := binary.Write(buf, binary.LittleEndian, entry.Data.([]byte)); err != nil {
+				if err := binary.Write(buf, binary.LittleEndian, entry.Data); err != nil {
 					return fmt.Errorf("failed to write entry data: %w", err)
 				}
 			}

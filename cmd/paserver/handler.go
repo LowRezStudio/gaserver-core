@@ -36,14 +36,14 @@ func handleHello(p mcts.Packet, conn net.Conn) error {
 							Type: mcts.Byte,
 							Name: "OPERATION",
 						},
-						Data: []byte{0x01},
+						Data: uint8(1),
 					},
 					{
 						Field: mcts.Field{
 							Type: mcts.Byte,
 							Name: "SUCCESS",
 						},
-						Data: []byte{0x01},
+						Data: uint8(1),
 					},
 				},
 			},
@@ -77,7 +77,6 @@ func handleHello(p mcts.Packet, conn net.Conn) error {
 	}
 
 	packet.Data = data
-	packet.Encrypt()
 	packet.Send(conn)
 	return nil
 }
@@ -85,6 +84,15 @@ func handleHello(p mcts.Packet, conn net.Conn) error {
 func handlePlayerSVCUserLogin(p mcts.Packet, conn net.Conn) error {
 	fmt.Println("Received PLAYER_SVC_USER_LOGIN packet from:", p.Entries[0].RowSets[0].Rows[0].Entries[0].ReadData())
 
+	err := updateLoginStatus(conn, 1000167209)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func updateLoginStatus(conn net.Conn, msgID int) error {
 	packet := mcts.Packet{
 		Encrypted:    0x01,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_STATUS",
@@ -99,7 +107,7 @@ func handlePlayerSVCUserLogin(p mcts.Packet, conn net.Conn) error {
 							Type: mcts.Int,
 							Name: "MSG_ID",
 						},
-						Data: []byte{0x61, 0x95, 0x01, 0x00},
+						Data: uint32(msgID),
 					},
 					{
 						Field: mcts.Field{
@@ -115,11 +123,11 @@ func handlePlayerSVCUserLogin(p mcts.Packet, conn net.Conn) error {
 
 	data, err := packet.Marshal()
 	if err != nil {
+		fmt.Println("Error marshalling packet:", err)
 		return err
 	}
 
 	packet.Data = data
-	packet.Encrypt()
 	packet.Send(conn)
 	return nil
 }
