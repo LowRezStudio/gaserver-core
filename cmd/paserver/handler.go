@@ -8,6 +8,33 @@ import (
 	"xiloe.fr/paserver/internal/mcts"
 )
 
+func handlePing(p mcts.Packet, conn net.Conn) error {
+	packet := mcts.Packet{
+		Encrypted:    0x01,
+		FunctionName: "PING",
+		Entries: []mcts.Entry{
+			{
+				Field: mcts.Field{
+					Type: mcts.Int,
+					Name: "START_TIME",
+				},
+				Data: uint32(time.Now().Unix()),
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		return err
+	}
+
+	packet.Data = data
+	packet.Send(conn)
+
+	fmt.Println("Sent PING packet to the client")
+	return nil
+}
+
 func handleHello(p mcts.Packet, conn net.Conn) error {
 	packet := mcts.Packet{
 		Encrypted:    0x01,

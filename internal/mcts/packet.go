@@ -57,8 +57,15 @@ func (p *Packet) Unmarshal() error {
 		return errors.New("packet data is too short")
 	}
 
+	fmt.Printf("Data: %x\n", p.Data)
+
 	reader := bytes.NewReader(p.Data)
-	reader.Seek(1, 0) // Skip the first byte
+	zeroByte := make([]byte, 1)
+	if err := binary.Read(reader, binary.LittleEndian, &zeroByte); err == nil {
+		if zeroByte[0] != 0x00 {
+			return fmt.Errorf("zero byte is not 0x00: 0x%X", zeroByte[0])
+		}
+	}
 
 	// Get the function hash
 	if err := binary.Read(reader, binary.LittleEndian, &p.FunctionHash); err != nil {
@@ -66,7 +73,7 @@ func (p *Packet) Unmarshal() error {
 	}
 	p.FunctionName = Functions[p.FunctionHash]
 	if p.FunctionName == "" {
-		p.FunctionName = "UNKNOWN (0x" + fmt.Sprintf("%X", p.FunctionHash) + ")"
+		return fmt.Errorf("unknown function hash: 0x%X", p.FunctionHash)
 	}
 
 	// Get the field count

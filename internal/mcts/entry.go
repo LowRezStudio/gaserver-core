@@ -86,9 +86,13 @@ func (e *Entry) ReadDatetime() (string, error) {
 	if e.Field.Type != DateTime {
 		return "", errors.New("field is not a datetime")
 	}
+	data, ok := e.Data.(uint64)
+	if !ok {
+		return "", fmt.Errorf("invalid data type: expected uint64, got %T", e.Data)
+	}
 
-	low := uint32(e.Data.(uint64) & 0xFFFFFFFF)
-	high := uint32(e.Data.(uint64) >> 32)
+	low := uint32(data & 0xFFFFFFFF)
+	high := uint32(data >> 32)
 	return utils.FiletimeToTime(low, high).String(), nil
 }
 
@@ -96,7 +100,11 @@ func (e *Entry) ReadGuid() (string, error) {
 	if e.Field.Type != Guid {
 		return "", errors.New("field is not a GUID")
 	}
-	return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", e.Data.([]byte)[0:4], e.Data.([]byte)[4:6], e.Data.([]byte)[6:8], e.Data.([]byte)[8:10], e.Data.([]byte)[10:]), nil
+	dataBytes, ok := e.Data.([]byte)
+	if !ok {
+		return "", fmt.Errorf("invalid data type: expected []byte, got %T", e.Data)
+	}
+	return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", dataBytes[0:4], dataBytes[4:6], dataBytes[6:8], dataBytes[8:10], dataBytes[10:]), nil
 }
 
 func (e *Entry) Marshal(buf *bytes.Buffer) error {
@@ -247,7 +255,19 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 			return nil
 		}
 
-		err := writeFieldHeader(uint16(e.Field.Type), 1, buf)
+		var fieldSize uint16
+		switch FieldType(e.Field.Type) {
+		case Byte:
+			fieldSize = 1
+		case Short:
+			fieldSize = 2
+		case Int, Float: // TODO: Check if this is correct
+			fieldSize = 3
+		case Unsigned, Long, Double, DateTime: // TODO: Check if this is correct
+			fieldSize = 4
+		}
+
+		err := writeFieldHeader(fieldSize, 1, buf)
 		if err != nil {
 			return err
 		}
