@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"unicode/utf8"
 
 	"xiloe.fr/paserver/internal/utils"
 )
@@ -159,10 +160,19 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 		}
 	case String:
 		fieldParam := uint16(4)
-		strLength := uint16(len(e.Data.([]byte)) / 2)
-		if e.UTF32 {
-			fieldParam = 3
-			strLength = uint16(len(e.Data.([]byte)) / 4)
+		var strLength uint16
+		switch e.Data.(type) {
+		case string:
+			strLength = uint16(utf8.RuneCountInString(e.Data.(string)))
+			if e.UTF32 {
+				fieldParam = 3
+			}
+		default:
+			strLength = uint16(len(e.Data.([]byte)) / 2)
+			if e.UTF32 {
+				fieldParam = 3
+				strLength = uint16(len(e.Data.([]byte)) / 4)
+			}
 		}
 
 		err := writeFieldHeader(10, fieldParam, buf)
@@ -186,7 +196,9 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 					return fmt.Errorf("failed to write UTF-32 string: %w", err)
 				}
 			default:
-				return errors.New("data is not a string")
+				if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
+					return fmt.Errorf("failed to write UTF-32 string: %w", err)
+				}
 			}
 
 		} else {
@@ -197,7 +209,9 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 					return fmt.Errorf("failed to write UTF-16 string: %w", err)
 				}
 			default:
-				return errors.New("data is not a string")
+				if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
+					return fmt.Errorf("failed to write UTF-32 string: %w", err)
+				}
 			}
 		}
 		return nil
@@ -207,13 +221,13 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 			firstFieldType := uint16(e.GroupEntries[0].Field.Type)
 
 			switch FieldType(firstFieldType) {
-			case Byte, Unsigned:
+			case Byte:
 				firstFieldType = 1
 			case Short:
 				firstFieldType = 2
 			case Int, Float: // TODO: Check if this is correct
 				firstFieldType = 3
-			case Long, Double, DateTime:
+			case Unsigned, Long, Double, DateTime: // TOFIX: Unsigned not sure ?
 				firstFieldType = 4
 			}
 
@@ -238,7 +252,7 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 		}
 	}
 
-	if err := binary.Write(buf, binary.LittleEndian, e.Data.([]byte)); err != nil {
+	if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
 		return fmt.Errorf("failed to write entry data: %w", err)
 	}
 
