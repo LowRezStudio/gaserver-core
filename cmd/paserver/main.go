@@ -10,8 +10,8 @@ import (
 	"os"
 	"sync"
 
-	"github.com/davidlazar/go-crypto/salsa20"
 	"xiloe.fr/paserver/internal/mcts"
+	"xiloe.fr/paserver/internal/salsa20"
 )
 
 const (
@@ -78,8 +78,9 @@ func handleConnection(conn net.Conn) {
 		// TODO: 0x7FE packets are split into multiple packets, need to handle this
 		// probably not on the client side, but on the server side
 
+		//skip it for now (but fr wtf are those??)
 		if packet.Encrypted == 0x0801 {
-			fmt.Printf("Received packet, size: %d, encrypted: %04X (wtf is this packet??)\n", packet.Size, packet.Encrypted)
+			//fmt.Printf("Received packet, size: %d, encrypted: %04X (wtf is this packet??)\n", packet.Size, packet.Encrypted)
 			continue
 		}
 
@@ -137,8 +138,10 @@ func processPacket(packet *mcts.Packet, wg *sync.WaitGroup, conn net.Conn) {
 			}
 			copy(mcts.Key[:], keyBytes)
 			copy(mcts.IV[:], ivBytes)
-			mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:])
-			mcts.Dec = salsa20.New(&mcts.Key, mcts.IV[:])
+			copy(mcts.DecKey[:], keyBytes)
+			copy(mcts.DecIV[:], ivBytes)
+			mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:], "Enc")
+			mcts.Dec = salsa20.New(&mcts.DecKey, mcts.DecIV[:], "Dec")
 
 			fmt.Printf("Received HELLO packet, key: %s, iv: %s\n\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
 		}
@@ -148,7 +151,7 @@ func processPacket(packet *mcts.Packet, wg *sync.WaitGroup, conn net.Conn) {
 			fmt.Println("Error handling packet:", err)
 			return
 		}
-	} else if packet.Encrypted == 0x00001 {
+	} else if packet.Encrypted == 0x0001 {
 		packet.Decrypt()
 		err := packet.Unmarshal()
 		if err != nil {

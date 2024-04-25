@@ -21,8 +21,8 @@ type Packet struct {
 	Entries      []Entry `json:"entries,omitempty"`
 }
 
-var Key = [32]byte{}
-var IV = [8]byte{}
+var Key, DecKey = [32]byte{}, [32]byte{}
+var IV, DecIV = [8]byte{}, [8]byte{}
 var Enc cipher.Stream
 var Dec cipher.Stream
 

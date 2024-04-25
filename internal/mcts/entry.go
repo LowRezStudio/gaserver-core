@@ -18,7 +18,7 @@ type Entry struct {
 	UTF32        bool    `json:"utf32,omitempty"`
 	Data         any     `json:"data,omitempty"`
 	GroupEntries []Entry `json:"group_data,omitempty"`
-	RowSet       RowSet  `json:"rows,omitempty"`
+	DataSet      RowSet  `json:"dataset,omitempty"`
 }
 
 type RowSet struct {
@@ -120,23 +120,30 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 		}
 
 		// TODO: Get the total row count
-		var rowCount = e.RowSet.RowCount
+		e.DataSet.RowCount = uint32(len(e.DataSet.Rows))
 
-		if rowCount > math.MaxUint16 {
+		if e.DataSet.RowCount == 0 {
+			if err := binary.Write(buf, binary.LittleEndian, uint16(0)); err == nil {
+				return nil
+			}
+		}
+
+		if e.DataSet.RowCount > math.MaxUint16 {
 			if err := binary.Write(buf, binary.LittleEndian, uint16(0xFFFF)); err != nil {
 				return fmt.Errorf("failed to write row count: %w", err)
 			}
 
-			if err := binary.Write(buf, binary.LittleEndian, rowCount); err != nil {
+			if err := binary.Write(buf, binary.LittleEndian, e.DataSet.RowCount); err != nil {
 				return fmt.Errorf("failed to write row count: %w", err)
 			}
 		} else {
-			if err := binary.Write(buf, binary.LittleEndian, uint16(rowCount)); err != nil {
+			if err := binary.Write(buf, binary.LittleEndian, uint16(e.DataSet.RowCount)); err != nil {
 				return fmt.Errorf("failed to write row count: %w", err)
 			}
 		}
 
-		for _, row := range e.RowSet.Rows {
+		for _, row := range e.DataSet.Rows {
+			row.EntryCount = uint16(len(row.Entries))
 			if err := binary.Write(buf, binary.LittleEndian, row.EntryCount); err != nil {
 				return fmt.Errorf("failed to write entry count: %w", err)
 			}
@@ -147,6 +154,7 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 				}
 			}
 		}
+		return nil
 	case Guid:
 		err := writeFieldHeader(7, 1, buf)
 		if err != nil {
@@ -412,7 +420,7 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 			})
 		}
 
-		entry.RowSet = RowSet{
+		entry.DataSet = RowSet{
 			RowCount: rowCount,
 			Rows:     rows,
 		}
