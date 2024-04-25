@@ -13,12 +13,12 @@ import (
 )
 
 type Entry struct {
-	Header       uint16
-	Field        Field
-	UTF32        bool
-	Data         any
-	GroupEntries []Entry
-	RowSets      []RowSet
+	Header       uint16  `json:"-"`
+	Field        Field   `json:"field,omitempty"`
+	UTF32        bool    `json:"utf32,omitempty"`
+	Data         any     `json:"data,omitempty"`
+	GroupEntries []Entry `json:"group_data,omitempty"`
+	RowSet       RowSet  `json:"rows,omitempty"`
 }
 
 type RowSet struct {
@@ -32,63 +32,71 @@ type Row struct {
 }
 
 func (e *Entry) MarshalJSON() ([]byte, error) {
-	return json.Marshal(&struct {
-		Header       uint16   `json:"-"`
-		Field        Field    `json:"field,omitempty"`
-		UTF32        bool     `json:"utf32,omitempty"`
-		Data         any      `json:"data,omitempty"`
-		GroupEntries []Entry  `json:"group_data,omitempty"`
-		RowSets      []RowSet `json:"rowsets,omitempty"`
-	}{
-		Header:       e.Header,
-		Field:        e.Field,
-		UTF32:        e.UTF32,
-		Data:         e.ReadData(),
-		GroupEntries: e.GroupEntries,
-		RowSets:      e.RowSets,
-	})
+	type Alias Entry
+	switch e.Field.Type {
+	case String:
+		str, _ := e.ReadString()
+		return json.Marshal(&struct {
+			*Alias
+			Data any `json:"data,omitempty"`
+		}{
+			Alias: (*Alias)(e),
+			Data:  str,
+		})
+	case Guid:
+		guid, _ := e.ReadGuid()
+		return json.Marshal(&struct {
+			*Alias
+			Data any `json:"data,omitempty"`
+		}{
+			Alias: (*Alias)(e),
+			Data:  guid,
+		})
+	case DateTime:
+		datetime, _ := e.ReadDatetime()
+		return json.Marshal(&struct {
+			*Alias
+			Data any `json:"data,omitempty"`
+		}{
+			Alias: (*Alias)(e),
+			Data:  datetime,
+		})
+	default:
+		return json.Marshal(&struct {
+			*Alias
+		}{
+			Alias: (*Alias)(e),
+		})
+	}
 }
 
-// TODO: Remove because of the any type
-func (e *Entry) ReadData() any {
-	switch e.Field.Type {
-	case Double, Float:
-		if len(e.Data.([]byte)) < 4 { // Not sure if this is correct
-			return 0
-		}
-		if len(e.Data.([]byte)) == 4 {
-			return math.Float32frombits(binary.LittleEndian.Uint32(e.Data.([]byte)))
-		}
-		return math.Float64frombits(binary.LittleEndian.Uint64(e.Data.([]byte)))
-	case DateTime:
-		var low, high uint32
-		low = binary.LittleEndian.Uint32(e.Data.([]byte)[:4])
-		high = binary.LittleEndian.Uint32(e.Data.([]byte)[4:])
-		return utils.FiletimeToTime(low, high).String()
-	case Guid:
-		return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", e.Data.([]byte)[0:4], e.Data.([]byte)[4:6], e.Data.([]byte)[6:8], e.Data.([]byte)[8:10], e.Data.([]byte)[10:])
-	case String: // TODO: Handle UTF-32 and UTF-16
-		if e.UTF32 {
-			str, _ := utils.UTF32toUTF8(e.Data.([]byte))
-			return str
-		}
-		str, _ := utils.UTF16toUTF8(e.Data.([]byte))
-		return str
-	case Byte, Unsigned, Short, Int, Long, Id, AccountId, CharacterId, ClanId, InstanceId, MatchId, PlayerId, QueueId, ServerId, TeamId:
-		switch len(e.Data.([]byte)) {
-		case 1:
-			return uint8(e.Data.([]byte)[0])
-		case 2:
-			return binary.LittleEndian.Uint16(e.Data.([]byte))
-		case 4:
-			return binary.LittleEndian.Uint32(e.Data.([]byte))
-		case 8:
-			return binary.LittleEndian.Uint64(e.Data.([]byte))
-		}
-	default:
-		return e.Data
+func (e *Entry) ReadString() (string, error) {
+	if e.Field.Type != String {
+		return "", errors.New("field is not a string")
 	}
-	return nil
+	if e.UTF32 {
+		str, _ := utils.UTF32toUTF8(e.Data.([]byte))
+		return str, nil
+	}
+	str, _ := utils.UTF16toUTF8(e.Data.([]byte))
+	return str, nil
+}
+
+func (e *Entry) ReadDatetime() (string, error) {
+	if e.Field.Type != DateTime {
+		return "", errors.New("field is not a datetime")
+	}
+
+	low := uint32(e.Data.(uint64) & 0xFFFFFFFF)
+	high := uint32(e.Data.(uint64) >> 32)
+	return utils.FiletimeToTime(low, high).String(), nil
+}
+
+func (e *Entry) ReadGuid() (string, error) {
+	if e.Field.Type != Guid {
+		return "", errors.New("field is not a GUID")
+	}
+	return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", e.Data.([]byte)[0:4], e.Data.([]byte)[4:6], e.Data.([]byte)[6:8], e.Data.([]byte)[8:10], e.Data.([]byte)[10:]), nil
 }
 
 func (e *Entry) Marshal(buf *bytes.Buffer) error {
@@ -104,10 +112,7 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 		}
 
 		// TODO: Get the total row count
-		var rowCount uint32
-		for _, rowSet := range e.RowSets {
-			rowCount += rowSet.RowCount
-		}
+		var rowCount = e.RowSet.RowCount
 
 		if rowCount > math.MaxUint16 {
 			if err := binary.Write(buf, binary.LittleEndian, uint16(0xFFFF)); err != nil {
@@ -123,16 +128,14 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 			}
 		}
 
-		for _, rowSet := range e.RowSets {
-			for _, row := range rowSet.Rows {
-				if err := binary.Write(buf, binary.LittleEndian, row.EntryCount); err != nil {
-					return fmt.Errorf("failed to write entry count: %w", err)
-				}
+		for _, row := range e.RowSet.Rows {
+			if err := binary.Write(buf, binary.LittleEndian, row.EntryCount); err != nil {
+				return fmt.Errorf("failed to write entry count: %w", err)
+			}
 
-				for _, entry := range row.Entries {
-					if err := entry.Marshal(buf); err != nil {
-						return err
-					}
+			for _, entry := range row.Entries {
+				if err := entry.Marshal(buf); err != nil {
+					return err
 				}
 			}
 		}
@@ -161,16 +164,17 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 	case String:
 		fieldParam := uint16(4)
 		var strLength uint16
+
+		if e.UTF32 {
+			fieldParam = 3
+		}
+
 		switch e.Data.(type) {
 		case string:
 			strLength = uint16(utf8.RuneCountInString(e.Data.(string)))
-			if e.UTF32 {
-				fieldParam = 3
-			}
 		default:
 			strLength = uint16(len(e.Data.([]byte)) / 2)
 			if e.UTF32 {
-				fieldParam = 3
 				strLength = uint16(len(e.Data.([]byte)) / 4)
 			}
 		}
@@ -188,30 +192,22 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 			return fmt.Errorf("failed to write string length: %w", err)
 		}
 
-		if e.UTF32 {
-			switch e.Data.(type) {
-			case string:
+		switch e.Data.(type) {
+		case string:
+			if e.UTF32 {
 				utf32 := utils.UTF8toUTF32(e.Data.(string))
 				if err := binary.Write(buf, binary.LittleEndian, utf32); err != nil {
 					return fmt.Errorf("failed to write UTF-32 string: %w", err)
 				}
-			default:
-				if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
-					return fmt.Errorf("failed to write UTF-32 string: %w", err)
-				}
-			}
-
-		} else {
-			switch e.Data.(type) {
-			case string:
+			} else {
 				utf16, _ := utils.UTF8toUTF16(e.Data.(string))
 				if err := binary.Write(buf, binary.LittleEndian, utf16); err != nil {
 					return fmt.Errorf("failed to write UTF-16 string: %w", err)
 				}
-			default:
-				if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
-					return fmt.Errorf("failed to write UTF-32 string: %w", err)
-				}
+			}
+		default:
+			if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
+				return fmt.Errorf("failed to write UTF-32 string: %w", err)
 			}
 		}
 		return nil
@@ -227,7 +223,7 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 				firstFieldType = 2
 			case Int, Float: // TODO: Check if this is correct
 				firstFieldType = 3
-			case Unsigned, Long, Double, DateTime: // TOFIX: Unsigned not sure ?
+			case Unsigned, Long, Double, DateTime: // TODO: Check if this is correct
 				firstFieldType = 4
 			}
 
@@ -250,12 +246,23 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 
 			return nil
 		}
+
+		err := writeFieldHeader(uint16(e.Field.Type), 1, buf)
+		if err != nil {
+			return err
+		}
+		if err := binary.Write(buf, binary.LittleEndian, Fields[e.Field.Name].Index); err != nil {
+			return fmt.Errorf("failed to write field id: %w", err)
+		}
+		if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
+			return fmt.Errorf("failed to write entry data: %w", err)
+		}
+		return nil
 	}
 
 	if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
 		return fmt.Errorf("failed to write entry data: %w", err)
 	}
-
 	return nil
 }
 
@@ -268,13 +275,6 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 	}
 	headerType = entryHeader >> 12
 	headerParam = entryHeader & 0x3F
-
-	readSize := map[uint16]int{
-		1: 1,
-		2: 2,
-		3: 4,
-		4: 8,
-	}
 
 	switch headerType {
 	case 1, 2, 3, 4: // "Grouped" types
@@ -289,18 +289,51 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 			_entries = append(_entries, Entry{Header: entryHeader, Field: field})
 		}
 
-		// TODO: use the any type for data
 		for _, entry := range _entries {
-			entry.Data = make([]byte, readSize[headerType])
-			dataBytes, ok := entry.Data.([]byte)
-			if !ok {
-				return nil, errors.New("failed to convert entry data to byte slice")
+			var err error
+			switch headerType {
+			case 1:
+				var data uint8
+				if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+					entry.Data = data
+				}
+			case 2:
+				var data uint16
+				if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+					entry.Data = data
+				}
+			case 3:
+				switch entry.Field.Type {
+				case Float, Double:
+					var data float32
+					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+						entry.Data = data
+					}
+				default:
+					var data uint32
+					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+						entry.Data = data
+					}
+				}
+			case 4:
+				switch entry.Field.Type {
+				case Float, Double:
+					var data float64
+					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+						entry.Data = data
+					}
+				default:
+					var data uint64
+					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+						entry.Data = data
+					}
+				}
+			default:
+				err = fmt.Errorf("unsupported data size %d", headerType)
 			}
-			if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
+			if err != nil {
 				return nil, fmt.Errorf("failed to read entry data: %w", err)
 			}
-			entry.Data = dataBytes
-
 			entries = append(entries, entry)
 		}
 		return entries, nil
@@ -359,10 +392,10 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 			})
 		}
 
-		entry.RowSets = append(entry.RowSets, RowSet{
+		entry.RowSet = RowSet{
 			RowCount: rowCount,
 			Rows:     rows,
-		})
+		}
 
 		entries = append(entries, entry)
 		return entries, nil

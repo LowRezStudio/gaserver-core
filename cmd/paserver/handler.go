@@ -36,17 +36,10 @@ func handleHello(p mcts.Packet, conn net.Conn) error {
 			},
 			{
 				Field: mcts.Field{
-					Type: mcts.Grouped,
+					Type: mcts.Long,
+					Name: "GAME_VERSION_RAW",
 				},
-				GroupEntries: []mcts.Entry{
-					{
-						Field: mcts.Field{
-							Type: mcts.Long,
-							Name: "GAME_VERSION_RAW",
-						},
-						Data: []byte{0x05, 0x00, 0xE6, 0x15, 0x02, 0x00, 0x07, 0x00},
-					},
-				},
+				Data: []byte{0x05, 0x00, 0xE6, 0x15, 0x02, 0x00, 0x07, 0x00},
 			},
 		},
 	}
@@ -62,14 +55,18 @@ func handleHello(p mcts.Packet, conn net.Conn) error {
 }
 
 func handlePlayerSVCUserLogin(p mcts.Packet, conn net.Conn) error {
-	fmt.Println("Received PLAYER_SVC_USER_LOGIN packet from:", p.Entries[0].RowSets[0].Rows[0].Entries[0].ReadData())
+	str, err := p.Entries[0].RowSet.Rows[0].Entries[0].ReadString()
+	if err != nil {
+		return err
+	}
+	fmt.Println("Received PLAYER_SVC_USER_LOGIN packet from:", str)
 
-	err := updateLoginStatus(conn, 1000167209)
+	err = updateLoginStatus(conn, 1000167209)
 	if err != nil {
 		return err
 	}
 
-	time.Sleep(2 * time.Second)
+	time.Sleep(1 * time.Second)
 
 	err = playerSVCUserLoginResponse(conn)
 	if err != nil {
@@ -712,7 +709,6 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 		// 				},
 		// 				Data: uint64(549755813888),
 		// 			},
-
 		// 			{
 		// 				Field: mcts.Field{
 		// 					Type: mcts.Long,
@@ -840,82 +836,82 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 	return nil
 }
 
-func datasetCurrencies() []mcts.Entry {
-	currencies := []struct {
-		CURRENCY_VALUE         uint32
-		CURRENCY_LEVEL         uint32
-		CURRENCY_TYPE_VALUE_ID uint32
-	}{
-		{
-			CURRENCY_VALUE:         0,
-			CURRENCY_LEVEL:         0,
-			CURRENCY_TYPE_VALUE_ID: 1605,
-		},
-		{
-			CURRENCY_VALUE:         2,
-			CURRENCY_LEVEL:         3,
-			CURRENCY_TYPE_VALUE_ID: 18059,
-		},
-		{
-			CURRENCY_VALUE:         979257,
-			CURRENCY_LEVEL:         979257,
-			CURRENCY_TYPE_VALUE_ID: 20517,
-		},
-		{
-			CURRENCY_VALUE:         1,
-			CURRENCY_LEVEL:         1,
-			CURRENCY_TYPE_VALUE_ID: 20526,
-		},
-	}
+// func datasetCurrencies() []mcts.Entry {
+// 	currencies := []struct {
+// 		CURRENCY_VALUE         uint32
+// 		CURRENCY_LEVEL         uint32
+// 		CURRENCY_TYPE_VALUE_ID uint32
+// 	}{
+// 		{
+// 			CURRENCY_VALUE:         0,
+// 			CURRENCY_LEVEL:         0,
+// 			CURRENCY_TYPE_VALUE_ID: 1605,
+// 		},
+// 		{
+// 			CURRENCY_VALUE:         2,
+// 			CURRENCY_LEVEL:         3,
+// 			CURRENCY_TYPE_VALUE_ID: 18059,
+// 		},
+// 		{
+// 			CURRENCY_VALUE:         979257,
+// 			CURRENCY_LEVEL:         979257,
+// 			CURRENCY_TYPE_VALUE_ID: 20517,
+// 		},
+// 		{
+// 			CURRENCY_VALUE:         1,
+// 			CURRENCY_LEVEL:         1,
+// 			CURRENCY_TYPE_VALUE_ID: 20526,
+// 		},
+// 	}
 
-	entry := []mcts.Entry{
-		{
-			Field: mcts.Field{
-				Type: mcts.DataSet,
-				Name: "DATA_SET_CURRENCY",
-			},
-			RowSets: []mcts.RowSet{
-				{
-					Rows: []mcts.Row{
-						{
-							Entries: []mcts.Entry{},
-						},
-					},
-				},
-			},
-		},
-	}
+// 	entry := []mcts.Entry{
+// 		{
+// 			Field: mcts.Field{
+// 				Type: mcts.DataSet,
+// 				Name: "DATA_SET_CURRENCY",
+// 			},
+// 			RowSets: []mcts.RowSet{
+// 				{
+// 					Rows: []mcts.Row{
+// 						{
+// 							Entries: []mcts.Entry{},
+// 						},
+// 					},
+// 				},
+// 			},
+// 		},
+// 	}
 
-	for _, currency := range currencies {
-		entry[0].RowSets[0].Rows[0].Entries = append(entry[0].RowSets[0].Rows[0].Entries, mcts.Entry{
-			Field: mcts.Field{
-				Type: mcts.Grouped,
-			},
-			GroupEntries: []mcts.Entry{
-				{
-					Field: mcts.Field{
-						Type: mcts.Int,
-						Name: "CURRENCY_VALUE",
-					},
-					Data: currency.CURRENCY_VALUE,
-				},
-				{
-					Field: mcts.Field{
-						Type: mcts.Int,
-						Name: "CURRENCY_LEVEL",
-					},
-					Data: currency.CURRENCY_LEVEL,
-				},
-				{
-					Field: mcts.Field{
-						Type: mcts.Int,
-						Name: "CURRENCY_TYPE_VALUE_ID",
-					},
-					Data: currency.CURRENCY_TYPE_VALUE_ID,
-				},
-			},
-		})
-	}
+// 	for _, currency := range currencies {
+// 		entry[0].RowSets[0].Rows[0].Entries = append(entry[0].RowSets[0].Rows[0].Entries, mcts.Entry{
+// 			Field: mcts.Field{
+// 				Type: mcts.Grouped,
+// 			},
+// 			GroupEntries: []mcts.Entry{
+// 				{
+// 					Field: mcts.Field{
+// 						Type: mcts.Int,
+// 						Name: "CURRENCY_VALUE",
+// 					},
+// 					Data: currency.CURRENCY_VALUE,
+// 				},
+// 				{
+// 					Field: mcts.Field{
+// 						Type: mcts.Int,
+// 						Name: "CURRENCY_LEVEL",
+// 					},
+// 					Data: currency.CURRENCY_LEVEL,
+// 				},
+// 				{
+// 					Field: mcts.Field{
+// 						Type: mcts.Int,
+// 						Name: "CURRENCY_TYPE_VALUE_ID",
+// 					},
+// 					Data: currency.CURRENCY_TYPE_VALUE_ID,
+// 				},
+// 			},
+// 		})
+// 	}
 
-	return entry
-}
+// 	return entry
+// }

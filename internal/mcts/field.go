@@ -40,6 +40,33 @@ const (
 	Grouped     = 0xFFFF
 )
 
+var fieldTypeToString = map[FieldType]string{
+	Byte:        "Byte",
+	Unsigned:    "Unsigned",
+	Short:       "Short",
+	Int:         "Int",
+	Float:       "Float",
+	Double:      "Double",
+	Long:        "Long",
+	Id:          "Id",
+	DateTime:    "DateTime",
+	String:      "String",
+	DataSet:     "DataSet",
+	Guid:        "Guid",
+	Blob:        "Blob",
+	AccountId:   "AccountId",
+	CharacterId: "CharacterId",
+	ClanId:      "ClanId",
+	InstanceId:  "InstanceId",
+	MatchId:     "MatchId",
+	PlayerId:    "PlayerId",
+	QueueId:     "QueueId",
+	ServerId:    "ServerId",
+	TeamId:      "TeamId",
+	Custom:      "Custom",
+	Grouped:     "Grouped",
+}
+
 type Field struct {
 	Header uint16
 	Type   FieldType
@@ -47,59 +74,21 @@ type Field struct {
 	Index  uint16
 }
 
-// TODO: make this cleaner
+var (
+	Fields     map[string]Field // Maps names to fields
+	FieldIndex []Field          // Slice for index-based access
+)
+
+var customFields = []Field{
+	{Type: Custom, Name: "KEY", Index: 3731},
+	{Type: Custom, Name: "IV", Index: 3732},
+}
+
 func (t FieldType) String() string {
-	switch t {
-	case Byte:
-		return "Byte"
-	case Unsigned:
-		return "Unsigned"
-	case Short:
-		return "Short"
-	case Int:
-		return "Int"
-	case Float:
-		return "Float"
-	case Double:
-		return "Double"
-	case Long:
-		return "Long"
-	case Id:
-		return "Id"
-	case DateTime:
-		return "DateTime"
-	case String:
-		return "String"
-	case DataSet:
-		return "DataSet"
-	case Guid:
-		return "Guid"
-	case Blob:
-		return "Blob"
-	case AccountId:
-		return "AccountId"
-	case CharacterId:
-		return "CharacterId"
-	case ClanId:
-		return "ClanId"
-	case InstanceId:
-		return "InstanceId"
-	case MatchId:
-		return "MatchId"
-	case PlayerId:
-		return "PlayerId"
-	case QueueId:
-		return "QueueId"
-	case ServerId:
-		return "ServerId"
-	case TeamId:
-		return "TeamId"
-	case Custom:
-		return "Custom"
-	case Grouped:
-		return "Grouped"
+	if str, ok := fieldTypeToString[t]; ok {
+		return str
 	}
-	return "Unknown (" + fmt.Sprintf("%d", t) + ")"
+	return "Unknown"
 }
 
 func (f *Field) MarshalJSON() ([]byte, error) {
@@ -114,16 +103,6 @@ func (f *Field) MarshalJSON() ([]byte, error) {
 		Name:   f.Name,
 		Index:  f.Index,
 	})
-}
-
-var (
-	Fields     map[string]Field // Maps names to fields
-	FieldIndex []Field          // Slice for index-based access
-)
-
-var customFields = []Field{
-	{Type: Custom, Name: "KEY", Index: 3731},
-	{Type: Custom, Name: "IV", Index: 3732},
 }
 
 func LoadFieldsFromFile(filename string) error {

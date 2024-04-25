@@ -38,10 +38,11 @@ func (p *Packet) Send(conn net.Conn) error {
 	packetSize := make([]byte, 2)
 	binary.LittleEndian.PutUint16(packetSize, p.Size)
 
-	if p.Encrypted == 1 {
+	if p.Encrypted == 0x0001 {
 		p.Encrypt()
 	}
 
+	// TODO: account for 0x0801 packet type
 	p.Data = append([]byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}, p.Data...)
 
 	if _, err := conn.Write(p.Data); err != nil {
@@ -64,6 +65,9 @@ func (p *Packet) Unmarshal() error {
 		return fmt.Errorf("failed to read function hash: %w", err)
 	}
 	p.FunctionName = Functions[p.FunctionHash]
+	if p.FunctionName == "" {
+		p.FunctionName = "UNKNOWN (0x" + fmt.Sprintf("%X", p.FunctionHash) + ")"
+	}
 
 	// Get the field count
 	if err := binary.Read(reader, binary.LittleEndian, &p.EntryCount); err != nil {
