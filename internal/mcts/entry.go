@@ -237,9 +237,11 @@ func (e *Entry) Marshal(buf *bytes.Buffer) error {
 				firstFieldType = 1
 			case Short:
 				firstFieldType = 2
-			case Int, Float: // TODO: Check if this is correct
+			case Int: // TODO: Check if this is correct
 				firstFieldType = 3
-			case Unsigned, Long, Double, DateTime: // TODO: Check if this is correct
+			case Unsigned, Long, Double, Float, DateTime: // TODO: Check if this is correct
+				firstFieldType = 4
+			default:
 				firstFieldType = 4
 			}
 

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/cipher"
 	"encoding/binary"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"net"
@@ -33,25 +34,33 @@ func (p *Packet) Encrypt() {
 
 func (p *Packet) Decrypt() {
 	Dec.XORKeyStream(p.Data, p.Data)
-	//fmt.Println("Decrypted packet:", hex.EncodeToString(p.Data))
+	fmt.Println("Decrypted packet:", hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Send(conn net.Conn) error {
-	packetSize := make([]byte, 2)
-	binary.LittleEndian.PutUint16(packetSize, p.Size)
+	// If packetSize is > 0x7FE send multiple packets
+	packetCount := float64(p.Size) / float64(0x7FE)
+	for i := 0; i < int(packetCount)+1; i++ {
+		if p.Encrypted == 0x0001 {
+			p.Encrypt()
+		}
 
-	if p.Encrypted == 0x0001 {
-		p.Encrypt()
+		if p.Size > 0x7FE {
+			p.Size -= 0x7FE
+			p.Data = p.Data[0x7FE:]
+		}
+
+		// TODO: account for 0x0801 packet type
+		packetSize := make([]byte, 2)
+		binary.LittleEndian.PutUint16(packetSize, p.Size)
+		p.Data = append([]byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}, p.Data...)
+
+		if _, err := conn.Write(p.Data); err != nil {
+			return fmt.Errorf("failed to send packet: %w", err)
+		}
+
+		fmt.Println("Sent packet:", p.Size)
 	}
-
-	// TODO: account for 0x0801 packet type
-	p.Data = append([]byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}, p.Data...)
-
-	if _, err := conn.Write(p.Data); err != nil {
-		return fmt.Errorf("failed to send packet: %w", err)
-	}
-
-	fmt.Println("Sent packet:", p.Size)
 
 	return nil
 }

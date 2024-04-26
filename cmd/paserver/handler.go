@@ -88,23 +88,29 @@ func handlePlayerSVCUserLogin(p *mcts.Packet, conn *net.Conn) error {
 	}
 	fmt.Println("Received a login request for:", str)
 
-	err = updateLoginStatus(*conn, 51918)
-	if err != nil {
-		return err
-	}
-	time.Sleep(1 * time.Second)
-	err = updateLoginStatus(*conn, 224516)
-	if err != nil {
-		return err
-	}
-	time.Sleep(1 * time.Second)
-	err = updateLoginStatus(*conn, 1000167209)
-	if err != nil {
-		return err
-	}
-	time.Sleep(1 * time.Second)
+	// TODO: skip for now
+	// err = updateLoginStatus(*conn, 51918)
+	// if err != nil {
+	// 	return err
+	// }
+	// time.Sleep(1 * time.Second)
+	// err = updateLoginStatus(*conn, 224516)
+	// if err != nil {
+	// 	return err
+	// }
+	// time.Sleep(1 * time.Second)
+	// err = updateLoginStatus(*conn, 1000167209)
+	// if err != nil {
+	// 	return err
+	// }
+	// time.Sleep(1 * time.Second)
 
 	err = playerSVCUserLoginResponse(*conn)
+	if err != nil {
+		return err
+	}
+
+	err = updateInventory(*conn)
 	if err != nil {
 		return err
 	}
@@ -249,7 +255,105 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 					Type: mcts.DataSet,
 					Name: "DATA_SET_PLAYER_INVENTORY",
 				},
-				DataSet: mcts.RowSet{},
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: []mcts.Entry{
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PLAYER_SESSION_INVENTORY_ID",
+									},
+									Data: uint32(19),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Byte,
+										Name: "IS_OWNED",
+									},
+									Data: uint8(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "LEVEL",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "INSTANCE_COUNT",
+									},
+									Data: uint32(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "REMAINING_SECONDS",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Byte,
+										Name: "IS_TRANSIENT",
+									},
+									Data: uint8(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "ITEM_SUBTYPE_VALUE_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "REF_BOT_ID",
+									},
+									Data: uint32(2277),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PRODUCTION_COST",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "ITEM_ID",
+									},
+									Data: uint32(26393),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "ITEM_TYPE_VALUE_ID",
+									},
+									Data: uint32(10230),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.CharacterId,
+										Name: "CHARACTER_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.DateTime,
+										Name: "ACQUIRE_DATETIME",
+									},
+									Data: []byte{0xC8, 0x84, 0xF9, 0x08, 0x0B, 0x92, 0xDA, 0x01},
+								},
+							},
+						},
+					},
+				},
 			},
 			{
 				Field: mcts.Field{
@@ -914,90 +1018,90 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 				},
 				Data: uint64(17201177612),
 			},
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.PlayerId,
-			// 		Name: "PLAYER_ID",
-			// 	},
-			// 	Data: uint64(39389663132),
-			// },
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.CharacterId,
-			// 		Name: "CHARACTER_ID",
-			// 	},
-			// 	Data: uint64(0),
-			// },
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.ClanId,
-			// 		Name: "CLAN_ID",
-			// 	},
-			// 	Data: uint64(0),
-			// },
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.AccountId,
-			// 		Name: "ACCOUNT_ID",
-			// 	},
-			// 	Data: uint64(9762650766),
-			// },
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.Grouped,
-			// 	},
-			// 	GroupEntries: []mcts.Entry{
-			// 		{
-			// 			Field: mcts.Field{
-			// 				Type: mcts.Byte,
-			// 				Name: "DEFAULT_SITE_FLAG",
-			// 			},
-			// 			Data: uint8(0),
-			// 		},
-			// 		{
-			// 			Field: mcts.Field{
-			// 				Type: mcts.Byte,
-			// 				Name: "USE_CLAN_AVATAR_FLAG",
-			// 			},
-			// 			Data: uint8(0),
-			// 		},
-			// 		{
-			// 			Field: mcts.Field{
-			// 				Type: mcts.Byte,
-			// 				Name: "PRIVACY_FLAG",
-			// 			},
-			// 			Data: uint8(0),
-			// 		},
-			// 	},
-			// },
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.Grouped,
-			// 	},
-			// 	GroupEntries: []mcts.Entry{
-			// 		{
-			// 			Field: mcts.Field{
-			// 				Type: mcts.Unsigned,
-			// 				Name: "GOODWILL_POINTS",
-			// 			},
-			// 			Data: uint32(0),
-			// 		},
-			// 	},
-			// },
-			// {
-			// 	Field: mcts.Field{
-			// 		Type: mcts.Grouped,
-			// 	},
-			// 	GroupEntries: []mcts.Entry{
-			// 		{
-			// 			Field: mcts.Field{
-			// 				Type: mcts.Float,
-			// 				Name: "PUNISH_POINTS",
-			// 			},
-			// 			Data: uint32(0),
-			// 		},
-			// 	},
-			// },
+			{
+				Field: mcts.Field{
+					Type: mcts.PlayerId,
+					Name: "PLAYER_ID",
+				},
+				Data: uint64(420),
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.CharacterId,
+					Name: "CHARACTER_ID",
+				},
+				Data: uint64(0),
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.ClanId,
+					Name: "CLAN_ID",
+				},
+				Data: uint64(0),
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.AccountId,
+					Name: "ACCOUNT_ID",
+				},
+				Data: uint64(69),
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.Grouped,
+				},
+				GroupEntries: []mcts.Entry{
+					{
+						Field: mcts.Field{
+							Type: mcts.Byte,
+							Name: "DEFAULT_SITE_FLAG",
+						},
+						Data: uint8(0),
+					},
+					{
+						Field: mcts.Field{
+							Type: mcts.Byte,
+							Name: "USE_CLAN_AVATAR_FLAG",
+						},
+						Data: uint8(0),
+					},
+					{
+						Field: mcts.Field{
+							Type: mcts.Byte,
+							Name: "PRIVACY_FLAG",
+						},
+						Data: uint8(0),
+					},
+				},
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.Grouped,
+				},
+				GroupEntries: []mcts.Entry{
+					{
+						Field: mcts.Field{
+							Type: mcts.Unsigned,
+							Name: "GOODWILL_POINTS",
+						},
+						Data: uint32(0),
+					},
+				},
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.Grouped,
+				},
+				GroupEntries: []mcts.Entry{
+					{
+						Field: mcts.Field{
+							Type: mcts.Float,
+							Name: "PUNISH_POINTS",
+						},
+						Data: uint32(0),
+					},
+				},
+			},
 		},
 	}
 
@@ -1015,6 +1119,137 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 
 	//fmt.Println("SVC User Login Response packet:", len(packet.Data))
 
+	packet.Send(conn)
+	return nil
+}
+
+func updateInventory(conn net.Conn) error {
+	packet := &mcts.Packet{
+		Encrypted:    0x01,
+		FunctionName: "UPDATE_INVENTORY",
+		Entries: []mcts.Entry{
+			{
+				Field: mcts.Field{
+					Type: mcts.DataSet,
+					Name: "DATA_SET_PLAYER_INVENTORY",
+				},
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: []mcts.Entry{
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PLAYER_SESSION_INVENTORY_ID",
+									},
+									Data: uint32(27),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Byte,
+										Name: "IS_OWNED",
+									},
+									Data: uint8(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "LEVEL",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "INSTANCE_COUNT",
+									},
+									Data: uint32(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "REMAINING_SECONDS",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Byte,
+										Name: "IS_TRANSIENT",
+									},
+									Data: uint8(1),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "ITEM_SUBTYPE_VALUE_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "REF_BOT_ID",
+									},
+									Data: uint32(2277),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "PRODUCTION_COST",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "ITEM_ID",
+									},
+									Data: uint32(26393),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "ITEM_TYPE_VALUE_ID",
+									},
+									Data: uint32(10230),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.CharacterId,
+										Name: "CHARACTER_ID",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.DateTime,
+										Name: "ACQUIRE_DATETIME",
+									},
+									Data: []byte{0xC8, 0x84, 0xF9, 0x08, 0x0B, 0x92, 0xDA, 0x01},
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.PlayerId,
+					Name: "PLAYER_ID",
+				},
+				Data: uint64(420),
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		fmt.Println("Error marshalling packet:", err)
+		return err
+	}
+
+	packet.Data = data
 	packet.Send(conn)
 	return nil
 }
