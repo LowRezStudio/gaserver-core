@@ -13,13 +13,13 @@ import (
 )
 
 type Packet struct {
-	Size         uint16  `json:"size"`
-	Encrypted    uint16  `json:"encrypted"`
-	FunctionHash uint32  `json:"-"`
-	FunctionName string  `json:"function_name"`
-	EntryCount   uint16  `json:"entry_count"`
-	Data         []byte  `json:"-"`
-	Entries      []Entry `json:"entries,omitempty"`
+	Size         uint16            `json:"size"`
+	Encrypted    uint16            `json:"encrypted"`
+	FunctionHash uint32            `json:"-"`
+	FunctionName string            `json:"function_name"`
+	EntryCount   uint16            `json:"entry_count"`
+	Data         []byte            `json:"-"`
+	Entries      map[string]*Entry `json:"entries,omitempty"`
 }
 
 var Key = [32]byte{}
@@ -93,7 +93,7 @@ func (p *Packet) Unmarshal() error {
 	}
 
 	i := 0
-	p.Entries = []Entry{}
+	p.Entries = map[string]*Entry{}
 	for i < int(p.EntryCount) {
 		entries, err := UnmarshalEntry(reader)
 		if err != nil {
@@ -122,21 +122,36 @@ func (p *Packet) Marshal() ([]byte, error) {
 	}
 
 	// Write the entry count
-	for _, entry := range p.Entries {
-		if entry.Field.Type == Grouped {
-			p.EntryCount += uint16(len(entry.GroupEntries))
-		} else {
-			p.EntryCount++
-		}
-	}
-
+	p.EntryCount = uint16(len(p.Entries))
 	if err := binary.Write(buf, binary.LittleEndian, p.EntryCount); err != nil {
 		return nil, fmt.Errorf("failed to write entry count: %w", err)
 	}
 
-	// Write the entries
+	// calculate the bytesize of the entries
 	for _, entry := range p.Entries {
-		if err := entry.Marshal(buf); err != nil {
+		switch entry.Value.(type) {
+		case []byte:
+			entry.ByteSize = len(entry.Value.([]byte))
+		default:
+			if isGroupable(entry.Type) {
+				if entry.Value != nil {
+					entry.ByteSize = calculateByteSize(entry.Value)
+				}
+			}
+		}
+	}
+
+	// Write the entries
+	for key, entry := range p.Entries {
+		if err := entry.Marshal(key, buf); err != nil {
+			return nil, err
+		}
+	}
+
+	// Write the groups
+	groups := GroupByByteSize(p.Entries)
+	for _, group := range groups {
+		if err := group.Marshal(buf); err != nil {
 			return nil, err
 		}
 	}

@@ -7,18 +7,15 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"math/bits"
 	"unicode/utf8"
 
 	"xiloe.fr/paserver/internal/utils"
 )
 
-type Entry struct {
-	Header       uint16  `json:"-"`
-	Field        Field   `json:"field,omitempty"`
-	UTF32        bool    `json:"utf32,omitempty"`
-	Data         any     `json:"data,omitempty"`
-	GroupEntries []Entry `json:"group_data,omitempty"`
-	DataSet      RowSet  `json:"dataset,omitempty"`
+type Row struct {
+	EntryCount uint16            `json:"-"`
+	Entries    map[string]*Entry `json:"entries,omitempty"`
 }
 
 type RowSet struct {
@@ -26,40 +23,48 @@ type RowSet struct {
 	Rows     []Row  `json:"rows,omitempty"`
 }
 
-type Row struct {
-	EntryCount uint16  `json:"-"`
-	Entries    []Entry `json:"entries,omitempty"`
+type Entry struct {
+	Type     FieldType   `json:"type"`
+	ByteSize int         `json:"-"`
+	Value    interface{} `json:"value,omitempty"`
+	DataSet  RowSet      `json:"dataset,omitempty"`
+	UTF32    bool        `json:"is_utf32,omitempty"`
+}
+
+type EntryGroup struct {
+	ByteSize int
+	Entries  map[string]Entry
 }
 
 func (e *Entry) MarshalJSON() ([]byte, error) {
 	type Alias Entry
-	switch e.Field.Type {
+	switch e.Type {
 	case String:
 		str, _ := e.ReadString()
 		return json.Marshal(&struct {
 			*Alias
-			Data any `json:"data,omitempty"`
+			Value any `json:"value,omitempty"`
 		}{
 			Alias: (*Alias)(e),
-			Data:  str,
+			Value: str,
 		})
 	case Guid:
 		guid, _ := e.ReadGuid()
 		return json.Marshal(&struct {
 			*Alias
-			Data any `json:"data,omitempty"`
+			Value any `json:"value,omitempty"`
 		}{
 			Alias: (*Alias)(e),
-			Data:  guid,
+			Value: guid,
 		})
 	case DateTime:
 		datetime, _ := e.ReadDatetime()
 		return json.Marshal(&struct {
 			*Alias
-			Data any `json:"data,omitempty"`
+			Value any `json:"value,omitempty"`
 		}{
 			Alias: (*Alias)(e),
-			Data:  datetime,
+			Value: datetime,
 		})
 	default:
 		return json.Marshal(&struct {
@@ -71,24 +76,24 @@ func (e *Entry) MarshalJSON() ([]byte, error) {
 }
 
 func (e *Entry) ReadString() (string, error) {
-	if e.Field.Type != String {
-		return "", errors.New("field is not a string")
+	if e.Type != String {
+		return "", errors.New("entry is not a string")
 	}
 	if e.UTF32 {
-		str, _ := utils.UTF32toUTF8(e.Data.([]byte))
+		str, _ := utils.UTF32toUTF8(e.Value.([]byte))
 		return str, nil
 	}
-	str, _ := utils.UTF16toUTF8(e.Data.([]byte))
+	str, _ := utils.UTF16toUTF8(e.Value.([]byte))
 	return str, nil
 }
 
 func (e *Entry) ReadDatetime() (string, error) {
-	if e.Field.Type != DateTime {
-		return "", errors.New("field is not a datetime")
+	if e.Type != DateTime {
+		return "", errors.New("entry is not a datetime")
 	}
-	data, ok := e.Data.(uint64)
+	data, ok := e.Value.(uint64)
 	if !ok {
-		return "", fmt.Errorf("invalid data type: expected uint64, got %T", e.Data)
+		return "", fmt.Errorf("invalid data type: expected uint64, got %T", e.Value)
 	}
 
 	low := uint32(data & 0xFFFFFFFF)
@@ -97,203 +102,179 @@ func (e *Entry) ReadDatetime() (string, error) {
 }
 
 func (e *Entry) ReadGuid() (string, error) {
-	if e.Field.Type != Guid {
-		return "", errors.New("field is not a GUID")
+	if e.Type != Guid {
+		return "", errors.New("entry is not a guid")
 	}
-	dataBytes, ok := e.Data.([]byte)
+	dataBytes, ok := e.Value.([]byte)
 	if !ok {
-		return "", fmt.Errorf("invalid data type: expected []byte, got %T", e.Data)
+		return "", fmt.Errorf("invalid data type: expected []byte, got %T", e.Value)
 	}
 	return fmt.Sprintf("%08X-%04X-%04X-%04X-%012X", dataBytes[0:4], dataBytes[4:6], dataBytes[6:8], dataBytes[8:10], dataBytes[10:]), nil
 }
 
-func (e *Entry) Marshal(buf *bytes.Buffer) error {
-	switch e.Field.Type {
-	case DataSet:
-		err := writeFieldHeader(6, 1, buf)
-		if err != nil {
-			return err
-		}
-
-		if err := binary.Write(buf, binary.LittleEndian, Fields[e.Field.Name].Index); err != nil {
-			return fmt.Errorf("failed to write field id: %w", err)
-		}
-
-		// TODO: Get the total row count
-		e.DataSet.RowCount = uint32(len(e.DataSet.Rows))
-
-		if e.DataSet.RowCount == 0 {
-			if err := binary.Write(buf, binary.LittleEndian, uint16(0)); err == nil {
-				return nil
+func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
+	if !isGroupable(e.Type) {
+		switch e.Type {
+		case Guid:
+			if err := writeFieldHeader(7, 1, buf); err != nil {
+				return err
 			}
-		}
-
-		if e.DataSet.RowCount > math.MaxUint16 {
-			if err := binary.Write(buf, binary.LittleEndian, uint16(0xFFFF)); err != nil {
-				return fmt.Errorf("failed to write row count: %w", err)
+			if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
+				return fmt.Errorf("failed to write guid field index: %w", err)
 			}
-
-			if err := binary.Write(buf, binary.LittleEndian, e.DataSet.RowCount); err != nil {
-				return fmt.Errorf("failed to write row count: %w", err)
+		case Blob:
+			if err := writeFieldHeader(8, 1, buf); err != nil {
+				return err
 			}
-		} else {
-			if err := binary.Write(buf, binary.LittleEndian, uint16(e.DataSet.RowCount)); err != nil {
-				return fmt.Errorf("failed to write row count: %w", err)
+			if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
+				return fmt.Errorf("failed to write blob field index: %w", err)
 			}
-		}
+		case String:
+			fieldParam := uint16(4)
+			var strLen uint16
 
-		for _, row := range e.DataSet.Rows {
-			row.EntryCount = uint16(len(row.Entries))
-			if err := binary.Write(buf, binary.LittleEndian, row.EntryCount); err != nil {
-				return fmt.Errorf("failed to write entry count: %w", err)
-			}
-
-			for _, entry := range row.Entries {
-				if err := entry.Marshal(buf); err != nil {
-					return err
-				}
-			}
-		}
-		return nil
-	case Guid:
-		err := writeFieldHeader(7, 1, buf)
-		if err != nil {
-			return err
-		}
-
-		if err := binary.Write(buf, binary.LittleEndian, Fields[e.Field.Name].Index); err != nil {
-			return fmt.Errorf("failed to write field id: %w", err)
-		}
-	case Blob:
-		err := writeFieldHeader(8, 1, buf)
-		if err != nil {
-			return err
-		}
-
-		if err := binary.Write(buf, binary.LittleEndian, Fields[e.Field.Name].Index); err != nil {
-			return fmt.Errorf("failed to write field id: %w", err)
-		}
-
-		if err := binary.Write(buf, binary.LittleEndian, int16(len(e.Data.([]byte)))); err != nil {
-			return fmt.Errorf("failed to write BLOB length: %w", err)
-		}
-	case String:
-		fieldParam := uint16(4)
-		var strLength uint16
-
-		if e.UTF32 {
-			fieldParam = 3
-		}
-
-		switch e.Data.(type) {
-		case string:
-			strLength = uint16(utf8.RuneCountInString(e.Data.(string)))
-		default:
-			strLength = uint16(len(e.Data.([]byte)) / 2)
 			if e.UTF32 {
-				strLength = uint16(len(e.Data.([]byte)) / 4)
+				fieldParam = 3
 			}
-		}
 
-		err := writeFieldHeader(10, fieldParam, buf)
-		if err != nil {
-			return err
-		}
-
-		if err := binary.Write(buf, binary.LittleEndian, Fields[e.Field.Name].Index); err != nil {
-			return fmt.Errorf("failed to write field id: %w", err)
-		}
-
-		if err := binary.Write(buf, binary.LittleEndian, strLength); err != nil {
-			return fmt.Errorf("failed to write string length: %w", err)
-		}
-
-		switch e.Data.(type) {
-		case string:
-			if e.UTF32 {
-				utf32 := utils.UTF8toUTF32(e.Data.(string))
-				if err := binary.Write(buf, binary.LittleEndian, utf32); err != nil {
-					return fmt.Errorf("failed to write UTF-32 string: %w", err)
+			switch e.Value.(type) {
+			case string:
+				strLen = uint16(utf8.RuneCountInString(e.Value.(string)))
+			case []byte:
+				strLen = uint16(len(e.Value.([]byte)) / 2)
+				if e.UTF32 {
+					strLen = uint16(len(e.Value.([]byte)) / 4)
 				}
-			} else {
-				utf16, _ := utils.UTF8toUTF16(e.Data.(string))
-				if err := binary.Write(buf, binary.LittleEndian, utf16); err != nil {
-					return fmt.Errorf("failed to write UTF-16 string: %w", err)
-				}
-			}
-		default:
-			if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
-				return fmt.Errorf("failed to write UTF-32 string: %w", err)
-			}
-		}
-		return nil
-	default:
-		if e.Field.Type == Grouped {
-			groupSize := uint16(len(e.GroupEntries))
-			firstFieldType := uint16(e.GroupEntries[0].Field.Type)
-
-			switch FieldType(firstFieldType) {
-			case Byte:
-				firstFieldType = 1
-			case Short:
-				firstFieldType = 2
-			case Int: // TODO: Check if this is correct
-				firstFieldType = 3
-			case Unsigned, Long, Double, Float, DateTime: // TODO: Check if this is correct
-				firstFieldType = 4
 			default:
-				firstFieldType = 4
+				return errors.New("invalid string data type")
 			}
 
-			err := writeFieldHeader(firstFieldType, groupSize, buf)
-			if err != nil {
+			if err := writeFieldHeader(10, fieldParam, buf); err != nil {
+				return err
+			}
+			if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
+				return fmt.Errorf("failed to write string field index: %w", err)
+			}
+			if err := binary.Write(buf, binary.LittleEndian, strLen); err != nil {
+				return fmt.Errorf("failed to write string length: %w", err)
+			}
+		case DataSet:
+			if err := writeFieldHeader(6, 1, buf); err != nil {
 				return err
 			}
 
-			for _, entry := range e.GroupEntries {
-				if err := binary.Write(buf, binary.LittleEndian, Fields[entry.Field.Name].Index); err != nil {
-					return fmt.Errorf("failed to write field id: %w", err)
+			if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
+				return fmt.Errorf("failed to write dataset field index: %w", err)
+			}
+
+			e.DataSet.RowCount = uint32(len(e.DataSet.Rows))
+			if e.DataSet.RowCount == 0 {
+				if err := binary.Write(buf, binary.LittleEndian, uint16(0)); err == nil {
+					return nil
 				}
 			}
 
-			for _, entry := range e.GroupEntries {
-				if err := binary.Write(buf, binary.LittleEndian, entry.Data); err != nil {
-					return fmt.Errorf("failed to write entry data: %w", err)
+			if e.DataSet.RowCount > math.MaxUint16 {
+				if err := binary.Write(buf, binary.LittleEndian, uint16(math.MaxUint16)); err != nil {
+					return fmt.Errorf("failed to write dataset row count: %w", err)
+				}
+				if err := binary.Write(buf, binary.LittleEndian, e.DataSet.RowCount); err != nil {
+					return fmt.Errorf("failed to write dataset row count: %w", err)
+				}
+			} else {
+				if err := binary.Write(buf, binary.LittleEndian, uint16(e.DataSet.RowCount)); err != nil {
+					return fmt.Errorf("failed to write dataset row count: %w", err)
 				}
 			}
 
-			return nil
-		}
+			for _, row := range e.DataSet.Rows {
+				row.EntryCount = uint16(len(row.Entries))
+				if err := binary.Write(buf, binary.LittleEndian, row.EntryCount); err != nil {
+					return fmt.Errorf("failed to write dataset row entry count: %w", err)
+				}
 
-		var fieldSize uint16
-		switch FieldType(e.Field.Type) {
-		case Byte:
-			fieldSize = 1
-		case Short:
-			fieldSize = 2
-		case Int: // TODO: Check if this is correct
-			fieldSize = 3
-		case Unsigned, Long, Double, Float, DateTime: // TODO: Check if this is correct
-			fieldSize = 4
-		default:
-			fieldSize = 4
-		}
-
-		err := writeFieldHeader(fieldSize, 1, buf)
-		if err != nil {
-			return err
-		}
-		if err := binary.Write(buf, binary.LittleEndian, Fields[e.Field.Name].Index); err != nil {
-			return fmt.Errorf("failed to write field id: %w", err)
-		}
-		if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
-			return fmt.Errorf("failed to write entry data: %w", err)
+				for key, entry := range row.Entries {
+					if err := entry.Marshal(key, buf); err != nil {
+						return err
+					}
+				}
+			}
 		}
 		return nil
 	}
+	// else ?
+	return nil
+}
 
-	if err := binary.Write(buf, binary.LittleEndian, e.Data); err != nil {
-		return fmt.Errorf("failed to write entry data: %w", err)
+func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
+	groupSize := uint16(len(g.Entries))
+	groupByteSize := uint16(g.ByteSize)
+	switch groupByteSize {
+	case 1:
+		groupByteSize = 1
+	case 2:
+		groupByteSize = 2
+	case 4:
+		groupByteSize = 3
+	case 8:
+		groupByteSize = 4
+	default:
+		return fmt.Errorf("invalid byte size: %d", groupByteSize)
+	}
+
+	if err := writeFieldHeader(groupByteSize, groupSize, buf); err != nil {
+		return err
+	}
+
+	for key := range g.Entries {
+		if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
+			return fmt.Errorf("failed to write entry index: %w", err)
+		}
+	}
+	for _, entry := range g.Entries {
+		switch entry.Value.(type) {
+		case int:
+			entry.Value = uint64(entry.Value.(int))
+		case int8:
+			entry.Value = uint64(entry.Value.(int8))
+		case int16:
+			entry.Value = uint64(entry.Value.(int16))
+		case int32:
+			entry.Value = uint64(entry.Value.(int32))
+		case int64:
+			entry.Value = uint64(entry.Value.(int64))
+		case uint:
+			entry.Value = uint64(entry.Value.(uint))
+		case uint8:
+			entry.Value = uint64(entry.Value.(uint8))
+		case uint16:
+			entry.Value = uint64(entry.Value.(uint16))
+		case uint32:
+			entry.Value = uint64(entry.Value.(uint32))
+		case uint64:
+			entry.Value = uint64(entry.Value.(uint64))
+		}
+
+		switch entry.ByteSize {
+		case 1:
+			if err := binary.Write(buf, binary.LittleEndian, uint8(entry.Value.(uint64))); err != nil {
+				return fmt.Errorf("failed to write entry data: %w", err)
+			}
+		case 2:
+			if err := binary.Write(buf, binary.LittleEndian, uint16(entry.Value.(uint64))); err != nil {
+				return fmt.Errorf("failed to write entry data: %w", err)
+			}
+		case 4:
+			if err := binary.Write(buf, binary.LittleEndian, uint32(entry.Value.(uint64))); err != nil {
+				return fmt.Errorf("failed to write entry data: %w", err)
+			}
+		case 8:
+			if err := binary.Write(buf, binary.LittleEndian, uint64(entry.Value.(uint64))); err != nil {
+				return fmt.Errorf("failed to write entry data: %w", err)
+			}
+		default:
+			return fmt.Errorf("invalid byte size: %d", entry.ByteSize)
+		}
 	}
 	return nil
 }
@@ -551,4 +532,75 @@ func writeFieldHeader(headerType, headerParam uint16, buf *bytes.Buffer) error {
 		return fmt.Errorf("failed to write field header: %w", err)
 	}
 	return nil
+}
+
+func GroupByByteSize(entries map[string]*Entry) map[int]EntryGroup {
+	groups := make(map[int]EntryGroup)
+	for key, entry := range entries {
+		if isGroupable(entry.Type) {
+			if _, ok := groups[entry.ByteSize]; !ok {
+				groups[entry.ByteSize] = EntryGroup{
+					ByteSize: entry.ByteSize,
+					Entries:  make(map[string]Entry),
+				}
+			}
+			groups[entry.ByteSize].Entries[key] = *entry
+		}
+	}
+	return groups
+
+}
+
+func isGroupable(t FieldType) bool {
+	switch t {
+	case DataSet, DateTime, String, Blob, Guid:
+		return false
+	default:
+		return true
+	}
+}
+
+func alignBytes(minBytes int) int {
+	switch {
+	case minBytes <= 1:
+		return 1
+	case minBytes <= 2:
+		return 2
+	case minBytes <= 4:
+		return 4
+	default:
+		return 8
+	}
+}
+
+// goofy
+func calculateByteSize(value interface{}) int {
+	var bitLength int
+
+	switch v := value.(type) {
+	case uint8:
+		bitLength = bits.Len8(v)
+	case uint16:
+		bitLength = bits.Len16(v)
+	case uint32:
+		bitLength = bits.Len32(v)
+	case uint64:
+		bitLength = bits.Len64(v)
+	case int8:
+		bitLength = bits.Len8(uint8(v))
+	case int16:
+		bitLength = bits.Len16(uint16(v))
+	case int32:
+		bitLength = bits.Len32(uint32(v))
+	case int64:
+		bitLength = bits.Len64(uint64(v))
+	case int: // assuming int is either 32 or 64 bits
+		bitLength = bits.Len(uint(v))
+	default:
+		fmt.Printf("Unsupported type %T\n", v)
+		return 0
+	}
+
+	minBytes := (bitLength + 7) / 8 // Calculate byte size, rounding up.
+	return alignBytes(minBytes)
 }
