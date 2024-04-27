@@ -195,9 +195,9 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 				}
 			}
 
-			for _, row := range e.DataSet.Rows {
-				row.EntryCount = uint16(len(row.Entries))
-				if err := binary.Write(buf, binary.LittleEndian, row.EntryCount); err != nil {
+			for i, row := range e.DataSet.Rows {
+				e.DataSet.Rows[i].EntryCount = uint16(len(row.Entries))
+				if err := binary.Write(buf, binary.LittleEndian, e.DataSet.Rows[i].EntryCount); err != nil {
 					return fmt.Errorf("failed to write dataset row entry count: %w", err)
 				}
 
@@ -217,20 +217,8 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 	groupSize := uint16(len(g.Entries))
 	groupByteSize := uint16(g.ByteSize)
-	switch groupByteSize {
-	case 1:
-		groupByteSize = 1
-	case 2:
-		groupByteSize = 2
-	case 4:
-		groupByteSize = 3
-	case 8:
-		groupByteSize = 4
-	default:
-		return fmt.Errorf("invalid byte size: %d", groupByteSize)
-	}
 
-	if err := writeFieldHeader(groupByteSize, groupSize, buf); err != nil {
+	if err := writeFieldHeader(uint16(math.Log2(float64(groupByteSize))+1), groupSize, buf); err != nil {
 		return err
 	}
 
@@ -239,6 +227,8 @@ func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 			return fmt.Errorf("failed to write entry index: %w", err)
 		}
 	}
+
+	// this is kinda goofy
 	for _, entry := range g.Entries {
 		switch entry.Value.(type) {
 		case int:
@@ -287,9 +277,9 @@ func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 	return nil
 }
 
-func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
+func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 	var entryHeader, headerType, headerParam uint16
-	entries := []Entry{}
+	entries := make(map[string]*Entry)
 
 	if err := binary.Read(reader, binary.LittleEndian, &entryHeader); err != nil {
 		return nil, fmt.Errorf("failed to read entry header: %w", err)
@@ -298,103 +288,83 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 	headerParam = entryHeader & 0x3F
 
 	switch headerType {
-	case 1, 2, 3, 4: // "Grouped" types
-		_entries := []Entry{}
-		for i := 0; i < int(headerParam); i++ {
-			fieldId := uint16(0)
-			if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
-				return nil, fmt.Errorf("failed to read field id: %w", err)
+	case 1, 2, 3, 4: // Everything else
+		_entries := make(map[string]Entry)
+		for i := uint16(0); i < headerParam; i++ {
+			var fieldIndex uint16
+			if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
+				return nil, fmt.Errorf("failed to read field index: %w", err)
 			}
-			field := FieldIndex[fieldId]
-
-			_entries = append(_entries, Entry{Header: entryHeader, Field: field})
+			field := FieldIndex[fieldIndex]
+			_entries[field.Name] = Entry{
+				Type:     field.Type,
+				ByteSize: int(math.Pow(2, float64(headerType-1))),
+			}
 		}
 
-		for _, entry := range _entries {
+		for key, entry := range _entries {
 			var err error
 			switch headerType {
 			case 1:
 				var data uint8
 				if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
-					entry.Data = data
+					entry.Value = data
 				}
 			case 2:
 				var data uint16
 				if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
-					entry.Data = data
+					entry.Value = data
 				}
 			case 3:
-				switch entry.Field.Type {
-				case Float, Double:
-					var data float32
-					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
-						entry.Data = data
-					}
-				default:
-					var data uint32
-					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
-						entry.Data = data
-					}
+				var data uint32
+				if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+					entry.Value = data
 				}
 			case 4:
-				switch entry.Field.Type {
-				case Float, Double:
-					var data float64
-					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
-						entry.Data = data
-					}
-				default:
-					var data uint64
-					if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
-						entry.Data = data
-					}
+				var data uint64
+				if err = binary.Read(reader, binary.LittleEndian, &data); err == nil {
+					entry.Value = data
 				}
 			default:
-				err = fmt.Errorf("unsupported data size %d", headerType)
+				return nil, fmt.Errorf("invalid header type: %d", headerType)
 			}
 			if err != nil {
 				return nil, fmt.Errorf("failed to read entry data: %w", err)
 			}
-			entries = append(entries, entry)
+			entries[key] = &entry
 		}
 		return entries, nil
-	case 6: // DataSet type
-		fieldId := uint16(0)
-		if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
-			return nil, fmt.Errorf("failed to read field id: %w", err)
+	case 5:
+		return nil, errors.New("unimplemented case 5")
+	case 6: // DataSet
+		var fieldIndex uint16
+		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
+			return nil, fmt.Errorf("failed to read field index: %w", err)
 		}
-		field := FieldIndex[fieldId]
-		entry := Entry{
-			Header: entryHeader,
-			Field:  field,
-		}
+		field := FieldIndex[fieldIndex]
+		entries[field.Name] = &Entry{Type: DataSet}
 
 		var rowCount uint32
 		var rowCount16 uint16
-		var rowCount32 uint32
 		if err := binary.Read(reader, binary.LittleEndian, &rowCount16); err != nil {
 			return nil, fmt.Errorf("failed to read row count: %w", err)
 		}
+		rowCount = uint32(rowCount16)
 
-		if rowCount16 == 0xFFFF {
-			if err := binary.Read(reader, binary.LittleEndian, &rowCount32); err != nil {
+		if rowCount16 == math.MaxUint16 {
+			if err := binary.Read(reader, binary.LittleEndian, &rowCount); err != nil {
 				return nil, fmt.Errorf("failed to read row count: %w", err)
 			}
-
-			rowCount = rowCount32
-		} else {
-			rowCount = uint32(rowCount16)
 		}
 
 		rows := []Row{}
 		for len(rows) < int(rowCount) {
 			var entryCount uint16
 			if err := binary.Read(reader, binary.LittleEndian, &entryCount); err != nil {
-				return nil, fmt.Errorf("failed to read row count: %w", err)
+				return nil, fmt.Errorf("failed to read entry count: %w", err)
 			}
 
-			rowEntries := []Entry{}
-
+			rowEntries := make(map[string]*Entry)
 			i := 0
 			for i < int(entryCount) {
 				_rowEntries, err := UnmarshalEntry(reader)
@@ -403,8 +373,9 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 				}
 
 				i += len(_rowEntries)
-
-				rowEntries = append(rowEntries, _rowEntries...)
+				for key, entry := range _rowEntries {
+					rowEntries[key] = entry
+				}
 			}
 
 			rows = append(rows, Row{
@@ -412,92 +383,74 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 				Entries:    rowEntries,
 			})
 		}
-
-		entry.DataSet = RowSet{
+		entries[field.Name].DataSet = RowSet{
 			RowCount: rowCount,
 			Rows:     rows,
 		}
-
-		entries = append(entries, entry)
 		return entries, nil
-	case 7: // GUID Type
-		fieldId := uint16(0)
-		if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
-			return nil, fmt.Errorf("failed to read field id: %w", err)
+	case 7: // GUID
+		var fieldIndex uint16
+		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
+			return nil, fmt.Errorf("failed to read field index: %w", err)
 		}
-		field := FieldIndex[fieldId]
-		entry := Entry{
-			Header: entryHeader,
-			Field:  field,
-		}
+		field := FieldIndex[fieldIndex]
+		entries[field.Name] = &Entry{Type: Guid}
 
 		if headerParam != 1 {
 			var length uint16
 			if err := binary.Read(reader, binary.LittleEndian, &length); err != nil {
-				return nil, fmt.Errorf("failed to read GUID length: %w", err)
+				return nil, fmt.Errorf("failed to read guid length: %w", err)
 			}
 
 			if length == 0 {
-				return nil, errors.New("GUID length is 0")
+				return nil, errors.New("guid length is zero")
 			}
 		}
 
-		entry.Data = make([]byte, 16)
-		dataBytes, ok := entry.Data.([]byte)
+		entries[field.Name].Value = make([]byte, 16)
+		dataBytes, ok := entries[field.Name].Value.([]byte)
 		if !ok {
-			return nil, errors.New("failed to convert entry data to byte slice")
+			return nil, errors.New("invalid data type")
 		}
 		if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
-			return nil, fmt.Errorf("failed to read GUID data: %w", err)
+			return nil, fmt.Errorf("failed to read guid data: %w", err)
 		}
-		entry.Data = dataBytes
-
-		entries = append(entries, entry)
 		return entries, nil
-	case 8: // BLOB Type
-		fieldId := uint16(0)
-		if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
-			return nil, fmt.Errorf("failed to read field id: %w", err)
+	case 8: // Blob
+		var fieldIndex uint16
+		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
+			return nil, fmt.Errorf("failed to read field index: %w", err)
 		}
-		field := FieldIndex[fieldId]
-		entry := Entry{
-			Header: entryHeader,
-			Field:  field,
-		}
+		field := FieldIndex[fieldIndex]
+		entries[field.Name] = &Entry{Type: Blob}
 
-		var length int16
+		var length uint16
 		if err := binary.Read(reader, binary.LittleEndian, &length); err != nil {
-			return nil, fmt.Errorf("failed to read BLOB length: %w", err)
+			return nil, fmt.Errorf("failed to read blob length: %w", err)
 		}
 
-		if length < 0 {
-			return nil, errors.New("BLOB length is < 0")
+		if length == 0 {
+			return nil, errors.New("blob length is zero")
 		}
 
-		entry.Data = make([]byte, length)
-		dataBytes, ok := entry.Data.([]byte)
+		entries[field.Name].Value = make([]byte, length)
+		dataBytes, ok := entries[field.Name].Value.([]byte)
 		if !ok {
-			return nil, errors.New("failed to convert entry data to byte slice")
+			return nil, errors.New("invalid data type")
 		}
 		if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
-			return nil, fmt.Errorf("failed to read BLOB data: %w", err)
+			return nil, fmt.Errorf("failed to read blob data: %w", err)
 		}
-		entry.Data = dataBytes
-
-		entries = append(entries, entry)
 		return entries, nil
-	case 9: // Unsupported (for now)
-		return nil, errors.New("field type not yet implemented")
-	case 10: // String Type
-		fieldId := uint16(0)
-		if err := binary.Read(reader, binary.LittleEndian, &fieldId); err != nil {
-			return nil, fmt.Errorf("failed to read field id: %w", err)
+	case 9:
+		return nil, errors.New("unimplemented case 9")
+	case 10: // String
+		var fieldIndex uint16
+		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
+			return nil, fmt.Errorf("failed to read field index: %w", err)
 		}
-		field := FieldIndex[fieldId]
-		entry := Entry{
-			Header: entryHeader,
-			Field:  field,
-		}
+		field := FieldIndex[fieldIndex]
+		entries[field.Name] = &Entry{Type: String}
 
 		var length uint16
 		var str []byte
@@ -507,30 +460,27 @@ func UnmarshalEntry(reader *bytes.Reader) ([]Entry, error) {
 
 		if length == 0 {
 			str = []byte{}
-			entry.Data = str
-			entries = append(entries, entry)
+			entries[field.Name].Value = str
 			return entries, nil
 		}
 
 		switch headerParam {
 		case 3: // UTF-32
-			entry.UTF32 = true
+			entries[field.Name].UTF32 = true
 			str = make([]byte, length*4)
 			if err := binary.Read(reader, binary.LittleEndian, &str); err != nil {
-				return nil, fmt.Errorf("failed to read UTF-32 string: %w", err)
+				return nil, fmt.Errorf("failed to read string data: %w", err)
 			}
 		default: // UTF-16
 			str = make([]byte, length*2)
 			if err := binary.Read(reader, binary.LittleEndian, &str); err != nil {
-				return nil, fmt.Errorf("failed to read UTF-16 string: %w", err)
+				return nil, fmt.Errorf("failed to read string data: %w", err)
 			}
 		}
-
-		entry.Data = str
-		entries = append(entries, entry)
+		entries[field.Name].Value = str
 		return entries, nil
 	default:
-		return nil, fmt.Errorf("unknown entry type %d", headerType)
+		return nil, fmt.Errorf("invalid header type: %d", headerType)
 	}
 }
 

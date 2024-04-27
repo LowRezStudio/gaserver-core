@@ -100,7 +100,9 @@ func (p *Packet) Unmarshal() error {
 			return err
 		}
 
-		p.Entries = append(p.Entries, entries...)
+		for key, entry := range entries {
+			p.Entries[key] = entry
+		}
 		i += len(entries)
 	}
 
