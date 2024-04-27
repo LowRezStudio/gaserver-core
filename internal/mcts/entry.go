@@ -43,34 +43,42 @@ func (e *Entry) MarshalJSON() ([]byte, error) {
 		str, _ := e.ReadString()
 		return json.Marshal(&struct {
 			*Alias
-			Value any `json:"value,omitempty"`
+			Type  string `json:"type,omitempty"`
+			Value any    `json:"value,omitempty"`
 		}{
 			Alias: (*Alias)(e),
+			Type:  e.Type.String(),
 			Value: str,
 		})
 	case Guid:
 		guid, _ := e.ReadGuid()
 		return json.Marshal(&struct {
 			*Alias
-			Value any `json:"value,omitempty"`
+			Type  string `json:"type,omitempty"`
+			Value any    `json:"value,omitempty"`
 		}{
 			Alias: (*Alias)(e),
+			Type:  e.Type.String(),
 			Value: guid,
 		})
 	case DateTime:
 		datetime, _ := e.ReadDatetime()
 		return json.Marshal(&struct {
 			*Alias
-			Value any `json:"value,omitempty"`
+			Type  string `json:"type,omitempty"`
+			Value any    `json:"value,omitempty"`
 		}{
 			Alias: (*Alias)(e),
+			Type:  e.Type.String(),
 			Value: datetime,
 		})
 	default:
 		return json.Marshal(&struct {
 			*Alias
+			Type string `json:"type,omitempty"`
 		}{
 			Alias: (*Alias)(e),
+			Type:  e.Type.String(),
 		})
 	}
 }
