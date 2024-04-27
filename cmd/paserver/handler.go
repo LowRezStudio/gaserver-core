@@ -253,6 +253,97 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 			{
 				Field: mcts.Field{
 					Type: mcts.DataSet,
+					Name: "DATA_SET_LOADOUTS",
+				},
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: []mcts.Entry{
+								{
+									Field: mcts.Field{
+										Type: mcts.DataSet,
+										Name: "DATA_SET_LOADOUT_ITEMS",
+									},
+									DataSet: mcts.RowSet{
+										Rows: []mcts.Row{
+											{
+												Entries: []mcts.Entry{
+													{
+														Field: mcts.Field{
+															Type: mcts.Int,
+															Name: "COUNT",
+														},
+														Data: uint32(1),
+													},
+													{
+														Field: mcts.Field{
+															Type: mcts.Int,
+															Name: "ITEM_ID",
+														},
+														Data: uint32(24670),
+													},
+													{
+														Field: mcts.Field{
+															Type: mcts.Int,
+															Name: "LOADOUT_ITEM_VALUE_ID",
+														},
+														Data: uint32(17074),
+													},
+													{
+														Field: mcts.Field{
+															Type: mcts.Long,
+															Name: "LOADOUT_ITEM_ID",
+														},
+														Data: uint64(14236517543),
+													},
+													{
+														Field: mcts.Field{
+															Type: mcts.Int,
+															Name: "COUNT",
+														},
+														Data: uint32(1),
+													},
+												},
+											},
+										},
+									},
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "SORT_ORDER",
+									},
+									Data: uint32(0),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "TYPE_VALUE_ID",
+									},
+									Data: uint32(17006),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Int,
+										Name: "LOADOUT_ID",
+									},
+									Data: uint32(1132675328),
+								},
+								{
+									Field: mcts.Field{
+										Type: mcts.Long,
+										Name: "CHARACTER_ID",
+									},
+									Data: uint64(16026473532),
+								},
+							},
+						},
+					},
+				},
+			},
+			{
+				Field: mcts.Field{
+					Type: mcts.DataSet,
 					Name: "DATA_SET_PLAYER_INVENTORY",
 				},
 				DataSet: mcts.RowSet{
@@ -313,7 +404,7 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 										Type: mcts.Int,
 										Name: "REF_BOT_ID",
 									},
-									Data: uint32(2277),
+									Data: uint32(0),
 								},
 								{
 									Field: mcts.Field{
@@ -327,21 +418,21 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 										Type: mcts.Int,
 										Name: "ITEM_ID",
 									},
-									Data: uint32(26393),
+									Data: uint32(23120),
 								},
 								{
 									Field: mcts.Field{
 										Type: mcts.Int,
 										Name: "ITEM_TYPE_VALUE_ID",
 									},
-									Data: uint32(10230),
+									Data: uint32(10754),
 								},
 								{
 									Field: mcts.Field{
-										Type: mcts.CharacterId,
+										Type: mcts.Byte,
 										Name: "CHARACTER_ID",
 									},
-									Data: uint32(0),
+									Data: uint8(0),
 								},
 								{
 									Field: mcts.Field{
@@ -824,7 +915,7 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 							Type: mcts.Int,
 							Name: "AVATAR_ITEM_ID",
 						},
-						Data: uint32(0),
+						Data: uint32(23553),
 					},
 					{
 						Field: mcts.Field{
@@ -838,7 +929,7 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 							Type: mcts.Int,
 							Name: "EVENT_POINTS",
 						},
-						Data: uint32(100),
+						Data: uint32(69420),
 					},
 					{
 						Field: mcts.Field{
@@ -964,7 +1055,7 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 							Type: mcts.Int,
 							Name: "ONLINE_SECS",
 						},
-						Data: uint32(4259),
+						Data: uint32(69420),
 					},
 					{
 						Field: mcts.Field{
@@ -978,14 +1069,14 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 							Type: mcts.Int,
 							Name: "XP_LEVEL",
 						},
-						Data: uint32(379257),
+						Data: uint32(69420),
 					},
 					{
 						Field: mcts.Field{
 							Type: mcts.Int,
 							Name: "XP_VALUE",
 						},
-						Data: uint32(379257),
+						Data: uint32(69420),
 					},
 					{
 						Field: mcts.Field{
@@ -1020,31 +1111,31 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 			},
 			{
 				Field: mcts.Field{
-					Type: mcts.PlayerId,
+					Type: mcts.Short,
 					Name: "PLAYER_ID",
 				},
-				Data: uint64(420),
+				Data: uint16(420),
 			},
 			{
 				Field: mcts.Field{
-					Type: mcts.CharacterId,
+					Type: mcts.Byte,
 					Name: "CHARACTER_ID",
 				},
-				Data: uint64(0),
+				Data: uint8(0),
 			},
 			{
 				Field: mcts.Field{
-					Type: mcts.ClanId,
+					Type: mcts.Byte,
 					Name: "CLAN_ID",
 				},
-				Data: uint64(0),
+				Data: uint8(0),
 			},
 			{
 				Field: mcts.Field{
-					Type: mcts.AccountId,
+					Type: mcts.Short,
 					Name: "ACCOUNT_ID",
 				},
-				Data: uint64(69),
+				Data: uint16(69),
 			},
 			{
 				Field: mcts.Field{
@@ -1074,34 +1165,34 @@ func playerSVCUserLoginResponse(conn net.Conn) error {
 					},
 				},
 			},
-			{
-				Field: mcts.Field{
-					Type: mcts.Grouped,
-				},
-				GroupEntries: []mcts.Entry{
-					{
-						Field: mcts.Field{
-							Type: mcts.Unsigned,
-							Name: "GOODWILL_POINTS",
-						},
-						Data: uint32(0),
-					},
-				},
-			},
-			{
-				Field: mcts.Field{
-					Type: mcts.Grouped,
-				},
-				GroupEntries: []mcts.Entry{
-					{
-						Field: mcts.Field{
-							Type: mcts.Float,
-							Name: "PUNISH_POINTS",
-						},
-						Data: uint32(0),
-					},
-				},
-			},
+			// {
+			// 	Field: mcts.Field{
+			// 		Type: mcts.Grouped,
+			// 	},
+			// 	GroupEntries: []mcts.Entry{
+			// 		{
+			// 			Field: mcts.Field{
+			// 				Type: mcts.Unsigned,
+			// 				Name: "GOODWILL_POINTS",
+			// 			},
+			// 			Data: uint32(0),
+			// 		},
+			// 	},
+			// },
+			// {
+			// 	Field: mcts.Field{
+			// 		Type: mcts.Grouped,
+			// 	},
+			// 	GroupEntries: []mcts.Entry{
+			// 		{
+			// 			Field: mcts.Field{
+			// 				Type: mcts.Float,
+			// 				Name: "PUNISH_POINTS",
+			// 			},
+			// 			Data: uint32(0),
+			// 		},
+			// 	},
+			// },
 		},
 	}
 
@@ -1191,7 +1282,7 @@ func updateInventory(conn net.Conn) error {
 										Type: mcts.Int,
 										Name: "REF_BOT_ID",
 									},
-									Data: uint32(2277),
+									Data: uint32(0),
 								},
 								{
 									Field: mcts.Field{
@@ -1205,14 +1296,14 @@ func updateInventory(conn net.Conn) error {
 										Type: mcts.Int,
 										Name: "ITEM_ID",
 									},
-									Data: uint32(26393),
+									Data: uint32(23120),
 								},
 								{
 									Field: mcts.Field{
 										Type: mcts.Int,
 										Name: "ITEM_TYPE_VALUE_ID",
 									},
-									Data: uint32(10230),
+									Data: uint32(10754),
 								},
 								{
 									Field: mcts.Field{

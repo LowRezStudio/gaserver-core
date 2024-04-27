@@ -3,6 +3,7 @@ package utils
 import (
 	"encoding/binary"
 	"fmt"
+	"math/bits"
 	"time"
 	"unicode/utf8"
 
@@ -113,4 +114,12 @@ func UTF8toUTF32(s string) []byte {
 	}
 
 	return utf32Out
+}
+
+func MinBytes(n int) int {
+	if n == 0 {
+		return 1 // to represent 0 at least one byte is needed
+	}
+	// bits.Len returns the minimum number of bits required to represent the integer
+	return (bits.Len(uint(n)) + 7) / 8
 }
