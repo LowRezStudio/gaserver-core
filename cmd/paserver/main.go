@@ -4,12 +4,10 @@ import (
 	"bufio"
 	"encoding/binary"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"net"
 	"os"
 	"sync"
-	"time"
 
 	"xiloe.fr/paserver/internal/mcts"
 	"xiloe.fr/paserver/internal/salsa20"
@@ -47,36 +45,6 @@ func main() {
 		panic(err)
 	}
 	fmt.Printf("Loaded %d fields and %d function\n", len(mcts.Fields), len(mcts.Functions))
-
-	testPacket := &mcts.Packet{
-		FunctionName: "PLAYER_SVC_USER_LOGIN",
-		Encrypted:    0x0001,
-		Entries: map[string]*mcts.Entry{
-			"ACCOUNT_CREATED_DATETIME": {
-				Type:  mcts.DateTime,
-				Value: time.Now().UnixNano(),
-			},
-		},
-	}
-	data, err := testPacket.Marshal()
-	if err != nil {
-		fmt.Println("Error marshalling packet:", err)
-		return
-	}
-	testPacket.Data = data
-	fmt.Printf("Marshalled packet: %s\n", hex.EncodeToString(testPacket.Data))
-
-	// TODO: Unmarshal the packet
-	testPacket2 := &mcts.Packet{
-		Data: testPacket.Data,
-	}
-	err = testPacket2.Unmarshal()
-	if err != nil {
-		fmt.Println("Error unmarshalling packet:", err)
-		return
-	}
-	jsonData, _ := json.Marshal(testPacket2)
-	fmt.Printf("Unmarshalled packet: %s\n", jsonData)
 
 	server := &Server{}
 	err = server.startServer(ServerAddress)
