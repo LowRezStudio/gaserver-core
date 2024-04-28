@@ -137,6 +137,9 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 			if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
 				return fmt.Errorf("failed to write blob field index: %w", err)
 			}
+			if err := binary.Write(buf, binary.LittleEndian, uint16(len(e.Value.([]byte)))); err != nil {
+				return fmt.Errorf("failed to write blob length: %w", err)
+			}
 		case String:
 			fieldParam := uint16(4)
 			var strLen uint16
@@ -166,6 +169,28 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 			if err := binary.Write(buf, binary.LittleEndian, strLen); err != nil {
 				return fmt.Errorf("failed to write string length: %w", err)
 			}
+
+			switch e.Value.(type) {
+			case string:
+				if e.UTF32 {
+					utf32 := utils.UTF8toUTF32(e.Value.(string))
+					if err := binary.Write(buf, binary.LittleEndian, utf32); err != nil {
+						return fmt.Errorf("failed to write UTF-32 string: %w", err)
+					}
+				} else {
+					utf16, _ := utils.UTF8toUTF16(e.Value.(string))
+					if err := binary.Write(buf, binary.LittleEndian, utf16); err != nil {
+						return fmt.Errorf("failed to write UTF-16 string: %w", err)
+					}
+				}
+			case []byte:
+				if err := binary.Write(buf, binary.LittleEndian, e.Value); err != nil {
+					return fmt.Errorf("failed to write string data: %w", err)
+				}
+			default:
+				return errors.New("invalid string data type")
+			}
+			return nil
 		case DataSet:
 			if err := writeFieldHeader(6, 1, buf); err != nil {
 				return err
@@ -206,8 +231,20 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 						return err
 					}
 				}
+
+				groups := GroupByByteSize(row.Entries)
+				for _, group := range groups {
+					if err := group.Marshal(buf); err != nil {
+						return err
+					}
+				}
 			}
+			return nil
 		}
+		if err := binary.Write(buf, binary.LittleEndian, e.Value); err != nil {
+			return fmt.Errorf("failed to write entry data: %w", err)
+		}
+
 		return nil
 	}
 	// else ?
@@ -289,14 +326,14 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 	switch headerType {
 	case 1, 2, 3, 4: // Everything else
-		_entries := make(map[string]Entry)
+		_entries := make(map[string]*Entry)
 		for i := uint16(0); i < headerParam; i++ {
 			var fieldIndex uint16
 			if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 				return nil, fmt.Errorf("failed to read field index: %w", err)
 			}
 			field := FieldIndex[fieldIndex]
-			_entries[field.Name] = Entry{
+			_entries[field.Name] = &Entry{
 				Type:     field.Type,
 				ByteSize: int(math.Pow(2, float64(headerType-1))),
 			}
@@ -331,7 +368,7 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 			if err != nil {
 				return nil, fmt.Errorf("failed to read entry data: %w", err)
 			}
-			entries[key] = &entry
+			entries[key] = entry
 		}
 		return entries, nil
 	case 5:
@@ -555,7 +592,7 @@ func calculateByteSize(value interface{}) int {
 	case int: // assuming int is either 32 or 64 bits
 		bitLength = bits.Len(uint(v))
 	default:
-		fmt.Printf("Unsupported type %T\n", v)
+		//fmt.Printf("Unsupported type %T\n", v)
 		return 0
 	}
 

@@ -129,19 +129,8 @@ func (p *Packet) Marshal() ([]byte, error) {
 		return nil, fmt.Errorf("failed to write entry count: %w", err)
 	}
 
-	// calculate the bytesize of the entries
-	for _, entry := range p.Entries {
-		switch entry.Value.(type) {
-		case []byte:
-			entry.ByteSize = len(entry.Value.([]byte))
-		default:
-			if isGroupable(entry.Type) {
-				if entry.Value != nil {
-					entry.ByteSize = calculateByteSize(entry.Value)
-				}
-			}
-		}
-	}
+	// calculate the bytesize of each entry
+	calcEntriesByteSize(p.Entries)
 
 	// Write the entries
 	for key, entry := range p.Entries {
@@ -160,4 +149,27 @@ func (p *Packet) Marshal() ([]byte, error) {
 
 	p.Size = uint16(len(buf.Bytes()))
 	return buf.Bytes(), nil
+}
+
+func calcEntriesByteSize(entries map[string]*Entry) {
+	for _, entry := range entries {
+		switch entry.Value.(type) {
+		case []byte:
+			entry.ByteSize = len(entry.Value.([]byte))
+		default:
+			if isGroupable(entry.Type) {
+				if entry.Value != nil {
+					entry.ByteSize = calculateByteSize(entry.Value)
+				}
+			} else if entry.Type == DataSet {
+				for _, row := range entry.DataSet.Rows {
+					for _, entry := range row.Entries {
+						if entry.Value != nil {
+							entry.ByteSize = calculateByteSize(entry.Value)
+						}
+					}
+				}
+			}
+		}
+	}
 }
