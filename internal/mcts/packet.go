@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"net"
+	"sort"
 
 	"xiloe.fr/paserver/internal/utils"
 )
@@ -114,6 +115,12 @@ func (p *Packet) Marshal() ([]byte, error) {
 		return nil, errors.New("function name is empty")
 	}
 
+	var keys []string
+	for k := range p.Entries {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
 	buf := new(bytes.Buffer)
 	buf.WriteByte(0x00) // Add the first byte
 
@@ -133,9 +140,12 @@ func (p *Packet) Marshal() ([]byte, error) {
 	calcEntriesByteSize(p.Entries)
 
 	// Write the entries
-	for key, entry := range p.Entries {
-		if err := entry.Marshal(key, buf); err != nil {
-			return nil, err
+	for _, k := range keys {
+		entry := p.Entries[k]
+		if !isGroupable(entry.Type) {
+			if err := entry.Marshal(k, buf); err != nil {
+				return nil, err
+			}
 		}
 	}
 
