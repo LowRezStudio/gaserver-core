@@ -52,7 +52,7 @@ func main() {
 		Entries: map[string]*mcts.Entry{
 			"ALLOW_CROSSPLAY_FLAG_CLIENT_TYPE": {
 				Type:  mcts.Byte,
-				Value: 2,
+				Value: 1,
 			},
 			"ALLOW_CROSSPLAY_FLAG_INPUT_TYPE": {
 				Type:  mcts.Byte,
@@ -60,7 +60,7 @@ func main() {
 			},
 			"ANTICHEAT_FLAG": {
 				Type:  mcts.Int,
-				Value: 1,
+				Value: 2,
 			},
 			"CLIENT_TYPE": {
 				Type:  mcts.Int,
@@ -91,7 +91,7 @@ func main() {
 			},
 			"EXE_32BIT_FLAG": {
 				Type:  mcts.Byte,
-				Value: 1,
+				Value: 0,
 			},
 			"GAME_VERSION": {
 				Type:  mcts.String,
@@ -103,7 +103,7 @@ func main() {
 			},
 			"LOGIN_COUNT": {
 				Type:  mcts.Int,
-				Value: 0,
+				Value: 1,
 			},
 		},
 	}

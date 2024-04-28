@@ -31,6 +31,11 @@ type Entry struct {
 	UTF32    bool        `json:"is_utf32,omitempty"`
 }
 
+type IndexedEntry struct {
+	Key   string
+	Entry *Entry
+}
+
 type EntryGroup struct {
 	ByteSize int
 	Entries  map[string]Entry
@@ -259,14 +264,17 @@ func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 		return err
 	}
 
-	for key := range g.Entries {
+	entries := make([]IndexedEntry, 0, groupSize)
+	for key, entry := range g.Entries {
 		if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
 			return fmt.Errorf("failed to write entry index: %w", err)
 		}
+		entries = append(entries, IndexedEntry{Key: key, Entry: &entry})
 	}
 
 	// this is kinda goofy
-	for _, entry := range g.Entries {
+	for _, entry := range entries {
+		entry := entry.Entry
 		switch entry.Value.(type) {
 		case int:
 			entry.Value = uint64(entry.Value.(int))
@@ -326,21 +334,23 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 	switch headerType {
 	case 1, 2, 3, 4: // Everything else
-		_entries := make(map[string]*Entry)
+		_entries := make([]IndexedEntry, 0, headerParam)
 		for i := uint16(0); i < headerParam; i++ {
 			var fieldIndex uint16
 			if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 				return nil, fmt.Errorf("failed to read field index: %w", err)
 			}
 			field := FieldIndex[fieldIndex]
-			_entries[field.Name] = &Entry{
+			newEntry := &Entry{
 				Type:     field.Type,
 				ByteSize: int(math.Pow(2, float64(headerType-1))),
 			}
+			_entries = append(_entries, IndexedEntry{Key: field.Name, Entry: newEntry})
 		}
 
-		for key, entry := range _entries {
+		for i, entry := range _entries {
 			var err error
+			entry := entry.Entry
 			switch headerType {
 			case 1:
 				var data uint8
@@ -368,7 +378,7 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 			if err != nil {
 				return nil, fmt.Errorf("failed to read entry data: %w", err)
 			}
-			entries[key] = entry
+			entries[_entries[i].Key] = entry
 		}
 		return entries, nil
 	case 5:
