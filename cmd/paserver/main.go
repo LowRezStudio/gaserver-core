@@ -9,8 +9,10 @@ import (
 	"net"
 	"os"
 	"sync"
+	"time"
 
 	"xiloe.fr/paserver/internal/mcts"
+	"xiloe.fr/paserver/internal/salsa20"
 )
 
 const (
@@ -50,60 +52,9 @@ func main() {
 		FunctionName: "PLAYER_SVC_USER_LOGIN",
 		Encrypted:    0x0001,
 		Entries: map[string]*mcts.Entry{
-			"ALLOW_CROSSPLAY_FLAG_CLIENT_TYPE": {
-				Type:  mcts.Byte,
-				Value: 1,
-			},
-			"ALLOW_CROSSPLAY_FLAG_INPUT_TYPE": {
-				Type:  mcts.Byte,
-				Value: 1,
-			},
-			"ANTICHEAT_FLAG": {
-				Type:  mcts.Int,
-				Value: 2,
-			},
-			"CLIENT_TYPE": {
-				Type:  mcts.Int,
-				Value: 1,
-			},
-			"DATA_SET_AUTH": {
-				Type: mcts.DataSet,
-				DataSet: mcts.RowSet{
-					Rows: []mcts.Row{
-						{
-							Entries: map[string]*mcts.Entry{
-								"AUTH_BLOB": {
-									Type:  mcts.Blob,
-									Value: []byte{0x3A, 0xC6, 0xBF, 0x53, 0x6A, 0xD4, 0xA8, 0x13, 0x83, 0x66, 0x63, 0x53, 0x9A, 0x7F, 0x85, 0x01},
-								},
-								"PORTAL_ID": {
-									Type:  mcts.Int,
-									Value: 1,
-								},
-								"PORTAL_IDENTITY": {
-									Type:  mcts.String,
-									Value: "xixiloe",
-								},
-							},
-						},
-					},
-				},
-			},
-			"EXE_32BIT_FLAG": {
-				Type:  mcts.Byte,
-				Value: 0,
-			},
-			"GAME_VERSION": {
-				Type:  mcts.String,
-				Value: "7.2.5606.5",
-			},
-			"INPUT_TYPE": {
-				Type:  mcts.Int,
-				Value: 1,
-			},
-			"LOGIN_COUNT": {
-				Type:  mcts.Int,
-				Value: 1,
+			"ACCOUNT_CREATED_DATETIME": {
+				Type:  mcts.DateTime,
+				Value: time.Now().UnixNano(),
 			},
 		},
 	}
@@ -126,13 +77,6 @@ func main() {
 	}
 	jsonData, _ := json.Marshal(testPacket2)
 	fmt.Printf("Unmarshalled packet: %s\n", jsonData)
-	// err = os.WriteFile("packet.json", jsonData, 0644)
-
-	// testPacket := mcts.Packet{}
-	// testPacket.Data = []byte{0x00, 0x0F, 0xF3, 0xE2, 0x53, 0x02, 0x00, 0x01, 0x60, 0x3F, 0x01, 0x01, 0x00, 0x0D, 0x00, 0x09, 0x10, 0x86, 0x0C, 0x76, 0x0B, 0x90, 0x02, 0x54, 0x02, 0x90, 0x03, 0x75, 0x0B, 0x6D, 0x02, 0x8B, 0x03, 0x54, 0x03, 0x1B, 0x01, 0x00, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x02, 0x20, 0x68, 0x02, 0x6E, 0x02, 0x50, 0x5A, 0x02, 0x2A, 0x02, 0x40, 0xA2, 0x00, 0xBF, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xC8, 0x84, 0xF9, 0x08, 0x0B, 0x92, 0xDA, 0x01, 0x01, 0x40, 0x0B, 0x00, 0x9C, 0x8F, 0xCE, 0x2B, 0x09, 0x00, 0x00, 0x00}
-	// testPacket.Unmarshal()
-	// jsonData, _ := json.Marshal(testPacket)
-	// fmt.Printf("Unmarshalled packet: \n%s\n", jsonData)
 
 	server := &Server{}
 	err = server.startServer(ServerAddress)
@@ -187,9 +131,11 @@ func (c *Client) handleConnection() {
 		packet.Encrypted = packetType
 		packet.Data = data
 
-		fmt.Println("Received packet:", hex.EncodeToString(packet.Data))
-
 		if packet.Encrypted == 0x0801 {
+			continue
+		}
+
+		if packet.Encrypted != 0x0001 && packet.Encrypted != 0x0000 {
 			continue
 		}
 
@@ -197,33 +143,35 @@ func (c *Client) handleConnection() {
 			packet.Decrypt()
 		}
 
+		fmt.Println("Received packet:", hex.EncodeToString(packet.Data))
+
 		c.processPacket(packet)
 	}
 }
 
 func (c *Client) processPacket(packet *mcts.Packet) {
-	// err := packet.Unmarshal()
-	// if err != nil {
-	// 	fmt.Println("Error unmarshalling packet:", err)
-	// 	return
-	// }
+	err := packet.Unmarshal()
+	if err != nil {
+		fmt.Println("Error unmarshalling packet:", err)
+		return
+	}
 
-	// if packet.FunctionName == "HELLO" {
-	// 	copy(mcts.Key[:], packet.Entries["KEY"].Value.([]byte))
-	// 	copy(mcts.IV[:], packet.Entries["IV"].Value.([]byte))
-	// 	mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:])
-	// 	mcts.Dec = salsa20.New(&mcts.Key, mcts.IV[:])
-	// 	fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
-	// }
+	if packet.FunctionName == "HELLO" {
+		copy(mcts.Key[:], packet.Entries["KEY"].Value.([]byte))
+		copy(mcts.IV[:], packet.Entries["IV"].Value.([]byte))
+		mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:])
+		mcts.Dec = salsa20.New(&mcts.Key, mcts.IV[:])
+		fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
+	}
 
-	// handler, ok := handlers[packet.FunctionName]
-	// if !ok {
-	// 	fmt.Println("No handler found for function", packet.FunctionName)
-	// 	return
-	// }
+	handler, ok := handlers[packet.FunctionName]
+	if !ok {
+		fmt.Println("No handler found for function", packet.FunctionName)
+		return
+	}
 
-	// err = handler(packet, &c.conn)
-	// if err != nil {
-	// 	fmt.Println("Error handling packet:", err)
-	// }
+	err = handler(packet, &c.conn)
+	if err != nil {
+		fmt.Println("Error handling packet:", err)
+	}
 }

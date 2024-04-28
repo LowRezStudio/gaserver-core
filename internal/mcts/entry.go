@@ -312,6 +312,16 @@ func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 				return fmt.Errorf("failed to write entry data: %w", err)
 			}
 		case 8:
+			if entry.Type == DateTime {
+				low, high := utils.TimeToFiletime(entry.Value.(uint64))
+				if err := binary.Write(buf, binary.LittleEndian, uint32(low)); err != nil {
+					return fmt.Errorf("failed to write entry data: %w", err)
+				}
+				if err := binary.Write(buf, binary.LittleEndian, uint32(high)); err != nil {
+					return fmt.Errorf("failed to write entry data: %w", err)
+				}
+				return nil
+			}
 			if err := binary.Write(buf, binary.LittleEndian, uint64(entry.Value.(uint64))); err != nil {
 				return fmt.Errorf("failed to write entry data: %w", err)
 			}
@@ -558,7 +568,7 @@ func GroupByByteSize(entries map[string]*Entry) map[int]EntryGroup {
 
 func isGroupable(t FieldType) bool {
 	switch t {
-	case DataSet, DateTime, String, Blob, Guid:
+	case DataSet, String, Blob, Guid:
 		return false
 	default:
 		return true

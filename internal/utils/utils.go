@@ -29,12 +29,11 @@ func FiletimeToTime(low, high uint32) time.Time {
 	return time.Unix(0, unixNsec)
 }
 
-func TimeToFiletime(t time.Time) (low, high uint32) {
-	unixNsec := t.UnixNano()
+func TimeToFiletime(t uint64) (low, high uint32) {
 	days := 369*365 + 89
-	secs := int64(days) * 24 * 60 * 60
-	offset := secs * int64(time.Second)
-	nsec := unixNsec + offset
+	secs := uint64(days) * 24 * 60 * 60
+	offset := secs * uint64(time.Second)
+	nsec := t + offset
 	return uint32(nsec / 100), uint32(nsec / 100 >> 32)
 }
 
