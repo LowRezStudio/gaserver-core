@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"crypto/cipher"
 	"encoding/binary"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"net"
@@ -30,12 +29,12 @@ var Dec cipher.Stream
 
 func (p *Packet) Encrypt() {
 	Enc.XORKeyStream(p.Data, p.Data)
-	//fmt.Println("Encrypted packet:", hex.EncodeToString(p.Data))
+	fmt.Println("Encrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Decrypt() {
 	Dec.XORKeyStream(p.Data, p.Data)
-	fmt.Println("Decrypted packet:", hex.EncodeToString(p.Data))
+	fmt.Println("Decrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Send(conn net.Conn) error {
@@ -60,7 +59,7 @@ func (p *Packet) Send(conn net.Conn) error {
 			return fmt.Errorf("failed to send packet: %w", err)
 		}
 
-		fmt.Println("Sent packet:", p.Size)
+		//fmt.Println("Sent packet:", p.Size)
 	}
 
 	return nil
@@ -85,7 +84,7 @@ func (p *Packet) Unmarshal() error {
 	}
 	p.FunctionName = Functions[p.FunctionHash]
 	if p.FunctionName == "" {
-		return fmt.Errorf("unknown function hash: 0x%X", p.FunctionHash)
+		fmt.Printf("unknown function hash: 0x%X", p.FunctionHash)
 	}
 
 	// Get the field count
@@ -111,21 +110,17 @@ func (p *Packet) Unmarshal() error {
 }
 
 func (p *Packet) Marshal() ([]byte, error) {
-	if p.FunctionName == "" {
-		return nil, errors.New("function name is empty")
+	if p.FunctionName == "" && p.FunctionHash == 0 {
+		return nil, errors.New("function name/hash is empty")
 	}
-
-	var keys []string
-	for k := range p.Entries {
-		keys = append(keys, k)
-	}
-	sort.Strings(keys)
 
 	buf := new(bytes.Buffer)
 	buf.WriteByte(0x00) // Add the first byte
 
 	// Write the function hash
-	p.FunctionHash = utils.FNV1_32(p.FunctionName)
+	if p.FunctionHash == 0 {
+		p.FunctionHash = utils.FNV1_32(p.FunctionName)
+	}
 	if err := binary.Write(buf, binary.LittleEndian, p.FunctionHash); err != nil {
 		return nil, fmt.Errorf("failed to write function hash: %w", err)
 	}
@@ -138,6 +133,12 @@ func (p *Packet) Marshal() ([]byte, error) {
 
 	// calculate the bytesize of each entry
 	calcEntriesByteSize(p.Entries)
+
+	var keys []string
+	for k := range p.Entries {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
 
 	// Write the entries
 	for _, k := range keys {
@@ -173,11 +174,7 @@ func calcEntriesByteSize(entries map[string]*Entry) {
 				}
 			} else if entry.Type == DataSet {
 				for _, row := range entry.DataSet.Rows {
-					for _, entry := range row.Entries {
-						if entry.Value != nil {
-							entry.ByteSize = calculateByteSize(entry.Value)
-						}
-					}
+					calcEntriesByteSize(row.Entries)
 				}
 			}
 		}
