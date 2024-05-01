@@ -29,12 +29,12 @@ var Dec cipher.Stream
 
 func (p *Packet) Encrypt() {
 	Enc.XORKeyStream(p.Data, p.Data)
-	fmt.Println("Encrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
+	//fmt.Println("Encrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Decrypt() {
 	Dec.XORKeyStream(p.Data, p.Data)
-	fmt.Println("Decrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
+	//fmt.Println("Decrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Send(conn net.Conn) error {
@@ -84,7 +84,7 @@ func (p *Packet) Unmarshal() error {
 	}
 	p.FunctionName = Functions[p.FunctionHash]
 	if p.FunctionName == "" {
-		fmt.Printf("unknown function hash: 0x%X", p.FunctionHash)
+		fmt.Printf("unknown function hash: 0x%X ", p.FunctionHash)
 	}
 
 	// Get the field count

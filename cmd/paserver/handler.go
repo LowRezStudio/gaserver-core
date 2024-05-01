@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"net"
+	"strings"
 	"time"
 
 	"xiloe.fr/paserver/internal/mcts"
@@ -12,6 +13,7 @@ var handlers = map[string]func(*mcts.Packet, *net.Conn) error{
 	"PING":                  handlePing,
 	"HELLO":                 handleHello,
 	"PLAYER_SVC_USER_LOGIN": handlePlayerSVCUserLogin,
+	"CHAT_MESSAGE":          handleChatMessage,
 }
 
 func handlePing(p *mcts.Packet, conn *net.Conn) error {
@@ -35,6 +37,46 @@ func handlePing(p *mcts.Packet, conn *net.Conn) error {
 	packet.Send(*conn)
 
 	//fmt.Println("Sent PING packet back to the client")
+	return nil
+}
+
+func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
+	chatType := p.Entries["CHAT_CH_TYPE"].Value
+	message, err := p.Entries["MESSAGE"].ReadString()
+	if err != nil {
+		return err
+	}
+
+	if strings.HasPrefix(message, "/") {
+		parts := strings.SplitN(message[1:], " ", 2)
+		if len(parts) > 1 {
+			if parts[0] == "test" {
+				packet := &mcts.Packet{
+					Encrypted:    0x01,
+					FunctionName: "SHOW_MESSAGE",
+					Entries: map[string]*mcts.Entry{
+						"MESSAGE": {
+							Type:  mcts.String,
+							Value: parts[1],
+							UTF32: true,
+						},
+					},
+				}
+
+				data, err := packet.Marshal()
+				if err != nil {
+					return err
+				}
+
+				packet.Data = data
+				packet.Send(*conn)
+			}
+		}
+	}
+
+	fmt.Printf("Received chat message: %s\n", message)
+	chatMessage(int(chatType.(uint8)), message, p, conn)
+
 	return nil
 }
 
