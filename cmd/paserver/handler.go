@@ -1,12 +1,14 @@
 package main
 
 import (
+	"encoding/hex"
 	"fmt"
 	"net"
 	"strings"
 	"time"
 
 	"xiloe.fr/paserver/internal/mcts"
+	"xiloe.fr/paserver/internal/salsa20"
 )
 
 var handlers = map[string]func(*mcts.Packet, *net.Conn) error{
@@ -18,7 +20,7 @@ var handlers = map[string]func(*mcts.Packet, *net.Conn) error{
 
 func handlePing(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "PING",
 		Entries: map[string]*mcts.Entry{
 			"START_TIME": {
@@ -67,7 +69,7 @@ func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 		if len(parts) > 1 {
 			if parts[0] == "test" {
 				packet := &mcts.Packet{
-					Encrypted:    0x01,
+					Encrypted:    0x1,
 					FunctionName: "SHOW_MESSAGE",
 					Entries: map[string]*mcts.Entry{
 						"MESSAGE": {
@@ -75,11 +77,11 @@ func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 							Value: parts[1],
 							UTF32: true,
 						},
-						// "TITLE": {
-						// 	Type:  mcts.String,
-						// 	Value: "Test ?",
-						// 	UTF32: true,
-						// },
+						"TITLE": {
+							Type:  mcts.String,
+							Value: "224516",
+							UTF32: true,
+						},
 					},
 				}
 
@@ -101,8 +103,14 @@ func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 }
 
 func handleHello(p *mcts.Packet, conn *net.Conn) error {
+	copy(mcts.Key[:], p.Entries["KEY"].Value.([]byte))
+	copy(mcts.IV[:], p.Entries["IV"].Value.([]byte))
+	mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:])
+	mcts.Dec = salsa20.New(&mcts.Key, mcts.IV[:])
+	fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
+
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    1,
 		FunctionName: "HELLO",
 		Entries: map[string]*mcts.Entry{
 			"OPERATION": {
@@ -157,7 +165,7 @@ func handlePlayerSVCUserLogin(p *mcts.Packet, conn *net.Conn) error {
 
 func updateLoginStatus(conn net.Conn, msgID int) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_STATUS",
 		Entries: map[string]*mcts.Entry{
 			"MSG_ID": {
@@ -184,7 +192,7 @@ func updateLoginStatus(conn net.Conn, msgID int) error {
 
 func playerSVCUserLoginResponse(conn net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_RESPONSE",
 		Entries: map[string]*mcts.Entry{
 			"SUCCESS": {
@@ -764,7 +772,7 @@ func setCharProfiles(p *mcts.Packet) {
 
 func sendCharList(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "PLAYER_SVC_CHARACTER_LIST",
 		Entries: map[string]*mcts.Entry{
 			"PLAYER_NAME": {
@@ -788,7 +796,7 @@ func sendCharList(p *mcts.Packet, conn *net.Conn) error {
 
 func sendQueues(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "GET_TICKET_INFO",
 		Entries: map[string]*mcts.Entry{
 			"DATA_SET": {
@@ -1068,7 +1076,7 @@ func sendQueues(p *mcts.Packet, conn *net.Conn) error {
 
 func sendProfileClasses(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "GET_PROFILE_CLASSES",
 		Entries: map[string]*mcts.Entry{
 			"DATA_SET": {
@@ -1139,7 +1147,7 @@ func sendProfileClasses(p *mcts.Packet, conn *net.Conn) error {
 
 func updateInventory(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "UPDATE_INVENTORY",
 		Entries: map[string]*mcts.Entry{
 			"DATA_SET_PLAYER_INVENTORY": {
@@ -1220,7 +1228,7 @@ func updateInventory(p *mcts.Packet, conn *net.Conn) error {
 
 func chatConfig(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "CHAT_CONFIG",
 		Entries: map[string]*mcts.Entry{
 			"DATA_SET": {
@@ -1241,7 +1249,7 @@ func chatConfig(p *mcts.Packet, conn *net.Conn) error {
 
 func chatMessageId(channel int, msgid int, p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "CHAT_MESSAGE",
 		Entries: map[string]*mcts.Entry{
 			"CHAT_CH_TYPE": {
@@ -1267,7 +1275,7 @@ func chatMessageId(channel int, msgid int, p *mcts.Packet, conn *net.Conn) error
 
 func chatMessage(channel int, message string, p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "CHAT_MESSAGE",
 		Entries: map[string]*mcts.Entry{
 			"CHAT_CH_TYPE": {
@@ -1294,7 +1302,7 @@ func chatMessage(channel int, message string, p *mcts.Packet, conn *net.Conn) er
 
 func updatePlayer(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionName: "UPDATE_PLAYER",
 		Entries: map[string]*mcts.Entry{
 			"CREDIT_VALUE": {
@@ -1457,7 +1465,7 @@ func updatePlayer(p *mcts.Packet, conn *net.Conn) error {
 
 func updatePlayer2(p *mcts.Packet, conn *net.Conn) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x01,
+		Encrypted:    0x1,
 		FunctionHash: 0xB7CCC14A,
 		Entries: map[string]*mcts.Entry{
 			"ACCOUNT_ID": {

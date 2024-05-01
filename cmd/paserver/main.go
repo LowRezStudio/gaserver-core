@@ -3,14 +3,12 @@ package main
 import (
 	"bufio"
 	"encoding/binary"
-	"encoding/hex"
 	"fmt"
 	"net"
 	"os"
 	"sync"
 
 	"xiloe.fr/paserver/internal/mcts"
-	"xiloe.fr/paserver/internal/salsa20"
 )
 
 const (
@@ -19,8 +17,12 @@ const (
 )
 
 type Client struct {
-	conn   net.Conn
-	server *Server
+	conn     net.Conn
+	server   *Server
+	packets  chan *mcts.Packet
+	pktCount int
+	// enc     *cipher.Stream
+	// dec     *cipher.Stream
 }
 
 type Server struct {
@@ -68,18 +70,20 @@ func (s *Server) startServer(address string) error {
 			fmt.Println("Failed to accept connection:", err)
 			continue
 		}
-		client := &Client{conn: conn, server: s}
+		client := &Client{conn: conn, server: s, packets: make(chan *mcts.Packet, 100)}
 		s.addClient(client)
 		go client.handleConnection()
+		go s.processPacket(client)
 	}
 }
 
 func (c *Client) handleConnection() {
 	defer c.conn.Close()
+	defer close(c.packets)
+
+	reader := bufio.NewReader(c.conn)
 	for {
 		packet := &mcts.Packet{}
-		reader := bufio.NewReader(c.conn)
-
 		header := make([]byte, 4)
 		_, err := reader.Read(header)
 		if err != nil {
@@ -99,60 +103,49 @@ func (c *Client) handleConnection() {
 		packet.Encrypted = packetType
 		packet.Data = data
 
-		if packet.Encrypted != 0x0000 && packet.Encrypted != 0x0001 && packet.Encrypted != 0x0801 {
+		switch packet.Encrypted {
+		case 0x0000, 0x0001, 0x0801:
+			// ok
+		default:
+			// Unknown packet, ignore
 			continue
 		}
 
-		if packet.Encrypted == 0x0001 {
-			packet.Decrypt()
-		}
-
-		if packet.Encrypted == 0x0801 {
-			// remove the last 8 bytes (what are those?)
-			if len(packet.Data) > 8 {
-				packet.Data = packet.Data[:len(packet.Data)-8]
-			}
-
-			packet.Decrypt()
-		}
-
-		//fmt.Println("Received packet:", hex.EncodeToString(packet.Data))
-
-		c.processPacket(packet)
+		c.packets <- packet // enqueue packet
+		c.pktCount++
 	}
 }
 
-func (c *Client) processPacket(packet *mcts.Packet) {
+func (s *Server) processPacket(client *Client) {
+	for packet := range client.packets {
+		s.handlePacket(client, packet)
+		client.pktCount--
+	}
+}
+
+func (s *Server) handlePacket(client *Client, packet *mcts.Packet) {
+	if packet.Encrypted == 0x0001 || packet.Encrypted == 0x0801 {
+		// Encrypted
+		if packet.Encrypted == 0x0801 && len(packet.Data) >= 15 {
+			packet.Size -= 8
+			packet.Data = packet.Data[:len(packet.Data)-8]
+		}
+		packet.Decrypt()
+	}
+
 	err := packet.Unmarshal()
 	if err != nil {
 		fmt.Println("Error unmarshalling packet:", err)
 		return
 	}
 
-	if packet.FunctionName == "HELLO" {
-		copy(mcts.Key[:], packet.Entries["KEY"].Value.([]byte))
-		copy(mcts.IV[:], packet.Entries["IV"].Value.([]byte))
-		mcts.Enc = salsa20.New(&mcts.Key, mcts.IV[:])
-		mcts.Dec = salsa20.New(&mcts.Key, mcts.IV[:])
-		fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
-	}
-
 	handler, ok := handlers[packet.FunctionName]
 	if !ok {
 		fmt.Println("No handler found for function", packet.FunctionName)
-
-		// err := packet.Unmarshal()
-		// if err != nil {
-		// 	fmt.Println("Error unmarshalling packet:", err)
-		// }
-
-		// jsonData, _ := json.Marshal(packet)
-		// fmt.Printf("Unmarshalled packet: %s\n", jsonData)
-
 		return
 	}
 
-	err = handler(packet, &c.conn)
+	err = handler(packet, &client.conn)
 	if err != nil {
 		fmt.Println("Error handling packet:", err)
 	}
