@@ -46,19 +46,6 @@ func main() {
 	}
 	fmt.Printf("Loaded %d fields and %d function\n", len(mcts.Fields), len(mcts.Functions))
 
-	// data := []byte{0x00, 0x9b, 0xf9, 0xb3, 0x08, 0x03, 0x00, 0x04, 0xa0, 0xdf, 0x02, 0x07, 0x00, 0x68, 0x00, 0x65, 0x00, 0x6c, 0x00, 0x6c, 0x00, 0x6f, 0x00, 0x20, 0x00, 0x21, 0x00, 02, 0x10, 0xaa, 0x00, 0x8a, 0x02, 0x0f, 0x01}
-
-	// testPacket := &mcts.Packet{
-	// 	Data: data,
-	// }
-	// err = testPacket.Unmarshal()
-	// if err != nil {
-	// 	fmt.Println("Error unmarshalling packet:", err)
-	// 	return
-	// }
-	// jsonData, _ := json.Marshal(testPacket)
-	// fmt.Printf("Unmarshalled packet: %s\n", jsonData)
-
 	server := &Server{}
 	err = server.startServer(ServerAddress)
 	if err != nil {
@@ -112,7 +99,7 @@ func (c *Client) handleConnection() {
 		packet.Encrypted = packetType
 		packet.Data = data
 
-		if packet.Encrypted != 0x0001 && packet.Encrypted != 0x0000 && packet.Encrypted != 0x0801 {
+		if packet.Encrypted != 0x0000 && packet.Encrypted != 0x0001 && packet.Encrypted != 0x0801 {
 			continue
 		}
 
@@ -153,6 +140,15 @@ func (c *Client) processPacket(packet *mcts.Packet) {
 	handler, ok := handlers[packet.FunctionName]
 	if !ok {
 		fmt.Println("No handler found for function", packet.FunctionName)
+
+		// err := packet.Unmarshal()
+		// if err != nil {
+		// 	fmt.Println("Error unmarshalling packet:", err)
+		// }
+
+		// jsonData, _ := json.Marshal(packet)
+		// fmt.Printf("Unmarshalled packet: %s\n", jsonData)
+
 		return
 	}
 

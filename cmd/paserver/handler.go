@@ -40,6 +40,21 @@ func handlePing(p *mcts.Packet, conn *net.Conn) error {
 	return nil
 }
 
+func handlePlayerLogoff(p *mcts.Packet, conn *net.Conn) error {
+	mcts.Enc = nil
+	mcts.Dec = nil
+	fmt.Println("Player logged off, clearing encryption keys")
+
+	if conn != nil {
+		if err := (*conn).Close(); err != nil {
+			fmt.Println("Error closing connection:", err)
+			return err
+		}
+	}
+
+	return nil
+}
+
 func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 	chatType := p.Entries["CHAT_CH_TYPE"].Value
 	message, err := p.Entries["MESSAGE"].ReadString()
@@ -60,11 +75,11 @@ func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 							Value: parts[1],
 							UTF32: true,
 						},
-						"TITLE": {
-							Type:  mcts.String,
-							Value: "Test ?",
-							UTF32: true,
-						},
+						// "TITLE": {
+						// 	Type:  mcts.String,
+						// 	Value: "Test ?",
+						// 	UTF32: true,
+						// },
 					},
 				}
 
