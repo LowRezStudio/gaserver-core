@@ -122,9 +122,9 @@ func (c *Client) handleConnection() {
 
 		if packet.Encrypted == 0x0801 {
 			// remove the last 8 bytes (what are those?)
-			//fmt.Println("full packet:", hex.EncodeToString(packet.Data))
-			packet.Data = packet.Data[:len(packet.Data)-8]
-			//fmt.Println("lobotomized packet:", hex.EncodeToString(packet.Data))
+			if len(packet.Data) > 8 {
+				packet.Data = packet.Data[:len(packet.Data)-8]
+			}
 
 			packet.Decrypt()
 		}

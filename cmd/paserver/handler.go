@@ -60,6 +60,11 @@ func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 							Value: parts[1],
 							UTF32: true,
 						},
+						"TITLE": {
+							Type:  mcts.String,
+							Value: "Test ?",
+							UTF32: true,
+						},
 					},
 				}
 
