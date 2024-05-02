@@ -357,13 +357,1750 @@ func playerLoginResponse(conn *net.Conn) error {
 								},
 							},
 						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"NAME": {
+									Type:  mcts.String,
+									Value: "seasonticket",
+									UTF32: true,
+								},
+							},
+						},
 					},
 				},
 			},
 		},
 	}
 
-	setCharProfiles(packet)
+	//setCharProfiles(packet)
 	setServerExperiments(packet)
 	setPlayerCurrencies(packet)
 
@@ -372,13 +2109,10 @@ func playerLoginResponse(conn *net.Conn) error {
 		return err
 	}
 	packet.Data = data
+	println("Packet size: ", len(data))
 	packet.Send(*conn)
 
 	sendChatConfig(conn)
-	broadcastChatMessageId(9, 1000042183, conn)
-
-	welcomeString := fmt.Sprintf("Welcome to paserver ! Version: %s", ServerVersion)
-	broadcastChatMessageString(15, welcomeString, conn)
 	sendWelcomeMessage(conn)
 	return nil
 }
@@ -410,7 +2144,9 @@ func updateLoginStatus(conn *net.Conn, msgid int, connHandle int) error {
 }
 
 func sendWelcomeMessage(conn *net.Conn) error {
-	welcomeString := fmt.Sprintf("Welcome to paserver !\n\nVersion: %s", ServerVersion)
+	welcomeString := fmt.Sprintf("Welcome to Paserver !\nVersion: %s", ServerVersion)
+	broadcastChatMessageString(9, welcomeString, conn)
+	//broadcastChatMessageId(9, 1000042183, conn) // Welcome to Paladins !
 	packet := &mcts.Packet{
 		Encrypted:    0x1,
 		FunctionName: "SHOW_MESSAGE",

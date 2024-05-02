@@ -68,144 +68,19 @@ func setPlayerCurrencies(p *mcts.Packet) {
 }
 
 func setCharProfiles(p *mcts.Packet) {
-	rows := []mcts.Row{
-		{
-			Entries: map[string]*mcts.Entry{
-				"ACQUISITION_ID": {
-					Type:  mcts.Long,
-					Value: 0,
-				},
-				"AVAILABLE_UNTIL_DATETIME": {
-					Type:  mcts.DateTime,
-					Value: time.Now().UnixNano() + 86400000000000, // 1 day
-				},
-				"CHARACTER_ID": {
-					Type:  mcts.CharacterId,
-					Value: 16026473534,
-				},
-				"CLASS_MSG_ID": {
-					Type:  mcts.String,
-					Value: "0",
-					UTF32: true,
-				},
-				"CREDIT_VALUE": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"DATA_SET_PLAYER_INVENTORY": {
-					Type: mcts.DataSet,
-					DataSet: mcts.RowSet{
-						Rows: []mcts.Row{
-							{
-								Entries: map[string]*mcts.Entry{
-									"ACQUIRE_DATETIME": {
-										Type:  mcts.Long,
-										Value: time.Now().UnixNano() - 86400000000000, // 1 day ago
-									},
-									"CHARACTER_ID": {
-										Type:  mcts.CharacterId,
-										Value: 16026473534,
-									},
-									"INSTANCE_COUNT": {
-										Type:  mcts.Int,
-										Value: 1,
-									},
-									"IS_OWNED": {
-										Type:  mcts.Byte,
-										Value: 1,
-									},
-									"IS_TRANSIENT": {
-										Type:  mcts.Byte,
-										Value: 0,
-									},
-									"ITEM_ID": {
-										Type:  mcts.Int,
-										Value: 16531,
-									},
-									"ITEM_SUBTYPE_VALUE_ID": {
-										Type:  mcts.Int,
-										Value: 0,
-									},
-									"ITEM_TYPE_VALUE_ID": {
-										Type:  mcts.Int,
-										Value: 10230,
-									},
-									"LEVEL": {
-										Type:  mcts.Int,
-										Value: 0,
-									},
-									"PLAYER_SESSION_INVENTORY_ID": {
-										Type:  mcts.Int,
-										Value: 1,
-									},
-									"PRODUCTION_COST": {
-										Type:  mcts.Int,
-										Value: 0,
-									},
-									"REF_BOT_ID": {
-										Type:  mcts.Int,
-										Value: 2362,
-									},
-									"REMAINING_SECONDS": {
-										Type:  mcts.Int,
-										Value: 0,
-									},
-								},
-							},
-						},
-					},
-				},
-				"OWNERSHIP_VALUE_ID": {
-					Type:  mcts.Int,
-					Value: 10147,
-				},
-				"PERK_ONE": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"PERK_THREE": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"PERK_TWO": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"PROFILE_ID": {
-					Type:  mcts.Int,
-					Value: 2362,
-				},
-				"REMAINING_SECONDS": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"SELECTION_ORDER": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"SKIN_ITEM_ID": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"TIME_PLAYED_SECS": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"VOICE_PACK_VALUE_ID": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"XP_LEVEL": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-				"XP_VALUE": {
-					Type:  mcts.Int,
-					Value: 0,
-				},
-			},
-		},
-	}
+	rows, inventory := []mcts.Row{}, []mcts.Row{}
+
+	inventory = append(inventory, makeCharProfileInventory(1, 16026473534, 2362, 16531, 10230, 0, 0))
+	rows = append(rows, makeCharProfile(16026473534, 2362, "0", 0, 10147, 0, 0, 0, inventory))
+
+	inventory = append(inventory, makeCharProfileInventory(1, 16026473533, 2529, 24885, 10230, 0, 0))
+	rows = append(rows, makeCharProfile(16026473533, 2529, "0", 0, 10147, 0, 0, 0, inventory))
+
+	inventory = append(inventory, makeCharProfileInventory(1, 16026473532, 2285, 14173, 10230, 0, 0))
+	rows = append(rows, makeCharProfile(16026473532, 2285, "0", 0, 10147, 15177, 352307, 352307, inventory))
+
+	inventory = append(inventory, makeCharProfileInventory(1, 16026473531, 2491, 23301, 10230, 0, 0))
+	rows = append(rows, makeCharProfile(16026473531, 2491, "0", 0, 10147, 0, 0, 0, inventory))
 
 	p.Entries["DATA_SET_CHAR_PROFILES"] = &mcts.Entry{
 		Type: mcts.DataSet,
@@ -213,6 +88,151 @@ func setCharProfiles(p *mcts.Packet) {
 			Rows: rows,
 		},
 	}
+}
+
+func makeCharProfile(charId int, refbotid int, classid string, creditvalue int, ownershipid int, skinid int, xplevel int, xpvalue int, playerinventory []mcts.Row) mcts.Row {
+	row := mcts.Row{
+		Entries: map[string]*mcts.Entry{
+			"ACQUISITION_ID": {
+				Type:  mcts.Long,
+				Value: 0,
+			},
+			"AVAILABLE_UNTIL_DATETIME": {
+				Type:  mcts.DateTime,
+				Value: time.Now().UnixNano() + 86400000000000, // 1 day
+			},
+			"CHARACTER_ID": {
+				Type:  mcts.CharacterId,
+				Value: charId,
+			},
+			"CLASS_MSG_ID": {
+				Type:  mcts.String,
+				Value: classid,
+				UTF32: true,
+			},
+			"CREDIT_VALUE": {
+				Type:  mcts.Int,
+				Value: creditvalue,
+			},
+			"OWNERSHIP_VALUE_ID": {
+				Type:  mcts.Int,
+				Value: ownershipid,
+			},
+			"PERK_ONE": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"PERK_THREE": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"PERK_TWO": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"PROFILE_ID": {
+				Type:  mcts.Int,
+				Value: refbotid,
+			},
+			"REMAINING_SECONDS": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"SELECTION_ORDER": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"SKIN_ITEM_ID": {
+				Type:  mcts.Int,
+				Value: skinid,
+			},
+			"TIME_PLAYED_SECS": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"VOICE_PACK_VALUE_ID": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"XP_LEVEL": {
+				Type:  mcts.Int,
+				Value: xplevel,
+			},
+			"XP_VALUE": {
+				Type:  mcts.Int,
+				Value: xpvalue,
+			},
+		},
+	}
+
+	row.Entries["DATA_SET_PLAYER_INVENTORY"] = &mcts.Entry{
+		Type: mcts.DataSet,
+		DataSet: mcts.RowSet{
+			Rows: playerinventory,
+		},
+	}
+
+	return row
+}
+
+func makeCharProfileInventory(sessioninventory int, charId int, refbotid int, itemid int, itemtypeid int, itemsubtypeid int, transient int) mcts.Row {
+	row := mcts.Row{
+		Entries: map[string]*mcts.Entry{
+			"ACQUIRE_DATETIME": {
+				Type:  mcts.Long,
+				Value: time.Now().UnixNano() - 86400000000000, // 1 day ago
+			},
+			"CHARACTER_ID": {
+				Type:  mcts.CharacterId,
+				Value: charId,
+			},
+			"INSTANCE_COUNT": {
+				Type:  mcts.Int,
+				Value: 1,
+			},
+			"IS_OWNED": {
+				Type:  mcts.Byte,
+				Value: 1,
+			},
+			"IS_TRANSIENT": {
+				Type:  mcts.Byte,
+				Value: transient,
+			},
+			"ITEM_ID": {
+				Type:  mcts.Int,
+				Value: itemid,
+			},
+			"ITEM_SUBTYPE_VALUE_ID": {
+				Type:  mcts.Int,
+				Value: itemsubtypeid,
+			},
+			"ITEM_TYPE_VALUE_ID": {
+				Type:  mcts.Int,
+				Value: itemtypeid,
+			},
+			"LEVEL": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"PLAYER_SESSION_INVENTORY_ID": {
+				Type:  mcts.Int,
+				Value: sessioninventory,
+			},
+			"PRODUCTION_COST": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+			"REF_BOT_ID": {
+				Type:  mcts.Int,
+				Value: refbotid,
+			},
+			"REMAINING_SECONDS": {
+				Type:  mcts.Int,
+				Value: 0,
+			},
+		},
+	}
+	return row
 }
 
 func sendCharList(p *mcts.Packet, conn *net.Conn) error {

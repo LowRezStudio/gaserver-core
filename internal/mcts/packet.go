@@ -28,39 +28,69 @@ var Enc cipher.Stream
 var Dec cipher.Stream
 
 func (p *Packet) Encrypt() {
-	Enc.XORKeyStream(p.Data, p.Data)
-	//fmt.Println("Encrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
+	const chunkSize = 0x7FE
+	dataSize := len(p.Data)
+	for offset := 0; offset < dataSize; offset += chunkSize {
+		end := offset + chunkSize
+		if end > dataSize {
+			end = dataSize
+		}
+		// Encrypt by chunks of 0x7FE bytes (big packets :LMAO:)
+		Enc.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
+		fmt.Println("Encrypted chunk:", offset, end, end-offset)
+	}
+	//Enc.XORKeyStream(p.Data, p.Data)
 }
 
 func (p *Packet) Decrypt() {
 	Dec.XORKeyStream(p.Data, p.Data)
-	//fmt.Println("Decrypted packet", len(p.Data)) //, hex.EncodeToString(p.Data))
 }
 
 func (p *Packet) Send(conn net.Conn) error {
-	// If packetSize is > 0x7FE send multiple packets
-	packetCount := float64(p.Size) / float64(0x7FE)
-	for i := 0; i < int(packetCount)+1; i++ {
+	if p.Size >= 0x7FE {
 		if p.Encrypted == 0x0001 {
 			p.Encrypt()
 		}
 
-		if p.Size > 0x7FE {
-			p.Size -= 0x7FE
-			p.Data = p.Data[0x7FE:]
+		totalBytesSent := 0 // Total bytes sent including headers
+		for p.Size > 0 {
+			chunkSize := min(p.Size, 0x5B4)
+
+			// Prepend the header if it's the start or after every 0x7FE bytes sent
+			if totalBytesSent%0x7FE == 0 {
+				packetHeader := []byte{0x00, 0x00, 0x00, byte(p.Encrypted)}
+				if _, err := conn.Write(packetHeader); err != nil {
+					return fmt.Errorf("failed to send packet header: %w", err)
+				}
+				totalBytesSent += 4 // Header size
+			}
+
+			if _, err := conn.Write(p.Data[:chunkSize]); err != nil {
+				return fmt.Errorf("failed to send packet chunk: %w", err)
+			}
+
+			p.Data = p.Data[chunkSize:]
+			p.Size -= chunkSize
+			totalBytesSent += int(chunkSize)
 		}
 
-		// TODO: account for 0x0801 packet type
-		packetSize := make([]byte, 2)
-		binary.LittleEndian.PutUint16(packetSize, p.Size)
-		p.Data = append([]byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}, p.Data...)
-
-		if _, err := conn.Write(p.Data); err != nil {
-			return fmt.Errorf("failed to send packet: %w", err)
-		}
-
-		//fmt.Println("Sent packet:", p.Size)
+		return nil
 	}
+
+	if p.Encrypted == 0x0001 {
+		p.Encrypt()
+	}
+
+	// Smaller packets handling
+	packetSize := make([]byte, 2)
+	binary.LittleEndian.PutUint16(packetSize, uint16(p.Size))
+	packetHeader := []byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}
+	p.Data = append(packetHeader, p.Data...)
+
+	if _, err := conn.Write(p.Data); err != nil {
+		return fmt.Errorf("failed to send packet: %w", err)
+	}
+	fmt.Println("Sent packet:", len(p.Data))
 
 	return nil
 }
