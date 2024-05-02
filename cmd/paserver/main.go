@@ -8,6 +8,7 @@ import (
 	"os"
 	"sync"
 
+	"xiloe.fr/paserver/cmd/paserver/handlers"
 	"xiloe.fr/paserver/internal/mcts"
 )
 
@@ -124,7 +125,7 @@ func (s *Server) processPacket(client *Client) {
 }
 
 func (s *Server) handlePacket(client *Client, packet *mcts.Packet) {
-	if packet.Encrypted == 0x0001 || packet.Encrypted == 0x0801 {
+	if (packet.Encrypted == 0x0001 || packet.Encrypted == 0x0801) && len(packet.Data) >= 5 {
 		// Encrypted
 		if packet.Encrypted == 0x0801 && len(packet.Data) >= 15 {
 			packet.Size -= 8
@@ -139,7 +140,7 @@ func (s *Server) handlePacket(client *Client, packet *mcts.Packet) {
 		return
 	}
 
-	handler, ok := handlers[packet.FunctionName]
+	handler, ok := handlers.Handlers[packet.FunctionName]
 	if !ok {
 		fmt.Println("No handler found for function", packet.FunctionName)
 		return

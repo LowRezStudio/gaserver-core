@@ -306,7 +306,7 @@ func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 		case uint64:
 			entry.Value = uint64(entry.Value.(uint64))
 		case float32:
-			entry.Value = float32(entry.Value.(float32))
+			entry.Value = float64(entry.Value.(float32))
 		case float64:
 			entry.Value = float64(entry.Value.(float64))
 		}
@@ -337,7 +337,7 @@ func (g *EntryGroup) Marshal(buf *bytes.Buffer) error {
 			}
 			switch entry.Value.(type) {
 			case float32:
-				if err := binary.Write(buf, binary.LittleEndian, float32(entry.Value.(float32))); err != nil {
+				if err := binary.Write(buf, binary.LittleEndian, float64(entry.Value.(float32))); err != nil {
 					return fmt.Errorf("failed to write entry data: %w", err)
 				}
 			case float64:
@@ -659,6 +659,10 @@ func calculateByteSize(value interface{}) int {
 		bitLength = bits.Len64(uint64(v))
 	case int: // assuming int is either 32 or 64 bits
 		bitLength = bits.Len(uint(v))
+	case float32:
+		bitLength = bits.Len32(math.Float32bits(v))
+	case float64:
+		bitLength = bits.Len64(math.Float64bits(v))
 	default:
 		//fmt.Printf("Unsupported type %T\n", v)
 		return 0
