@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"crypto/cipher"
 	"encoding/binary"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"net"
@@ -37,7 +38,7 @@ func (p *Packet) Encrypt() {
 		}
 		// Encrypt by chunks of 0x7FE bytes (big packets :LMAO:)
 		Enc.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
-		fmt.Println("Encrypted chunk:", offset, end, end-offset)
+		//fmt.Println("Encrypted chunk:", offset, end, end-offset)
 	}
 	//Enc.XORKeyStream(p.Data, p.Data)
 }
@@ -47,38 +48,60 @@ func (p *Packet) Decrypt() {
 }
 
 func (p *Packet) Send(conn net.Conn) error {
+	if p.Encrypted == 0x0001 {
+		p.Encrypt()
+	}
+
 	if p.Size >= 0x7FE {
-		if p.Encrypted == 0x0001 {
-			p.Encrypt()
-		}
-
-		totalBytesSent := 0 // Total bytes sent including headers
+		totalBytesSent := 0
+		buf := bytes.NewBuffer(make([]byte, 0, 0x5B4))
 		for p.Size > 0 {
-			chunkSize := min(p.Size, 0x5B4)
+			buf.Reset()
 
-			// Prepend the header if it's the start or after every 0x7FE bytes sent
-			if totalBytesSent%0x7FE == 0 {
-				packetHeader := []byte{0x00, 0x00, 0x00, byte(p.Encrypted)}
-				if _, err := conn.Write(packetHeader); err != nil {
-					return fmt.Errorf("failed to send packet header: %w", err)
+			for buf.Available() > 0 && p.Size > 0 {
+				var chunkSize int
+				if totalBytesSent%0x7FE == 0 {
+					packetHeader := []byte{0x00, 0x00, 0x00, byte(p.Encrypted)}
+
+					if p.Size >= 0x7FE {
+						chunkSize = buf.Available()
+					} else {
+						chunkSize = min(int(p.Size), buf.Available())
+						packetSize := make([]byte, 2)
+						binary.LittleEndian.PutUint16(packetSize, uint16(p.Size))
+						packetHeader = []byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}
+					}
+
+					buf.Write(packetHeader)
+
+				} else {
+					remainder := totalBytesSent % 0x7FE
+					chunkSize = 0x7FE - remainder
+					chunkSize = min(int(chunkSize), int(buf.Available()))
+					if p.Size < 0x7FE {
+						chunkSize = min(int(p.Size), chunkSize)
+					}
 				}
-				totalBytesSent += 4 // Header size
+
+				buf.Write(p.Data[:chunkSize])
+				p.Data = p.Data[chunkSize:]
+				p.Size -= uint16(chunkSize)
+
+				if totalBytesSent%0x7FE == 0 {
+					chunkSize += 4
+					totalBytesSent += chunkSize - 4
+				} else {
+					totalBytesSent += chunkSize
+				}
 			}
 
-			if _, err := conn.Write(p.Data[:chunkSize]); err != nil {
-				return fmt.Errorf("failed to send packet chunk: %w", err)
+			if _, err := conn.Write(buf.Bytes()); err != nil {
+				return fmt.Errorf("failed to send packet: %w", err)
 			}
-
-			p.Data = p.Data[chunkSize:]
-			p.Size -= chunkSize
-			totalBytesSent += int(chunkSize)
+			//fmt.Println("Sent packet:", len(buf.Bytes()))
 		}
 
 		return nil
-	}
-
-	if p.Encrypted == 0x0001 {
-		p.Encrypt()
 	}
 
 	// Smaller packets handling
@@ -90,13 +113,14 @@ func (p *Packet) Send(conn net.Conn) error {
 	if _, err := conn.Write(p.Data); err != nil {
 		return fmt.Errorf("failed to send packet: %w", err)
 	}
-	fmt.Println("Sent packet:", len(p.Data))
+	//fmt.Println("Sent packet:", len(p.Data))
 
 	return nil
 }
 
 func (p *Packet) Unmarshal() error {
 	if len(p.Data) < 5 {
+		fmt.Printf("Packet is too short, data: %s\n", hex.EncodeToString(p.Data))
 		return errors.New("packet data is too short")
 	}
 
