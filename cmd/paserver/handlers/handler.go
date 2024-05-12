@@ -10,10 +10,11 @@ import (
 const ServerVersion = "0.0.1-dev"
 
 var Handlers = map[string]func(*mcts.Packet, *net.Conn) error{
-	"PING":                  handlePing,
-	"HELLO":                 handleHello,
-	"CHAT_MESSAGE":          handleChatMessage,
-	"PLAYER_SVC_USER_LOGIN": handlePlayerLogin,
+	"PING":                      handlePing,
+	"HELLO":                     handleHello,
+	"CHAT_MESSAGE":              handleChatMessage,
+	"PLAYER_SVC_USER_LOGIN":     handlePlayerLogin,
+	"PLAYER_SVC_CHARACTER_LIST": sendCharList,
 }
 
 func handlePing(p *mcts.Packet, conn *net.Conn) error {

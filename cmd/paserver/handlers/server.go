@@ -18,16 +18,30 @@ func setServerExperiments(p *mcts.Packet) {
 				},
 			},
 		},
+		// {
+		// 	Entries: map[string]*mcts.Entry{
+		// 		"KEY_NAME_TEXT": {
+		// 			Type:  mcts.String,
+		// 			Value: "ENABLE_2023_STORE_LANDING_UI",
+		// 			UTF32: true,
+		// 		},
+		// 		"TEXT_VALUE": {
+		// 			Type:  mcts.String,
+		// 			Value: "false",
+		// 			UTF32: true,
+		// 		},
+		// 	},
+		// },
 		{
 			Entries: map[string]*mcts.Entry{
 				"KEY_NAME_TEXT": {
 					Type:  mcts.String,
-					Value: "ENABLE_2023_STORE_LANDING_UI",
+					Value: "ENABLE_BOUNTY_STORE",
 					UTF32: true,
 				},
 				"TEXT_VALUE": {
 					Type:  mcts.String,
-					Value: "false",
+					Value: "true",
 					UTF32: true,
 				},
 			},
@@ -36,7 +50,21 @@ func setServerExperiments(p *mcts.Packet) {
 			Entries: map[string]*mcts.Entry{
 				"KEY_NAME_TEXT": {
 					Type:  mcts.String,
-					Value: "ENABLE_BOUNTY_STORE",
+					Value: "DAILY_REWARDS_CLAIM_BUTTON",
+					UTF32: true,
+				},
+				"TEXT_VALUE": {
+					Type:  mcts.String,
+					Value: "true",
+					UTF32: true,
+				},
+			},
+		},
+		{
+			Entries: map[string]*mcts.Entry{
+				"KEY_NAME_TEXT": {
+					Type:  mcts.String,
+					Value: "ENABLE_CLIENT_LOGGING",
 					UTF32: true,
 				},
 				"TEXT_VALUE": {

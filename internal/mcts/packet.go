@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"crypto/cipher"
 	"encoding/binary"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"net"
@@ -120,7 +119,6 @@ func (p *Packet) Send(conn net.Conn) error {
 
 func (p *Packet) Unmarshal() error {
 	if len(p.Data) < 5 {
-		fmt.Printf("Packet is too short, data: %s\n", hex.EncodeToString(p.Data))
 		return errors.New("packet data is too short")
 	}
 

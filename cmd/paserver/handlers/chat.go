@@ -15,7 +15,7 @@ func handleChatMessage(p *mcts.Packet, conn *net.Conn) error {
 		return err
 	}
 
-	if strings.HasPrefix(message, "/") {
+	if strings.HasPrefix(message, ".") {
 		parts := strings.SplitN(message[1:], " ", 2)
 		if len(parts) > 1 {
 			if parts[0] == "test" {
