@@ -383,6 +383,165 @@ func playerLoginResponse(conn *net.Conn) error {
 					},
 				},
 			},
+			"DATA_SET_MAP_GAMES": {
+				Type: mcts.DataSet,
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: map[string]*mcts.Entry{
+								"CLOSE_ON_EMPTY_FLAG": {
+									Type:  mcts.String,
+									Value: "y",
+									UTF32: true,
+								},
+								"DESC_MSG_ID": {
+									Type:  mcts.Int,
+									Value: 0,
+								},
+								"FRIENDLY_NAME_MSG_ID": {
+									Type:  mcts.Int,
+									Value: 185326,
+								},
+								"GAME_CLASS_NAME": {
+									Type:  mcts.String,
+									Value: "TgGame.TgGame_Paladins_ShootingRange",
+									UTF32: true,
+								},
+								"MAP_FILENAME": {
+									Type:  mcts.String,
+									Value: "Shootingrange_P",
+									UTF32: true,
+								},
+								"MAP_GAME_ID": {
+									Type:  mcts.Int,
+									Value: 1644,
+								},
+								"MAP_TYPE": {
+									Type:  mcts.Int,
+									Value: 847,
+								},
+								"MAX_PLAYERS_PER_TEAM": {
+									Type:  mcts.Int,
+									Value: 0,
+								},
+								"NAME_MSG_ID": {
+									Type:  mcts.Int,
+									Value: 185327,
+								},
+								"NON_COMBAT": {
+									Type:  mcts.Byte,
+									Value: 0,
+								},
+								"PARAMETERS": {
+									Type:  mcts.String,
+									Value: "",
+								},
+								"PLAYER_CAP_HARD": {
+									Type:  mcts.Int,
+									Value: 5,
+								},
+								"PLAYER_CAP_SOFT": {
+									Type:  mcts.Int,
+									Value: 5,
+								},
+								"SEASON_VALUE_ID": {
+									Type:  mcts.Int,
+									Value: 0,
+								},
+								"TEAM_COUNT_MAX": {
+									Type:  mcts.Int,
+									Value: 5,
+								},
+								"TEAM_COUNT_MIN": {
+									Type:  mcts.Int,
+									Value: 1,
+								},
+								"TEAM_REQUIRED_FLAG": {
+									Type:  mcts.String,
+									Value: "n",
+									UTF32: true,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"CLOSE_ON_EMPTY_FLAG": {
+									Type:  mcts.String,
+									Value: "y",
+									UTF32: true,
+								},
+								"DESC_MSG_ID": {
+									Type:  mcts.Int,
+									Value: 0,
+								},
+								"FRIENDLY_NAME_MSG_ID": {
+									Type:  mcts.Int,
+									Value: 185328,
+								},
+								"GAME_CLASS_NAME": {
+									Type:  mcts.String,
+									Value: "TgGame.TgGame_Paladins_ShootingRange",
+									UTF32: true,
+								},
+								"MAP_FILENAME": {
+									Type:  mcts.String,
+									Value: "Shootingrange_P",
+									UTF32: true,
+								},
+								"MAP_GAME_ID": {
+									Type:  mcts.Int,
+									Value: 1615,
+								},
+								"MAP_TYPE": {
+									Type:  mcts.Int,
+									Value: 10100,
+								},
+								"MAX_PLAYERS_PER_TEAM": {
+									Type:  mcts.Int,
+									Value: 0,
+								},
+								"NAME_MSG_ID": {
+									Type:  mcts.Int,
+									Value: 185329,
+								},
+								"NON_COMBAT": {
+									Type:  mcts.Byte,
+									Value: 0,
+								},
+								"PARAMETERS": {
+									Type:  mcts.String,
+									Value: "",
+								},
+								"PLAYER_CAP_HARD": {
+									Type:  mcts.Int,
+									Value: 150,
+								},
+								"PLAYER_CAP_SOFT": {
+									Type:  mcts.Int,
+									Value: 140,
+								},
+								"SEASON_VALUE_ID": {
+									Type:  mcts.Int,
+									Value: 0,
+								},
+								"TEAM_COUNT_MAX": {
+									Type:  mcts.Int,
+									Value: 1,
+								},
+								"TEAM_COUNT_MIN": {
+									Type:  mcts.Int,
+									Value: 1,
+								},
+								"TEAM_REQUIRED_FLAG": {
+									Type:  mcts.String,
+									Value: "n",
+									UTF32: true,
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 
@@ -391,6 +550,7 @@ func playerLoginResponse(conn *net.Conn) error {
 	setPlayerInventory(packet)
 	setServerExperiments(packet)
 	setPlayerCurrencies(packet)
+	//setGameMaps(packet)
 
 	data, err := packet.Marshal()
 	if err != nil {

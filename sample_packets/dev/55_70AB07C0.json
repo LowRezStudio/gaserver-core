@@ -1,0 +1,53 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "",
+    "entry_count": 1,
+    "entries": {
+      "DATA_SET": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "LEAGUE_ID": {
+                  "value": 7,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAGUE_TIER_ID": {
+                  "value": 71,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_ID": {
+                  "value": 38654955314,
+                  "dataset": {},
+                  "type": "PlayerId"
+                }
+              }
+            },
+            {
+              "entries": {
+                "LEAGUE_ID": {
+                  "value": 8,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAGUE_TIER_ID": {
+                  "value": 99,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_ID": {
+                  "value": 38654955314,
+                  "dataset": {},
+                  "type": "PlayerId"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      }
+    }
+  }

@@ -1,0 +1,32 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "VIVOX_INFO",
+    "entry_count": 4,
+    "entries": {
+      "VIVOX_AUTH_KEY": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "e30.eyJpc3MiOiJwYWxhZGlucy1nc2MiLCJleHAiOjE3MTM3Mjk1NjgsInZ4YSI6ImxvZ2luIiwidnhpIjoyOSwiZiI6InNpcDouM2NmMzIuQGhycGQudml2b3guY29tIn0.AWUU7c--XEuChyOn0DJusvVP7CteSJZWL4mlz-Xyqzo"
+      },
+      "VIVOX_ISSUER": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "paladins-gsc"
+      },
+      "VIVOX_PLAYER_ID": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": ".3cf32."
+      },
+      "VIVOX_SERVER": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "hrpd.vivox.com"
+      }
+    }
+  }

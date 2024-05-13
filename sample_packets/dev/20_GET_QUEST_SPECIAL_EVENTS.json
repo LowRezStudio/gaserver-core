@@ -1,0 +1,339 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "GET_QUEST_SPECIAL_EVENTS",
+    "entry_count": 1,
+    "entries": {
+      "DATA_SET": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "ACTIVITY_GOAL_ID": {
+                  "value": 8486,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ACTIVITY_ID": {
+                  "value": 3815,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COMPLETE_COUNT": {
+                  "value": 280000,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 804416,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "END_SEC": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ICON_ID": {
+                  "value": 7128,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 122531,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME_MSG_ID": {
+                  "value": 804415,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TYPE_VALUE_ID": {
+                  "value": 10316,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "ACTIVITY_GOAL_ID": {
+                  "value": 8485,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ACTIVITY_ID": {
+                  "value": 3814,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COMPLETE_COUNT": {
+                  "value": 2,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 804414,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "END_SEC": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ICON_ID": {
+                  "value": 7128,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 26916,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME_MSG_ID": {
+                  "value": 804412,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TYPE_VALUE_ID": {
+                  "value": 10316,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "ACTIVITY_GOAL_ID": {
+                  "value": 8483,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ACTIVITY_ID": {
+                  "value": 3812,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COMPLETE_COUNT": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 804407,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "END_SEC": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ICON_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 26916,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME_MSG_ID": {
+                  "value": 804406,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TYPE_VALUE_ID": {
+                  "value": 10316,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "ACTIVITY_GOAL_ID": {
+                  "value": 8484,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ACTIVITY_ID": {
+                  "value": 3813,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COMPLETE_COUNT": {
+                  "value": 3,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 804411,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "END_SEC": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ICON_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 26916,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME_MSG_ID": {
+                  "value": 804409,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TYPE_VALUE_ID": {
+                  "value": 10316,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "ACTIVITY_GOAL_ID": {
+                  "value": 4510,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ACTIVITY_ID": {
+                  "value": 2632,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COMPLETE_COUNT": {
+                  "value": 5,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 223935,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "END_SEC": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ICON_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 115759,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME_MSG_ID": {
+                  "value": 223936,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TYPE_VALUE_ID": {
+                  "value": 10317,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "ACTIVITY_GOAL_ID": {
+                  "value": 5539,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ACTIVITY_ID": {
+                  "value": 2861,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COMPLETE_COUNT": {
+                  "value": 3,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 239472,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "END_SEC": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ICON_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 115682,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME_MSG_ID": {
+                  "value": 239473,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TYPE_VALUE_ID": {
+                  "value": 10310,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      }
+    }
+  }

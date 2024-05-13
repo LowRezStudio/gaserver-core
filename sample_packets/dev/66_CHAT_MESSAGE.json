@@ -1,0 +1,29 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "CHAT_MESSAGE",
+    "entry_count": 4,
+    "entries": {
+      "CHAT_CH_TYPE": {
+        "value": 15,
+        "dataset": {},
+        "type": "Int"
+      },
+      "LANG_ID": {
+        "value": 1,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MESSAGE": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "test"
+      },
+      "SENDER_PLAYER_ID": {
+        "value": 38654955314,
+        "dataset": {},
+        "type": "PlayerId"
+      }
+    }
+  }

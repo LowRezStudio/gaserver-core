@@ -1,0 +1,59 @@
+{
+  "size": 0,
+  "encrypted": 0,
+  "function_name": "PLAYER_INFO_UPDATE",
+  "entry_count": 1,
+  "entries": {
+    "DATA_SET": {
+      "dataset": {
+        "rows": [
+          {
+            "entries": {
+              "AVATAR_ITEM_ID": {
+                "value": 27651,
+                "dataset": {},
+                "type": "Int"
+              },
+              "DATA_SET_PLAYER_PORTAL_INFO": {
+                "dataset": {},
+                "type": "DataSet"
+              },
+              "NAME": {
+                "dataset": {},
+                "is_utf32": true,
+                "type": "String",
+                "value": "IAmTheLaw"
+              },
+              "OFFLINE_FLAG": {
+                "value": 1,
+                "dataset": {},
+                "type": "Byte"
+              },
+              "PLAYER_ID": {
+                "value": 38654955315,
+                "dataset": {},
+                "type": "PlayerId"
+              },
+              "PORTAL_ID": {
+                "value": 0,
+                "dataset": {},
+                "type": "Int"
+              },
+              "SYS_SITE_ID": {
+                "value": 2,
+                "dataset": {},
+                "type": "Int"
+              },
+              "XP_LEVEL": {
+                "value": 895910752,
+                "dataset": {},
+                "type": "Int"
+              }
+            }
+          }
+        ]
+      },
+      "type": "DataSet"
+    }
+  }
+}

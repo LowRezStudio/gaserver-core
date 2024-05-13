@@ -1,0 +1,103 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "",
+    "entry_count": 1,
+    "entries": {
+      "DATA_SET_STREAMS": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "ACTIVE_FLAG": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "y"
+                },
+                "CHANNEL_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "Card Tutorial"
+                },
+                "CONNECTION_TYPE_VALUE_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FLAGS": {
+                  "value": 65536,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "IMAGE_STACK_INDEX": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "Card Tutorial"
+                },
+                "NAME_MSG_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "REF_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Long"
+                },
+                "SORT_ORDER": {
+                  "value": 50,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "STREAM_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "http://www.youtube.com/embed/qyNk6YMNf-s?rel=0&vq=hd720&autoplay=1"
+                },
+                "STREAM_NAME_MSG_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "STREAM_TYPE_VALUE_ID": {
+                  "value": 11427,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "TITLE": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "VIDEO_STREAM_ID": {
+                  "value": 522,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "VIEWER_COUNT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      }
+    }
+  }

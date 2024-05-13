@@ -1,0 +1,804 @@
+// DATA_SET
+{
+    "entries": {
+      "ACCESS_FLAGS": {
+        "value": 0,
+        "dataset": {},
+        "type": "Long"
+      },
+      "ACTIVE_FLAG": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "y"
+      },
+      "ALLOW_LIVE_SPECTATE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "ALLOW_THIRD_PERSON_TOGGLE": {
+        "value": 1,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "ALL_CLASSES_AVAIL_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "BOT_SPAWN_TABLE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "CLOSE_FLAG": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "n"
+      },
+      "CUSTOM_MAX_PLAYERS_PER_SIDE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "CUSTOM_MIN_PLAYERS_PER_SIDE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "DATA_SET_BANNED_ITEMS": {
+        "dataset": {},
+        "type": "DataSet"
+      },
+      "DATA_SET_KEY_VALUES": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "KEY_NAME_TEXT": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "AllowRemounting"
+                },
+                "STRING_VALUE": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "false"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "DATA_SET_QPARTITION_SYSTEM": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "CLIENT_TYPES_BITMASK": {
+                  "value": 62,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CROSSPLAY_CHECK_DISABLED_FLAG": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+                  "dataset": {},
+                  "type": "DataSet"
+                },
+                "INPUT_TYPES_BITMASK": {
+                  "value": 6,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MAX": {
+                  "value": 4294967295,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MIN": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_NUMBER": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_REDIRECT_NUMBER": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CLIENT_TYPES_BITMASK": {
+                  "value": 62,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CROSSPLAY_CHECK_DISABLED_FLAG": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+                  "dataset": {},
+                  "type": "DataSet"
+                },
+                "INPUT_TYPES_BITMASK": {
+                  "value": 2,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MAX": {
+                  "value": 4294967295,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MIN": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_NUMBER": {
+                  "value": 2,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_REDIRECT_NUMBER": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CLIENT_TYPES_BITMASK": {
+                  "value": 62,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CROSSPLAY_CHECK_DISABLED_FLAG": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+                  "dataset": {},
+                  "type": "DataSet"
+                },
+                "INPUT_TYPES_BITMASK": {
+                  "value": 4,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MAX": {
+                  "value": 4294967295,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MIN": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_NUMBER": {
+                  "value": 3,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_REDIRECT_NUMBER": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CLIENT_TYPES_BITMASK": {
+                  "value": 8,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CROSSPLAY_CHECK_DISABLED_FLAG": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+                  "dataset": {},
+                  "type": "DataSet"
+                },
+                "INPUT_TYPES_BITMASK": {
+                  "value": 6,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MAX": {
+                  "value": 4294967295,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MIN": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_NUMBER": {
+                  "value": 4,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_REDIRECT_NUMBER": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CLIENT_TYPES_BITMASK": {
+                  "value": 16,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CROSSPLAY_CHECK_DISABLED_FLAG": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+                  "dataset": {},
+                  "type": "DataSet"
+                },
+                "INPUT_TYPES_BITMASK": {
+                  "value": 6,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MAX": {
+                  "value": 4294967295,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL_MIN": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_NUMBER": {
+                  "value": 5,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PARTITION_REDIRECT_NUMBER": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "DATA_SET_ROTATION_LIST": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "DATA_SET": {
+                  "dataset": {
+                    "rows": [
+                      {
+                        "entries": {
+                          "MAP_SELECTION_LIST_ID": {
+                            "value": 669,
+                            "dataset": {},
+                            "type": "Int"
+                          },
+                          "NAME": {
+                            "dataset": {},
+                            "is_utf32": true,
+                            "type": "String",
+                            "value": "LIVE Shooting Range"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "type": "DataSet"
+                },
+                "DATA_SET_SELECTION_ITEMS": {
+                  "dataset": {
+                    "rows": [
+                      {
+                        "entries": {
+                          "MAP_GAME_ID": {
+                            "value": 1615,
+                            "dataset": {},
+                            "type": "Int"
+                          },
+                          "MAP_NAME": {
+                            "dataset": {},
+                            "is_utf32": true,
+                            "type": "String",
+                            "value": "LIVE Shooting Range Local"
+                          },
+                          "NAME_MSG_ID": {
+                            "value": 185329,
+                            "dataset": {},
+                            "type": "Int"
+                          },
+                          "SELECTION_CHANCE": {
+                            "value": 0,
+                            "dataset": {},
+                            "type": "Float"
+                          },
+                          "TYPE_VALUE_ID": {
+                            "value": 10100,
+                            "dataset": {},
+                            "type": "Int"
+                          }
+                        }
+                      },
+                      {
+                        "entries": {
+                          "MAP_GAME_ID": {
+                            "value": 1644,
+                            "dataset": {},
+                            "type": "Int"
+                          },
+                          "MAP_NAME": {
+                            "dataset": {},
+                            "is_utf32": true,
+                            "type": "String",
+                            "value": "LIVE Shooting Range"
+                          },
+                          "NAME_MSG_ID": {
+                            "value": 185327,
+                            "dataset": {},
+                            "type": "Int"
+                          },
+                          "SELECTION_CHANCE": {
+                            "value": 0,
+                            "dataset": {},
+                            "type": "Float"
+                          },
+                          "TYPE_VALUE_ID": {
+                            "value": 847,
+                            "dataset": {},
+                            "type": "Int"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "type": "DataSet"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "DESERTER_FLAG": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "n"
+      },
+      "DIFFICULTY_VALUE_ID": {
+        "value": 11387,
+        "dataset": {},
+        "type": "Int"
+      },
+      "FORCEPVE_MIN_LEVEL": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "FORCEPVE_UNTIL_MATCHES": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "FORCEPVE_UNTIL_WINS": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "FRIEND_SLOTS": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "GAME_MODE_VALUE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "GAME_TYPE_VALUE_ID": {
+        "value": 11397,
+        "dataset": {},
+        "type": "Int"
+      },
+      "GOD_LEVEL_REQUIRED": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "GOD_LEVEL_REQUIRED_COUNT": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "ICON_ID": {
+        "value": 7368,
+        "dataset": {},
+        "type": "Int"
+      },
+      "INSTANCE_COUNT": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "IN_SAFEMODE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "IS_DRAFT_MODE_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "LEVEL_MAX": {
+        "value": 65535,
+        "dataset": {},
+        "type": "Int"
+      },
+      "LEVEL_MIN": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "LEVEL_VARIANCE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "LOBBY_DRAFT_TRADE_IN_SECS": {
+        "value": 30,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAP_ACTIVE_FLAG": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "y"
+      },
+      "MAP_GAME_ID": {
+        "value": 1644,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MATCH_QUEUE_ID": {
+        "value": 42949673394,
+        "dataset": {},
+        "type": "QueueId"
+      },
+      "MAX_PLAYERS_PER_SIDE": {
+        "value": 5,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAX_PLAYERS_PER_TEAM": {
+        "value": 1,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAX_PLAYER_COUNT": {
+        "value": 10,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAX_SIDE_DELTA": {
+        "value": 5,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MIN_PLAYERS_PER_SIDE": {
+        "value": 1,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MIN_PLAYERS_PER_TEAM": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "NO_SPECTATING_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "OFFICIAL_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "PASSWORD_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "PING_NET_ADDR": {
+        "value": 4216748782536294400,
+        "dataset": {},
+        "type": "Long"
+      },
+      "PLAYERS_IN_MATCHES_COUNT": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "PLAYERS_IN_QUEUES_COUNT": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "PRIVATE_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "PUBLIC_SLOTS": {
+        "value": 10,
+        "dataset": {},
+        "type": "Int"
+      },
+      "QUEUE_AVG_WAIT_SECS": {
+        "value": 1069448830,
+        "dataset": {},
+        "type": "Float"
+      },
+      "QUEUE_DELAY_SECONDS": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "QUEUE_DELAY_TYPE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "QUEUE_DESC_MSG_ID": {
+        "value": 171368,
+        "dataset": {},
+        "type": "Int"
+      },
+      "QUEUE_NAME_MSG_ID": {
+        "value": 170552,
+        "dataset": {},
+        "type": "Int"
+      },
+      "QUEUE_TYPE_VALUE_ID": {
+        "value": 10368,
+        "dataset": {},
+        "type": "Int"
+      },
+      "RANKING_TYPE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "RECOMMENDED_LEVEL_MAX": {
+        "value": 99,
+        "dataset": {},
+        "type": "Int"
+      },
+      "RECOMMENDED_LEVEL_MIN": {
+        "value": 1,
+        "dataset": {},
+        "type": "Int"
+      },
+      "SHORT_DESC_MSG_ID": {
+        "value": 171367,
+        "dataset": {},
+        "type": "Int"
+      },
+      "SITE_COMBINE_MAP": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "1,2,3,4,7"
+      },
+      "SITE_COMBINE_PARENTS": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "1,2,3,4,7"
+      },
+      "SORT_ORDER": {
+        "value": 9,
+        "dataset": {},
+        "type": "Int"
+      },
+      "SPECTATE_PASSWORD_FLAG": {
+        "value": 0,
+        "dataset": {},
+        "type": "Byte"
+      },
+      "SYS_SITE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "TASK_FORCE_NUMBER": {
+        "value": 2,
+        "dataset": {},
+        "type": "Int"
+      },
+      "VIDEO_STREAM_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      }
+    }
+  }
+
+
+  // DATA_SET_MAP_GAMES
+  {
+    "entries": {
+      "DESC_MSG_ID": {
+        "value": 185326,
+        "dataset": {},
+        "type": "Int"
+      },
+      "DESC_MSG_TEXT": {
+        "dataset": {},
+        "type": "String",
+        "value": ""
+      },
+      "GAME_CLASS_NAME": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "TgGame.TgGame_Paladins_ShootingRange"
+      },
+      "GAME_CLASS_RES_ID": {
+        "value": 24991,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAP_FILENAME": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "Shootingrange_P"
+      },
+      "MAP_GAME_ID": {
+        "value": 1644,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAP_NAME": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "Shooting Range"
+      },
+      "MAP_NAME_MSG_ID": {
+        "value": 185326,
+        "dataset": {},
+        "type": "Int"
+      },
+      "SEASON_VALUE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "TYPE_VALUE_ID": {
+        "value": 847,
+        "dataset": {},
+        "type": "Int"
+      }
+    }
+  },
+  {
+    "entries": {
+      "DESC_MSG_ID": {
+        "value": 185328,
+        "dataset": {},
+        "type": "Int"
+      },
+      "DESC_MSG_TEXT": {
+        "dataset": {},
+        "type": "String",
+        "value": ""
+      },
+      "GAME_CLASS_NAME": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "TgGame.TgGame_Paladins_ShootingRange"
+      },
+      "GAME_CLASS_RES_ID": {
+        "value": 24991,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAP_FILENAME": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "Shootingrange_P"
+      },
+      "MAP_GAME_ID": {
+        "value": 1615,
+        "dataset": {},
+        "type": "Int"
+      },
+      "MAP_NAME": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "Shooting Range"
+      },
+      "MAP_NAME_MSG_ID": {
+        "value": 185328,
+        "dataset": {},
+        "type": "Int"
+      },
+      "SEASON_VALUE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "TYPE_VALUE_ID": {
+        "value": 10100,
+        "dataset": {},
+        "type": "Int"
+      }
+    }
+  },
+
+  // the rest
+  "GROUP_TYPE": {
+    "value": 1,
+    "dataset": {},
+    "type": "Int"
+  },
+  "MATCHMGR_UPDATE_VERSION": {
+    "value": 4,
+    "dataset": {},
+    "type": "Int"
+  },
+  "MATCH_MGR_STARTUP": {
+    "value": 1713533804,
+    "dataset": {},
+    "type": "Long"
+  },
+  "NEEDS_FILLING_FLAG": {
+    "value": 1,
+    "dataset": {},
+    "type": "Byte"
+  }

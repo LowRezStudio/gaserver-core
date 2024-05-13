@@ -1,0 +1,54 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "PLAYER_INFO_UPDATE",
+    "entry_count": 1,
+    "entries": {
+      "DATA_SET": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "DATA_SET_PLAYER_PORTAL_INFO": {
+                  "dataset": {},
+                  "type": "DataSet"
+                },
+                "NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "Joe Freedom"
+                },
+                "OFFLINE_FLAG": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "PLAYER_ID": {
+                  "value": 38654762125,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "PORTAL_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "SYS_SITE_ID": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "XP_LEVEL": {
+                  "value": 28407317,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      }
+    }
+  }

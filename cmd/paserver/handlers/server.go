@@ -36,6 +36,20 @@ func setServerExperiments(p *mcts.Packet) {
 			Entries: map[string]*mcts.Entry{
 				"KEY_NAME_TEXT": {
 					Type:  mcts.String,
+					Value: "DYNAMIC_QUEUE_LOAD",
+					UTF32: true,
+				},
+				"TEXT_VALUE": {
+					Type:  mcts.String,
+					Value: "true",
+					UTF32: true,
+				},
+			},
+		},
+		{
+			Entries: map[string]*mcts.Entry{
+				"KEY_NAME_TEXT": {
+					Type:  mcts.String,
 					Value: "ENABLE_BOUNTY_STORE",
 					UTF32: true,
 				},

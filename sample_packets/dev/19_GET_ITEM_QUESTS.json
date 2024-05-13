@@ -1,0 +1,12 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "GET_ITEM_QUESTS",
+    "entry_count": 1,
+    "entries": {
+      "DATA_SET": {
+        "dataset": {},
+        "type": "DataSet"
+      }
+    }
+  }

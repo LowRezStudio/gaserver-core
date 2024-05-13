@@ -1,0 +1,236 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "FRIEND_GET_LIST",
+    "entry_count": 2,
+    "entries": {
+      "DATA_SET_FRIENDS": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654762125,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654953748,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654953805,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654955311,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654955312,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654955315,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 131073,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654955316,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 262144,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38654964346,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            },
+            {
+              "entries": {
+                "FRIEND_FLAGS": {
+                  "value": 262144,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "FRIEND_PLAYER_ID": {
+                  "value": 38655000411,
+                  "dataset": {},
+                  "type": "PlayerId"
+                },
+                "NOTES": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                },
+                "STATUS": {
+                  "dataset": {},
+                  "type": "String",
+                  "value": ""
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "PLAYER_ID": {
+        "value": 38654955314,
+        "dataset": {},
+        "type": "PlayerId"
+      }
+    }
+  }

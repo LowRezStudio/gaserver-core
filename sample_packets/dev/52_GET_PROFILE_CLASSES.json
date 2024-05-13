@@ -1,0 +1,3075 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "GET_PROFILE_CLASSES",
+    "entry_count": 2,
+    "entries": {
+      "DATA_SET": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "128386"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Pip"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144410,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10499,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21653,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2056,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "128387"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Skye"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144413,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10496,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21654,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2057,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "129609"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Fernando"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144405,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10502,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21651,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2071,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "129673"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Barik"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 130069,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10495,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21649,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2073,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "130168"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Cassie"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144403,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10497,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21650,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2092,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "130175"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Grohk"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144415,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10500,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21656,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2093,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "130179"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Evie"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144407,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10501,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21652,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2094,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "139291"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Buck"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 139290,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10876,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21655,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2147,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "139697"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Ruckus"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 139696,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 10877,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 21645,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2149,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "144401"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Androxus"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 144400,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 13065,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 22226,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2205,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "163390"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Kinessa"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 163389,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 17062,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 22727,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2249,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "163634"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Grover"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 163633,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 16857,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 22828,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2254,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "165042"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Ying"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 165041,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 18282,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 23349,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2267,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "165535"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Drogoz"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 165534,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 18387,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 23898,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2277,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "165741"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_BombKing"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 165740,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 19546,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 23985,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2281,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "169156"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Viktor"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189214,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 19706,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 24317,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2285,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "169417"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Makoa"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 169416,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 19955,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 24381,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2288,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "171174"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_MalDamba"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189211,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 20066,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 25066,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2303,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "172071"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Longbow"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189216,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 20398,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 25366,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2307,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "173470"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Tyra"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189215,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 21374,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 25806,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2314,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "175952"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Gauntlet"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 178207,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 21824,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 26707,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2322,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "177460"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Blades"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 177461,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 22781,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 27193,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2338,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "177567"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_BarrierTank"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189218,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 22839,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 27261,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2348,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "178458"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Lex"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 178459,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 23219,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 27672,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2362,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "178733"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Oracle"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189210,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 23261,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 27775,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2372,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "179621"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Fairy"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189213,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 23470,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 28209,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2393,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "180019"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Flak"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 180020,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 23618,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 28373,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2404,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "180635"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Princess"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189217,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 24028,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 29455,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2417,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "180677"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Darklord"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189209,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 24034,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 28815,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2420,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "180814"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Astro"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189212,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 25556,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 29924,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2431,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "183373"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Owl"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 184416,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 26394,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 30083,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2438,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "184758"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Demon"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189208,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 26905,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 30568,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2472,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "185653"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Lazarus"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 189983,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 27315,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 31005,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2477,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "188236"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Vanguard"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 188237,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 36473,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 32416,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2479,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "188296"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Churchill"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 195655,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 27370,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 31778,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2480,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "189206"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Rider"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 195659,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 38936,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 33734,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2481,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "199708"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Furia"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 199709,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 50311,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 38943,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2491,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "200071"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Koga"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 200072,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 52385,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 39446,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2493,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "201380"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Dredge"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 201381,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 53081,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 40016,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2495,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "201881"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Imani"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 201880,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 55952,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 40557,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2509,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "203592"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Atlas"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 203593,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 56558,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 41865,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2512,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "205206"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Druid"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 207733,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 57198,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 42814,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2517,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "206415"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Raum"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 209051,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 59537,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 44689,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2528,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "206419"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Tiberius"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 210049,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 57263,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 45398,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2529,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "210311"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Corvus"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 210312,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 62349,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 45662,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2533,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "211954"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Corrupter"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 211955,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 63175,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 46715,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2536,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "213216"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Yagorath"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 213217,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 66224,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 47384,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2538,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "215243"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Commander"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 215244,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 67620,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 48699,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2540,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "216124"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Shadow"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 216125,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 68190,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 49107,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2541,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "217581"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Bunny"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 217582,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 68751,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 49648,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2542,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "220060"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Saati"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 220061,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 69197,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 50190,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2543,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "220854"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Azaan"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 220855,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 69714,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 50562,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2548,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "222383"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Seven"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 222384,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 69884,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 51000,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2549,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "223523"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_BombQueen"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 223524,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 72263,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 51355,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2550,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "234175"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Vampire"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 234176,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 113801,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 52002,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2551,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "236888"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Caspian"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 236889,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 114985,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 54062,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2554,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "239354"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Kasumi"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 239355,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 115699,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 54964,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2555,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "241494"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Nyx"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 241495,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 116613,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 55789,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2560,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "248194"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Omen"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 248195,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 119149,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 57822,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2566,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "BOT_TYPE_VALUE_ID": {
+                  "value": 10849,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CLASS_MSG_ID": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "803898"
+                },
+                "CLASS_NAME": {
+                  "dataset": {},
+                  "is_utf32": true,
+                  "type": "String",
+                  "value": "TgGame.TgPawn_Rider"
+                },
+                "CONTROLLER_CLASS_RES_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "CURRENCY_VALUE": {
+                  "value": 200,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "DESC_MSG_ID": {
+                  "value": 803897,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOOT_TABLE_ITEM_ID": {
+                  "value": 121899,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PAWN_CLASS_RES_ID": {
+                  "value": 33734,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PROFILE_ID": {
+                  "value": 2590,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "LOOT_TABLE_ID": {
+        "value": 475,
+        "dataset": {},
+        "type": "Int"
+      }
+    }
+  }

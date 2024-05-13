@@ -1439,3 +1439,15 @@ func sendTest(conn *net.Conn) error {
 	packet.Send(*conn)
 	return nil
 }
+
+func setGameMaps(p *mcts.Packet) {
+	// maps, err := database.GetMaps(MongoClient)
+	// if err != nil {
+	// 	fmt.Println("Error getting maps:", err)
+	// 	return
+	// }
+
+	// for _, m := range maps {
+	// 	fmt.Printf("Map: %s\n", m.MAP_FILENAME)
+	// }
+}

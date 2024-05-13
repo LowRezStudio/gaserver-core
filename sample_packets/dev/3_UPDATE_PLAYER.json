@@ -1,0 +1,525 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "UPDATE_PLAYER",
+    "entry_count": 3,
+    "entries": {
+      "DATA_SET_CHAR_RANKING": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "CHARACTER_ID": {
+                  "value": 12888850359,
+                  "dataset": {},
+                  "type": "CharacterId"
+                },
+                "CHARACTER_RANKING": {
+                  "value": 1113962785,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "CHARACTER_VARIANCE": {
+                  "value": 1100839334,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_CHARACTER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CHARACTER_ID": {
+                  "value": 12888850359,
+                  "dataset": {},
+                  "type": "CharacterId"
+                },
+                "CHARACTER_RANKING": {
+                  "value": 1115143908,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "CHARACTER_VARIANCE": {
+                  "value": 1100875325,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_CHARACTER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 3,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CHARACTER_ID": {
+                  "value": 12888850359,
+                  "dataset": {},
+                  "type": "CharacterId"
+                },
+                "CHARACTER_RANKING": {
+                  "value": 1115042206,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "CHARACTER_VARIANCE": {
+                  "value": 1100888370,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_CHARACTER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 5,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "DATA_SET_RANKING": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_RANKING": {
+                  "value": 1112670878,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PLAYER_VARIANCE": {
+                  "value": 1101004800,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_PLAYER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_RANKING": {
+                  "value": 1114637277,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PLAYER_VARIANCE": {
+                  "value": 1101004800,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_PLAYER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 3,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_RANKING": {
+                  "value": 1114636288,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PLAYER_VARIANCE": {
+                  "value": 1101004800,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 2,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_PLAYER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 4,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            },
+            {
+              "entries": {
+                "CONSECUTIVE_WIN_LOSS_STREAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Unsigned"
+                },
+                "INSTANCE_RANK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEAVES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LOSSES": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_RANKING": {
+                  "value": 1114636948,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PLAYER_VARIANCE": {
+                  "value": 1101004800,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREFERRED_SITE_ID": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PREV_PLAYER_RANKING": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Float"
+                },
+                "PREV_WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "RANKING_TYPE_ID": {
+                  "value": 5,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WINS": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PEAK": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "WIN_LOSS_PROGRESS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "MATCH_MGR_STARTUP": {
+        "value": 1713533804,
+        "dataset": {},
+        "type": "Long"
+      }
+    }
+  }

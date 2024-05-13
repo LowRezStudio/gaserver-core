@@ -1,0 +1,44 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "MATCH_STATUS",
+    "entry_count": 7,
+    "entries": {
+      "MATCH_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "MatchId"
+      },
+      "MATCH_MGR_STARTUP": {
+        "value": 1713533804,
+        "dataset": {},
+        "type": "Long"
+      },
+      "MATCH_QUEUE_ID": {
+        "value": 0,
+        "dataset": {},
+        "type": "QueueId"
+      },
+      "PENALTY_SECONDS": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "PLAYER_ID": {
+        "value": 38654955314,
+        "dataset": {},
+        "type": "PlayerId"
+      },
+      "PLAYER_LOBBY_STATE": {
+        "value": 0,
+        "dataset": {},
+        "type": "Int"
+      },
+      "PRIMARY_FLAG": {
+        "dataset": {},
+        "is_utf32": true,
+        "type": "String",
+        "value": "y"
+      }
+    }
+  }

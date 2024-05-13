@@ -1,0 +1,89 @@
+{
+    "size": 0,
+    "encrypted": 0,
+    "function_name": "UPDATE_INVENTORY",
+    "entry_count": 2,
+    "entries": {
+      "DATA_SET_PLAYER_INVENTORY": {
+        "dataset": {
+          "rows": [
+            {
+              "entries": {
+                "ACQUIRE_DATETIME": {
+                  "dataset": {},
+                  "type": "DateTime",
+                  "value": "2024-04-21 21:56:28 +0200 CEST"
+                },
+                "CHARACTER_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "CharacterId"
+                },
+                "INSTANCE_COUNT": {
+                  "value": 615,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "IS_OWNED": {
+                  "value": 1,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "IS_TRANSIENT": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Byte"
+                },
+                "ITEM_ID": {
+                  "value": 30488,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ITEM_SUBTYPE_VALUE_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "ITEM_TYPE_VALUE_ID": {
+                  "value": 1266,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "LEVEL": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PLAYER_SESSION_INVENTORY_ID": {
+                  "value": 260,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "PRODUCTION_COST": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "REF_BOT_ID": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                },
+                "REMAINING_SECONDS": {
+                  "value": 0,
+                  "dataset": {},
+                  "type": "Int"
+                }
+              }
+            }
+          ]
+        },
+        "type": "DataSet"
+      },
+      "PLAYER_ID": {
+        "value": 38654955314,
+        "dataset": {},
+        "type": "PlayerId"
+      }
+    }
+  }
