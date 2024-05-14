@@ -1451,3 +1451,699 @@ func setGameMaps(p *mcts.Packet) {
 	// 	fmt.Printf("Map: %s\n", m.MAP_FILENAME)
 	// }
 }
+
+func sendTicketInfo(p *mcts.Packet, conn *net.Conn) error {
+	packet := &mcts.Packet{
+		Encrypted:    0x1,
+		FunctionName: "GET_TICKET_INFO",
+		Entries: map[string]*mcts.Entry{
+			"DATA_SET": {
+				Type: mcts.DataSet,
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: map[string]*mcts.Entry{
+								"ACCESS_FLAGS": {
+									Value: 0,
+									Type:  mcts.Long,
+								},
+								"ACTIVE_FLAG": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "y",
+								},
+								"ALLOW_LIVE_SPECTATE": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"ALLOW_THIRD_PERSON_TOGGLE": {
+									Value: 1,
+									Type:  mcts.Byte,
+								},
+								"ALL_CLASSES_AVAIL_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"BOT_SPAWN_TABLE_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"CLOSE_FLAG": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "n",
+								},
+								"CUSTOM_MAX_PLAYERS_PER_SIDE": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"CUSTOM_MIN_PLAYERS_PER_SIDE": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"DATA_SET_BANNED_ITEMS": {
+									Type:    mcts.DataSet,
+									DataSet: mcts.RowSet{},
+								},
+								"DATA_SET_KEY_VALUES": {
+									Type: mcts.DataSet,
+									DataSet: mcts.RowSet{
+										Rows: []mcts.Row{
+											{
+												Entries: map[string]*mcts.Entry{
+													"KEY_NAME_TEXT": {
+														UTF32: true,
+														Type:  mcts.String,
+														Value: "AllowRemounting",
+													},
+													"STRING_VALUE": {
+														UTF32: true,
+														Type:  mcts.String,
+														Value: "false",
+													},
+												},
+											},
+										},
+									},
+								},
+								"DATA_SET_QPARTITION_SYSTEM": {
+									Type: mcts.DataSet,
+									DataSet: mcts.RowSet{
+										Rows: []mcts.Row{
+											{
+												Entries: map[string]*mcts.Entry{
+													"CLIENT_TYPES_BITMASK": {
+														Value: 62,
+														Type:  mcts.Int,
+													},
+													"CROSSPLAY_CHECK_DISABLED_FLAG": {
+														Value: 0,
+														Type:  mcts.Byte,
+													},
+													"DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+														Type:    mcts.DataSet,
+														DataSet: mcts.RowSet{},
+													},
+													"INPUT_TYPES_BITMASK": {
+														Value: 6,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MAX": {
+														Value: 4294967295,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MIN": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+													"PARTITION_NUMBER": {
+														Value: 1,
+														Type:  mcts.Int,
+													},
+													"PARTITION_REDIRECT_NUMBER": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+												},
+											},
+											{
+												Entries: map[string]*mcts.Entry{
+													"CLIENT_TYPES_BITMASK": {
+														Value: 62,
+														Type:  mcts.Int,
+													},
+													"CROSSPLAY_CHECK_DISABLED_FLAG": {
+														Value: 0,
+														Type:  mcts.Byte,
+													},
+													"DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+														Type:    mcts.DataSet,
+														DataSet: mcts.RowSet{},
+													},
+													"INPUT_TYPES_BITMASK": {
+														Value: 2,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MAX": {
+														Value: 4294967295,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MIN": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+													"PARTITION_NUMBER": {
+														Value: 2,
+														Type:  mcts.Int,
+													},
+													"PARTITION_REDIRECT_NUMBER": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+												},
+											},
+											{
+												Entries: map[string]*mcts.Entry{
+													"CLIENT_TYPES_BITMASK": {
+														Value: 62,
+														Type:  mcts.Int,
+													},
+													"CROSSPLAY_CHECK_DISABLED_FLAG": {
+														Value: 0,
+														Type:  mcts.Byte,
+													},
+													"DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+														Type:    mcts.DataSet,
+														DataSet: mcts.RowSet{},
+													},
+													"INPUT_TYPES_BITMASK": {
+														Value: 4,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MAX": {
+														Value: 4294967295,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MIN": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+													"PARTITION_NUMBER": {
+														Value: 3,
+														Type:  mcts.Int,
+													},
+													"PARTITION_REDIRECT_NUMBER": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+												},
+											},
+											{
+												Entries: map[string]*mcts.Entry{
+													"CLIENT_TYPES_BITMASK": {
+														Value: 8,
+														Type:  mcts.Int,
+													},
+													"CROSSPLAY_CHECK_DISABLED_FLAG": {
+														Value: 0,
+														Type:  mcts.Byte,
+													},
+													"DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+														Type:    mcts.DataSet,
+														DataSet: mcts.RowSet{},
+													},
+													"INPUT_TYPES_BITMASK": {
+														Value: 6,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MAX": {
+														Value: 4294967295,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MIN": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+													"PARTITION_NUMBER": {
+														Value: 4,
+														Type:  mcts.Int,
+													},
+													"PARTITION_REDIRECT_NUMBER": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+												},
+											},
+											{
+												Entries: map[string]*mcts.Entry{
+													"CLIENT_TYPES_BITMASK": {
+														Value: 16,
+														Type:  mcts.Int,
+													},
+													"CROSSPLAY_CHECK_DISABLED_FLAG": {
+														Value: 0,
+														Type:  mcts.Byte,
+													},
+													"DATA_SET_CROSSPLAY_PARTITION_ENABLED_SITES": {
+														Type:    mcts.DataSet,
+														DataSet: mcts.RowSet{},
+													},
+													"INPUT_TYPES_BITMASK": {
+														Value: 6,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MAX": {
+														Value: 4294967295,
+														Type:  mcts.Int,
+													},
+													"LEVEL_MIN": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+													"PARTITION_NUMBER": {
+														Value: 5,
+														Type:  mcts.Int,
+													},
+													"PARTITION_REDIRECT_NUMBER": {
+														Value: 0,
+														Type:  mcts.Int,
+													},
+												},
+											},
+										},
+									},
+								},
+								"DATA_SET_ROTATION_LIST": {
+									Type: mcts.DataSet,
+									DataSet: mcts.RowSet{
+										Rows: []mcts.Row{
+											{
+												Entries: map[string]*mcts.Entry{
+													"DATA_SET": {
+														Type: mcts.DataSet,
+														DataSet: mcts.RowSet{
+															Rows: []mcts.Row{
+																{
+																	Entries: map[string]*mcts.Entry{
+																		"MAP_SELECTION_LIST_ID": {
+																			Value: 669,
+																			Type:  mcts.Int,
+																		},
+																		"NAME": {
+																			UTF32: true,
+																			Type:  mcts.String,
+																			Value: "LIVE Shooting Range",
+																		},
+																	},
+																},
+															},
+														},
+													},
+													"DATA_SET_SELECTION_ITEMS": {
+														Type: mcts.DataSet,
+														DataSet: mcts.RowSet{
+															Rows: []mcts.Row{
+																{
+																	Entries: map[string]*mcts.Entry{
+																		"MAP_GAME_ID": {
+																			Value: 1615,
+																			Type:  mcts.Int,
+																		},
+																		"MAP_NAME": {
+																			UTF32: true,
+																			Type:  mcts.String,
+																			Value: "LIVE Shooting Range Local",
+																		},
+																		"NAME_MSG_ID": {
+																			Value: 185329,
+																			Type:  mcts.Int,
+																		},
+																		"SELECTION_CHANCE": {
+																			Value: 0,
+																			Type:  mcts.Float,
+																		},
+																		"TYPE_VALUE_ID": {
+																			Value: 10100,
+																			Type:  mcts.Int,
+																		},
+																	},
+																},
+																{
+																	Entries: map[string]*mcts.Entry{
+																		"MAP_GAME_ID": {
+																			Value: 1644,
+																			Type:  mcts.Int,
+																		},
+																		"MAP_NAME": {
+																			UTF32: true,
+																			Type:  mcts.String,
+																			Value: "LIVE Shooting Range",
+																		},
+																		"NAME_MSG_ID": {
+																			Value: 185327,
+																			Type:  mcts.Int,
+																		},
+																		"SELECTION_CHANCE": {
+																			Value: 0,
+																			Type:  mcts.Float,
+																		},
+																		"TYPE_VALUE_ID": {
+																			Value: 847,
+																			Type:  mcts.Int,
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+								"DESERTER_FLAG": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "n",
+								},
+								"DIFFICULTY_VALUE_ID": {
+									Value: 11387,
+									Type:  mcts.Int,
+								},
+								"FORCEPVE_MIN_LEVEL": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"FORCEPVE_UNTIL_MATCHES": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"FORCEPVE_UNTIL_WINS": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"FRIEND_SLOTS": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"GAME_MODE_VALUE_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"GAME_TYPE_VALUE_ID": {
+									Value: 11397,
+									Type:  mcts.Int,
+								},
+								"GOD_LEVEL_REQUIRED": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"GOD_LEVEL_REQUIRED_COUNT": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"ICON_ID": {
+									Value: 7368,
+									Type:  mcts.Int,
+								},
+								"INSTANCE_COUNT": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"IN_SAFEMODE": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"IS_DRAFT_MODE_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"LEVEL_MAX": {
+									Value: 65535,
+									Type:  mcts.Int,
+								},
+								"LEVEL_MIN": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"LEVEL_VARIANCE": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"LOBBY_DRAFT_TRADE_IN_SECS": {
+									Value: 30,
+									Type:  mcts.Int,
+								},
+								"MAP_ACTIVE_FLAG": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "y",
+								},
+								"MAP_GAME_ID": {
+									Value: 1644,
+									Type:  mcts.Int,
+								},
+								"MATCH_QUEUE_ID": {
+									Value: 42949673394,
+									Type:  mcts.QueueId,
+								},
+								"MAX_PLAYERS_PER_SIDE": {
+									Value: 5,
+									Type:  mcts.Int,
+								},
+								"MAX_PLAYERS_PER_TEAM": {
+									Value: 1,
+									Type:  mcts.Int,
+								},
+								"MAX_PLAYER_COUNT": {
+									Value: 10,
+									Type:  mcts.Int,
+								},
+								"MAX_SIDE_DELTA": {
+									Value: 5,
+									Type:  mcts.Int,
+								},
+								"MIN_PLAYERS_PER_SIDE": {
+									Value: 1,
+									Type:  mcts.Int,
+								},
+								"MIN_PLAYERS_PER_TEAM": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"NO_SPECTATING_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"OFFICIAL_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"PASSWORD_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								//   "PING_NET_ADDR": {
+								// 	Value: 4216748782536294400,
+								// 	Type: mcts.Long,
+								//   },
+								"PLAYERS_IN_MATCHES_COUNT": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"PLAYERS_IN_QUEUES_COUNT": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"PRIVATE_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"PUBLIC_SLOTS": {
+									Value: 10,
+									Type:  mcts.Int,
+								},
+								//   "QUEUE_AVG_WAIT_SECS": {
+								// 	Value: 1069448830,
+								// 	"type": "Float"
+								//   },
+								"QUEUE_DELAY_SECONDS": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"QUEUE_DELAY_TYPE": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"QUEUE_DESC_MSG_ID": {
+									Value: 171368,
+									Type:  mcts.Int,
+								},
+								"QUEUE_NAME_MSG_ID": {
+									Value: 170552,
+									Type:  mcts.Int,
+								},
+								"QUEUE_TYPE_VALUE_ID": {
+									Value: 10368,
+									Type:  mcts.Int,
+								},
+								"RANKING_TYPE_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"RECOMMENDED_LEVEL_MAX": {
+									Value: 99,
+									Type:  mcts.Int,
+								},
+								"RECOMMENDED_LEVEL_MIN": {
+									Value: 1,
+									Type:  mcts.Int,
+								},
+								"SHORT_DESC_MSG_ID": {
+									Value: 171367,
+									Type:  mcts.Int,
+								},
+								"SITE_COMBINE_MAP": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "1,2,3,4,7",
+								},
+								"SITE_COMBINE_PARENTS": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "1,2,3,4,7",
+								},
+								"SORT_ORDER": {
+									Value: 9,
+									Type:  mcts.Int,
+								},
+								"SPECTATE_PASSWORD_FLAG": {
+									Value: 0,
+									Type:  mcts.Byte,
+								},
+								"SYS_SITE_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"TASK_FORCE_NUMBER": {
+									Value: 2,
+									Type:  mcts.Int,
+								},
+								"VIDEO_STREAM_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+							},
+						},
+					},
+				},
+			},
+			"DATA_SET_MAP_GAMES": {
+				Type: mcts.DataSet,
+				DataSet: mcts.RowSet{
+					Rows: []mcts.Row{
+						{
+							Entries: map[string]*mcts.Entry{
+								"DESC_MSG_ID": {
+									Value: 185326,
+									Type:  mcts.Int,
+								},
+								"DESC_MSG_TEXT": {
+									Type:  mcts.String,
+									Value: "",
+								},
+								"GAME_CLASS_NAME": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "TgGame.TgGame_Paladins_ShootingRange",
+								},
+								"GAME_CLASS_RES_ID": {
+									Value: 24991,
+									Type:  mcts.Int,
+								},
+								"MAP_FILENAME": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "Shootingrange_P",
+								},
+								"MAP_GAME_ID": {
+									Value: 1644,
+									Type:  mcts.Int,
+								},
+								"MAP_NAME": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "Shooting Range",
+								},
+								"MAP_NAME_MSG_ID": {
+									Value: 185326,
+									Type:  mcts.Int,
+								},
+								"SEASON_VALUE_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"TYPE_VALUE_ID": {
+									Value: 847,
+									Type:  mcts.Int,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"DESC_MSG_ID": {
+									Value: 185328,
+									Type:  mcts.Int,
+								},
+								"DESC_MSG_TEXT": {
+									Type:  mcts.String,
+									Value: "",
+								},
+								"GAME_CLASS_NAME": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "TgGame.TgGame_Paladins_ShootingRange",
+								},
+								"GAME_CLASS_RES_ID": {
+									Value: 24991,
+									Type:  mcts.Int,
+								},
+								"MAP_FILENAME": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "Shootingrange_P",
+								},
+								"MAP_GAME_ID": {
+									Value: 1615,
+									Type:  mcts.Int,
+								},
+								"MAP_NAME": {
+									UTF32: true,
+									Type:  mcts.String,
+									Value: "Shooting Range",
+								},
+								"MAP_NAME_MSG_ID": {
+									Value: 185328,
+									Type:  mcts.Int,
+								},
+								"SEASON_VALUE_ID": {
+									Value: 0,
+									Type:  mcts.Int,
+								},
+								"TYPE_VALUE_ID": {
+									Value: 10100,
+									Type:  mcts.Int,
+								},
+							},
+						},
+					},
+				},
+			},
+			"GROUP_TYPE": {
+				Type:  mcts.Int,
+				Value: 1,
+			},
+			"MATCHMGR_UPDATE_VERSION": {
+				Type:  mcts.Int,
+				Value: 4,
+			},
+			"MATCH_MGR_STARTUP": {
+				Type:  mcts.Long,
+				Value: 1713533804,
+			},
+			"NEEDS_FILLING_FLAG": {
+				Type:  mcts.Byte,
+				Value: 1,
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		return err
+	}
+
+	packet.Data = data
+	packet.Send(*conn)
+	return nil
+}

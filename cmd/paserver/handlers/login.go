@@ -566,6 +566,8 @@ func playerLoginResponse(conn *net.Conn) error {
 	updateInventory(conn, 10000000001, 28, 0, 2285, 15868, 15041, 0, 1, 1) // Weapon
 	// updateInventory(conn, 10000000001, INV, 0, 0, ITEMID, TYPEID, 0, TRANSIENT, COUNT) //
 
+	sendTicketInfo(packet, conn)
+
 	sendCharList(packet, conn)
 	updatePlayer(conn)
 	sendTest(conn)

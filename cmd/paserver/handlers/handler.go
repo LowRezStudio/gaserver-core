@@ -15,6 +15,7 @@ var Handlers = map[string]func(*mcts.Packet, *net.Conn) error{
 	"CHAT_MESSAGE":              handleChatMessage,
 	"PLAYER_SVC_USER_LOGIN":     handlePlayerLogin,
 	"PLAYER_SVC_CHARACTER_LIST": sendCharList,
+	"GET_TICKET_INFO":           sendTicketInfo,
 }
 
 func handlePing(p *mcts.Packet, conn *net.Conn) error {
