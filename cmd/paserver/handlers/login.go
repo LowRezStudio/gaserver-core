@@ -185,7 +185,7 @@ func playerLoginResponse(conn *net.Conn) error {
 				Type: mcts.Long,
 				// 17201177612 <- live
 				// 34381046792 <- dev
-				Value: 34381046792, // TODO: Figure out what this is
+				Value: 34381046792, // TODO: Figure out what this is full: 68719476735
 			},
 			"GOODWILL_POINTS": {
 				Type:  mcts.Unsigned,
@@ -233,7 +233,7 @@ func playerLoginResponse(conn *net.Conn) error {
 				Type: mcts.Long,
 				// 549755813888 <- normal account / live
 				// 549755813889 <- GM account / dev
-				Value: 549755813889, // TODO: Figure out what this is
+				Value: 1099511627775, // TODO: Figure out what this is
 			},
 			"ONLINE_SECS": {
 				Type:  mcts.Int,
