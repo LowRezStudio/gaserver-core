@@ -2,5 +2,5 @@
 - [x] Refactor the entry.Marshal() function to be able to determine the size of any int
 - [ ] Send chat message to all players (figure out who?)
 - [ ] Enc/Dec object for every client (not global like it is right now)
-- [ ] Fix big packets send
-- [ ] Figure out what those 08 00 00 05 packets are?
+- [x] Fix big packets send
+- [x] Figure out what those 08 00 00 05 packets are? (kinda done)
