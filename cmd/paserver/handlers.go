@@ -18,17 +18,17 @@ var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
 }
 
 func handleHello(p *mcts.Packet, c *Client) error {
-	if key, ok := p.Entries["KEY"].Value.([]byte); ok {
-		copy(mcts.Key[:], key)
-	} else {
-		return fmt.Errorf("missing or invalid KEY entry in HELLO packet")
+	keyEntry, keyExists := p.Entries["KEY"]
+	ivEntry, ivExists := p.Entries["IV"]
+	if !keyExists || !ivExists || keyEntry == nil || ivEntry == nil {
+		return fmt.Errorf("missing or invalid KEY or IV entry in HELLO packet")
 	}
 
-	if iv, ok := p.Entries["IV"].Value.([]byte); ok {
-		copy(mcts.IV[:], iv)
-	} else {
-		return fmt.Errorf("missing or invalid IV entry in HELLO packet")
-	}
+	key := keyEntry.Value.([]byte)
+	copy(mcts.Key[:], key)
+
+	iv := ivEntry.Value.([]byte)
+	copy(mcts.IV[:], iv)
 
 	c.enc = salsa20.New(&mcts.Key, mcts.IV[:])
 	c.dec = salsa20.New(&mcts.Key, mcts.IV[:])
