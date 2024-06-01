@@ -67,7 +67,7 @@ func (s *Server) processPacket(client *Client) {
 
 		handler, ok := PacketHandlers[packet.FunctionName]
 		if !ok {
-			log.Println("No handler found for function:", packet.FunctionName)
+			log.Printf("[%s] No handler found for function: %s", client.conn.RemoteAddr(), packet.FunctionName)
 			continue
 		}
 
