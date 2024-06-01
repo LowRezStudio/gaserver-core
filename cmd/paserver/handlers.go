@@ -9,7 +9,7 @@ import (
 	"xiloe.fr/paserver/internal/salsa20"
 )
 
-var Handlers = map[string]func(*mcts.Packet, *Client) error{
+var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
 	"HELLO":                 handleHello,
 	"PING":                  handlePing,
 	"PLAYER_SVC_USER_LOGIN": handlePlayerLogin,

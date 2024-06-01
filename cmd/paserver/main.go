@@ -62,18 +62,19 @@ func (s *Server) processPacket(client *Client) {
 		err := packet.Unmarshal()
 		if err != nil {
 			log.Println("Error unmarshalling packet:", err)
-			return
+			continue
 		}
 
-		handler, ok := Handlers[packet.FunctionName]
+		handler, ok := PacketHandlers[packet.FunctionName]
 		if !ok {
 			log.Println("No handler found for function:", packet.FunctionName)
-			return
+			continue
 		}
 
 		err = handler(packet, client)
 		if err != nil {
 			log.Println("Error handling packet:", err)
+			continue
 		}
 	}
 }

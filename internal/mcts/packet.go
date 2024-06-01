@@ -118,6 +118,7 @@ func (p *Packet) Send(conn net.Conn, s cipher.Stream) error {
 
 func (p *Packet) Unmarshal() error {
 	if len(p.Data) < 5 {
+		log.Printf("packet data is too short: %d, data: 0x%X", len(p.Data), p.Data)
 		return errors.New("packet data is too short")
 	}
 
