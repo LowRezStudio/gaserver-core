@@ -13,6 +13,9 @@ import (
 	"xiloe.fr/paserver/internal/mcts"
 )
 
+// bad ?
+var GServer *Server
+
 type Server struct {
 	address     string
 	listener    net.Listener
@@ -20,8 +23,12 @@ type Server struct {
 	mongoClient *mongo.Client
 }
 
-func newServer(address string, c *mongo.Client) *Server {
-	return &Server{address: address, mongoClient: c}
+func NewServer(address string, c *mongo.Client) *Server {
+	return &Server{
+		address:     address,
+		clients:     make([]*Client, 0),
+		mongoClient: c,
+	}
 }
 
 func (s *Server) start() error {
@@ -38,8 +45,10 @@ func (s *Server) start() error {
 			log.Println("Failed to accept connection:", err)
 			continue
 		}
-		client := newClient(conn)
+		client := NewClient(conn, len(s.clients))
 		s.clients = append(s.clients, client)
+
+		log.Printf("New connection from: %s, total clients: %d\n", conn.RemoteAddr(), len(s.clients))
 
 		// Handle the incomming packets
 		go client.handleConnection()
@@ -81,19 +90,32 @@ func (s *Server) processPacket(client *Client) {
 
 type Client struct {
 	conn    net.Conn
+	index   int
 	packets chan *mcts.Packet
 	enc     cipher.Stream
 	dec     cipher.Stream
 }
 
-func newClient(conn net.Conn) *Client {
+func NewClient(conn net.Conn, idx int) *Client {
 	// TODO: make the channel size configurable
-	return &Client{conn: conn, packets: make(chan *mcts.Packet, 100)}
+	return &Client{conn: conn,
+		packets: make(chan *mcts.Packet, 100),
+		index:   idx,
+	}
 }
 
 func (c *Client) handleConnection() {
-	defer c.conn.Close()
-	defer close(c.packets)
+	defer func() {
+		c.conn.Close()
+		close(c.packets)
+		// Remove the client from the server
+		GServer.clients = append(GServer.clients[:c.index], GServer.clients[c.index+1:]...)
+		for i := c.index; i < len(GServer.clients); i++ {
+			GServer.clients[i].index--
+		}
+
+		log.Printf("Client disconnected: %s, total clients: %d\n", c.conn.RemoteAddr(), len(GServer.clients))
+	}()
 
 	reader := bufio.NewReader(c.conn)
 	for {
@@ -146,8 +168,8 @@ func main() {
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
 
-	server := newServer(":9000", mongoClient)
-	err = server.start()
+	GServer = NewServer(":9000", mongoClient)
+	err = GServer.start()
 	if err != nil {
 		log.Fatal("Error starting server:", err)
 	}

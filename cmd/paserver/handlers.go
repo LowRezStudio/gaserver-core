@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/hex"
 	"fmt"
+	"log"
 	"time"
 
 	"xiloe.fr/paserver/internal/mcts"
@@ -13,12 +14,22 @@ var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
 	"HELLO":                 handleHello,
 	"PING":                  handlePing,
 	"PLAYER_SVC_USER_LOGIN": handlePlayerLogin,
+	"CHAT_MESSAGE":          handleChatMessage,
 }
 
 func handleHello(p *mcts.Packet, c *Client) error {
-	// TODO: Check for packet to avoid crashes if we don't receive the custom format
-	copy(mcts.Key[:], p.Entries["KEY"].Value.([]byte))
-	copy(mcts.IV[:], p.Entries["IV"].Value.([]byte))
+	if key, ok := p.Entries["KEY"].Value.([]byte); ok {
+		copy(mcts.Key[:], key)
+	} else {
+		return fmt.Errorf("missing or invalid KEY entry in HELLO packet")
+	}
+
+	if iv, ok := p.Entries["IV"].Value.([]byte); ok {
+		copy(mcts.IV[:], iv)
+	} else {
+		return fmt.Errorf("missing or invalid IV entry in HELLO packet")
+	}
+
 	c.enc = salsa20.New(&mcts.Key, mcts.IV[:])
 	c.dec = salsa20.New(&mcts.Key, mcts.IV[:])
 	fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
@@ -103,6 +114,62 @@ func handlePlayerLogin(p *mcts.Packet, c *Client) error {
 	err = packet.Send(c.conn, c.enc)
 	if err != nil {
 		return err
+	}
+
+	// TODO: figure out system messages?
+	if err := chatMessage(15, "<paserver>: This is a message from the server"); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func handleChatMessage(p *mcts.Packet, c *Client) error {
+	chatType := p.Entries["CHAT_CH_TYPE"].Value
+	message, err := p.Entries["MESSAGE"].ReadString()
+	if err != nil {
+		return err
+	}
+
+	if err := chatMessage(int(chatType.(uint8)), message); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func chatMessage(channel int, message string) error {
+	// TODO: this is a test
+	log.Printf("Sending message '%s' on channel '%d' to all clients (%d)\n", message, channel, len(GServer.clients))
+	for _, client := range GServer.clients {
+		packet := &mcts.Packet{
+			Encrypted:    0x1,
+			FunctionName: "CHAT_MESSAGE",
+			Entries: map[string]*mcts.Entry{
+				"CHAT_CH_TYPE": {
+					Type:  mcts.Int,
+					Value: channel,
+				},
+				"MESSAGE": {
+					Type:  mcts.String,
+					Value: message,
+					UTF32: true,
+				},
+			},
+		}
+
+		data, err := packet.Marshal()
+		if err != nil {
+			return err
+		}
+
+		packet.Data = data
+
+		log.Printf("Sending message to: %s\n", client.conn.RemoteAddr())
+		err = packet.Send(client.conn, client.enc)
+		if err != nil {
+			return err
+		}
 	}
 
 	return nil
