@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"errors"
 	"fmt"
+	"log"
 	"net"
 	"sort"
 
@@ -136,7 +137,7 @@ func (p *Packet) Unmarshal() error {
 	}
 	p.FunctionName = Functions[p.FunctionHash]
 	if p.FunctionName == "" {
-		fmt.Printf("unknown function hash: 0x%X ", p.FunctionHash)
+		log.Printf("unknown function hash: 0x%X ", p.FunctionHash)
 	}
 
 	// Get the field count

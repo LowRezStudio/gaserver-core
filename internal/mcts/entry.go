@@ -664,7 +664,7 @@ func calculateByteSize(value interface{}) int {
 	case float64:
 		bitLength = bits.Len64(math.Float64bits(v))
 	default:
-		//fmt.Printf("Unsupported type %T\n", v)
+		//log.Printf("Unsupported type %T\n", v)
 		return 0
 	}
 

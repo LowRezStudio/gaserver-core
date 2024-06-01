@@ -4,7 +4,8 @@ import (
 	"bufio"
 	"crypto/cipher"
 	"encoding/binary"
-	"fmt"
+	"encoding/hex"
+	"log"
 	"net"
 	"os"
 	"sync"
@@ -46,12 +47,12 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	fmt.Printf("Loaded %d fields and %d function\n", len(mcts.Fields), len(mcts.Functions))
+	log.Printf("Loaded %d fields and %d function\n", len(mcts.Fields), len(mcts.Functions))
 
 	server := &Server{}
 	err = server.startServer(ServerAddress)
 	if err != nil {
-		fmt.Println("Error starting server:", err)
+		log.Println("Error starting server:", err)
 		os.Exit(1)
 	}
 }
@@ -62,12 +63,12 @@ func (s *Server) startServer(address string) error {
 	if err != nil {
 		return err
 	}
-	fmt.Println("Server listening on", address)
+	log.Println("Server listening on", address)
 
 	for {
 		conn, err := s.listener.Accept()
 		if err != nil {
-			fmt.Println("Failed to accept connection:", err)
+			log.Println("Failed to accept connection:", err)
 			continue
 		}
 		client := &Client{conn: conn, server: s, packets: make(chan *mcts.Packet, 100)}
@@ -134,21 +135,23 @@ func (s *Server) handlePacket(client *Client, packet *mcts.Packet) {
 		packet.Decrypt()
 	}
 
+	log.Println("[DEBUG] Raw packet:", packet.Size, packet.Encrypted, hex.EncodeToString(packet.Data))
+
 	err := packet.Unmarshal()
 	if err != nil {
-		fmt.Println("Error unmarshalling packet:", err)
+		log.Println("Error unmarshalling packet:", err)
 		return
 	}
 
 	// TODO: re implement this
 	// handler, ok := handlers.Handlers[packet.FunctionName]
 	// if !ok {
-	// 	fmt.Println("No handler found for function", packet.FunctionName)
+	// 	log.Println("No handler found for function", packet.FunctionName)
 	// 	return
 	// }
 
 	// err = handler(packet, &client.conn)
 	// if err != nil {
-	// 	fmt.Println("Error handling packet:", err)
+	// 	log.Println("Error handling packet:", err)
 	// }
 }
