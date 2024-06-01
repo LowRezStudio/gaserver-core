@@ -28,7 +28,7 @@ var IV = [8]byte{}
 var Enc cipher.Stream
 var Dec cipher.Stream
 
-func (p *Packet) Encrypt() {
+func (p *Packet) Encrypt(s cipher.Stream) {
 	const chunkSize = 0x7FE
 	dataSize := len(p.Data)
 	for offset := 0; offset < dataSize; offset += chunkSize {
@@ -37,19 +37,17 @@ func (p *Packet) Encrypt() {
 			end = dataSize
 		}
 		// Encrypt by chunks of 0x7FE bytes (big packets :LMAO:)
-		Enc.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
-		//fmt.Println("Encrypted chunk:", offset, end, end-offset)
+		s.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
 	}
-	//Enc.XORKeyStream(p.Data, p.Data)
 }
 
-func (p *Packet) Decrypt() {
-	Dec.XORKeyStream(p.Data, p.Data)
+func (p *Packet) Decrypt(s cipher.Stream) {
+	s.XORKeyStream(p.Data, p.Data)
 }
 
-func (p *Packet) Send(conn net.Conn) error {
+func (p *Packet) Send(conn net.Conn, s cipher.Stream) error {
 	if p.Encrypted == 0x0001 {
-		p.Encrypt()
+		p.Encrypt(s)
 	}
 
 	if p.Size >= 0x7FE {
