@@ -385,6 +385,9 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 			if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 				return nil, fmt.Errorf("failed to read field index: %w", err)
 			}
+			if fieldIndex >= uint16(len(FieldIndex)) {
+				return nil, fmt.Errorf("invalid field index: %d", fieldIndex)
+			}
 			field := FieldIndex[fieldIndex]
 			newEntry := &Entry{
 				Type:     field.Type,
@@ -432,6 +435,9 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		var fieldIndex uint16
 		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 			return nil, fmt.Errorf("failed to read field index: %w", err)
+		}
+		if fieldIndex >= uint16(len(FieldIndex)) {
+			return nil, fmt.Errorf("invalid field index: %d", fieldIndex)
 		}
 		field := FieldIndex[fieldIndex]
 		entries[field.Name] = &Entry{Type: DataSet}
@@ -485,6 +491,9 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 			return nil, fmt.Errorf("failed to read field index: %w", err)
 		}
+		if fieldIndex >= uint16(len(FieldIndex)) {
+			return nil, fmt.Errorf("invalid field index: %d", fieldIndex)
+		}
 		field := FieldIndex[fieldIndex]
 		entries[field.Name] = &Entry{Type: Guid}
 
@@ -513,6 +522,9 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 			return nil, fmt.Errorf("failed to read field index: %w", err)
 		}
+		if fieldIndex >= uint16(len(FieldIndex)) {
+			return nil, fmt.Errorf("invalid field index: %d", fieldIndex)
+		}
 		field := FieldIndex[fieldIndex]
 		entries[field.Name] = &Entry{Type: Blob}
 
@@ -540,6 +552,9 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		var fieldIndex uint16
 		if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
 			return nil, fmt.Errorf("failed to read field index: %w", err)
+		}
+		if fieldIndex >= uint16(len(FieldIndex)) {
+			return nil, fmt.Errorf("invalid field index: %d", fieldIndex)
 		}
 		field := FieldIndex[fieldIndex]
 		entries[field.Name] = &Entry{Type: String}

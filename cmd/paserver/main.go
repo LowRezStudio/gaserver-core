@@ -7,6 +7,7 @@ import (
 	"encoding/binary"
 	"log"
 	"net"
+	"sync"
 
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
@@ -21,6 +22,7 @@ type Server struct {
 	listener    net.Listener
 	clients     []*Client
 	mongoClient *mongo.Client
+	mu          sync.Mutex
 }
 
 func NewServer(address string, c *mongo.Client) *Server {
@@ -46,45 +48,14 @@ func (s *Server) start() error {
 			continue
 		}
 		client := NewClient(conn, len(s.clients))
+		s.mu.Lock()
 		s.clients = append(s.clients, client)
+		s.mu.Unlock()
 
 		log.Printf("New connection from: %s, total clients: %d\n", conn.RemoteAddr(), len(s.clients))
 
-		// Handle the incomming packets
 		go client.handleConnection()
-		// Processes the client's packets
-		go s.processPacket(client)
-	}
-}
-
-func (s *Server) processPacket(client *Client) {
-	for packet := range client.packets {
-		if (packet.Encrypted == 0x0001 || packet.Encrypted == 0x0801) && len(packet.Data) >= 5 {
-			// TODO: Figure out 0x0801 encrypted packets
-			if packet.Encrypted == 0x0801 && len(packet.Data) >= 15 {
-				packet.Size -= 8
-				packet.Data = packet.Data[:len(packet.Data)-8]
-			}
-			packet.Decrypt(client.dec)
-		}
-
-		err := packet.Unmarshal()
-		if err != nil {
-			log.Println("Error unmarshalling packet:", err)
-			continue
-		}
-
-		handler, ok := PacketHandlers[packet.FunctionName]
-		if !ok {
-			log.Printf("[%s] No handler found for function: %s", client.conn.RemoteAddr(), packet.FunctionName)
-			continue
-		}
-
-		err = handler(packet, client)
-		if err != nil {
-			log.Println("Error handling packet:", err)
-			continue
-		}
+		go client.processPacket()
 	}
 }
 
@@ -108,7 +79,8 @@ func (c *Client) handleConnection() {
 	defer func() {
 		c.conn.Close()
 		close(c.packets)
-		// Remove the client from the server
+		GServer.mu.Lock()
+		defer GServer.mu.Unlock()
 		GServer.clients = append(GServer.clients[:c.index], GServer.clients[c.index+1:]...)
 		for i := c.index; i < len(GServer.clients); i++ {
 			GServer.clients[i].index--
@@ -148,6 +120,37 @@ func (c *Client) handleConnection() {
 		}
 
 		c.packets <- packet // enqueue packet
+	}
+}
+
+func (c *Client) processPacket() {
+	for packet := range c.packets {
+		if (packet.Encrypted == 0x0001 || packet.Encrypted == 0x0801) && len(packet.Data) >= 5 {
+			// TODO: Figure out 0x0801 encrypted packets
+			if packet.Encrypted == 0x0801 && len(packet.Data) >= 15 {
+				packet.Size -= 8
+				packet.Data = packet.Data[:len(packet.Data)-8]
+			}
+			packet.Decrypt(c.dec)
+		}
+
+		err := packet.Unmarshal()
+		if err != nil {
+			log.Println("Error unmarshalling packet:", err)
+			continue
+		}
+
+		handler, ok := PacketHandlers[packet.FunctionName]
+		if !ok {
+			//log.Printf("[%s] No handler found for function: %s", client.conn.RemoteAddr(), packet.FunctionName)
+			continue
+		}
+
+		err = handler(packet, c)
+		if err != nil {
+			log.Println("Error handling packet:", err)
+			continue
+		}
 	}
 }
 

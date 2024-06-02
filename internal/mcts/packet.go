@@ -23,11 +23,6 @@ type Packet struct {
 	Entries      map[string]*Entry `json:"entries,omitempty"`
 }
 
-var Key = [32]byte{}
-var IV = [8]byte{}
-var Enc cipher.Stream
-var Dec cipher.Stream
-
 func (p *Packet) Encrypt(s cipher.Stream) {
 	const chunkSize = 0x7FE
 	dataSize := len(p.Data)

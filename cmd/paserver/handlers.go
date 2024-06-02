@@ -24,15 +24,14 @@ func handleHello(p *mcts.Packet, c *Client) error {
 		return fmt.Errorf("missing or invalid KEY or IV entry in HELLO packet")
 	}
 
-	key := keyEntry.Value.([]byte)
-	copy(mcts.Key[:], key)
+	var key [32]byte
+	var iv [8]byte
+	copy(key[:], keyEntry.Value.([]byte))
+	copy(iv[:], ivEntry.Value.([]byte))
 
-	iv := ivEntry.Value.([]byte)
-	copy(mcts.IV[:], iv)
-
-	c.enc = salsa20.New(&mcts.Key, mcts.IV[:])
-	c.dec = salsa20.New(&mcts.Key, mcts.IV[:])
-	fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(mcts.Key[:]), hex.EncodeToString(mcts.IV[:]))
+	c.enc = salsa20.New(&key, iv[:])
+	c.dec = salsa20.New(&key, iv[:])
+	fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(key[:]), hex.EncodeToString(iv[:]))
 
 	packet := &mcts.Packet{
 		Encrypted:    1,
@@ -117,7 +116,7 @@ func handlePlayerLogin(p *mcts.Packet, c *Client) error {
 	}
 
 	// TODO: figure out system messages?
-	if err := chatMessage(15, "<paserver>: This is a message from the server"); err != nil {
+	if err := chatMessage(0, " "); err != nil {
 		return err
 	}
 
@@ -143,7 +142,7 @@ func chatMessage(channel int, message string) error {
 	log.Printf("Sending message '%s' on channel '%d' to all clients (%d)\n", message, channel, len(GServer.clients))
 	for _, client := range GServer.clients {
 		packet := &mcts.Packet{
-			Encrypted:    0x1,
+			Encrypted:    0x0,
 			FunctionName: "CHAT_MESSAGE",
 			Entries: map[string]*mcts.Entry{
 				"CHAT_CH_TYPE": {
