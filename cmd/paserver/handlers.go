@@ -93,6 +93,13 @@ func handlePing(p *mcts.Packet, c *Client) error {
 }
 
 func handlePlayerLogin(p *mcts.Packet, c *Client) error {
+	str, err := p.Entries["DATA_SET_AUTH"].DataSet.Rows[0].Entries["PORTAL_IDENTITY"].ReadString()
+	if err != nil {
+		return err
+	}
+	fmt.Println("Received a login request for:", str)
+	c.playerName = str
+
 	packet := &mcts.Packet{
 		Encrypted:    0x1,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_RESPONSE",
@@ -116,7 +123,11 @@ func handlePlayerLogin(p *mcts.Packet, c *Client) error {
 	}
 
 	// TODO: figure out system messages?
-	if err := chatMessage(0, " "); err != nil {
+	if err := chatMessageId(c, 0, 1000042183); err != nil {
+		return err
+	}
+
+	if err := chatMessage(c, 0, "Joined the server"); err != nil {
 		return err
 	}
 
@@ -130,19 +141,49 @@ func handleChatMessage(p *mcts.Packet, c *Client) error {
 		return err
 	}
 
-	if err := chatMessage(int(chatType.(uint8)), message); err != nil {
+	if err := chatMessage(c, int(chatType.(uint8)), message); err != nil {
 		return err
 	}
 
 	return nil
 }
 
-func chatMessage(channel int, message string) error {
+func chatMessageId(c *Client, channel int, msgid int) error {
+	packet := &mcts.Packet{
+		Encrypted:    0x1,
+		FunctionName: "CHAT_MESSAGE",
+		Entries: map[string]*mcts.Entry{
+			"CHAT_CH_TYPE": {
+				Type:  mcts.Int,
+				Value: channel,
+			},
+			"MSG_ID": {
+				Type:  mcts.Int,
+				Value: msgid,
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		return err
+	}
+
+	packet.Data = data
+	err = packet.Send(c.conn, c.enc)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func chatMessage(c *Client, channel int, message string) error {
 	// TODO: this is a test
 	log.Printf("Sending message '%s' on channel '%d' to all clients (%d)\n", message, channel, len(GServer.clients))
 	for _, client := range GServer.clients {
 		packet := &mcts.Packet{
-			Encrypted:    0x0,
+			Encrypted:    0x1,
 			FunctionName: "CHAT_MESSAGE",
 			Entries: map[string]*mcts.Entry{
 				"CHAT_CH_TYPE": {
@@ -151,7 +192,7 @@ func chatMessage(channel int, message string) error {
 				},
 				"MESSAGE": {
 					Type:  mcts.String,
-					Value: message,
+					Value: c.playerName + ": " + message,
 					UTF32: true,
 				},
 			},
@@ -164,7 +205,6 @@ func chatMessage(channel int, message string) error {
 
 		packet.Data = data
 
-		log.Printf("Sending message to: %s\n", client.conn.RemoteAddr())
 		err = packet.Send(client.conn, client.enc)
 		if err != nil {
 			return err

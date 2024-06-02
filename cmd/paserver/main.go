@@ -60,11 +60,12 @@ func (s *Server) start() error {
 }
 
 type Client struct {
-	conn    net.Conn
-	index   int
-	packets chan *mcts.Packet
-	enc     cipher.Stream
-	dec     cipher.Stream
+	conn       net.Conn
+	index      int
+	packets    chan *mcts.Packet
+	enc        cipher.Stream
+	dec        cipher.Stream
+	playerName string
 }
 
 func NewClient(conn net.Conn, idx int) *Client {
@@ -142,7 +143,7 @@ func (c *Client) processPacket() {
 
 		handler, ok := PacketHandlers[packet.FunctionName]
 		if !ok {
-			//log.Printf("[%s] No handler found for function: %s", client.conn.RemoteAddr(), packet.FunctionName)
+			log.Printf("[%s] No handler found for function: %s", c.conn.RemoteAddr(), packet.FunctionName)
 			continue
 		}
 
