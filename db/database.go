@@ -10,23 +10,20 @@ import (
 )
 
 type Database struct {
-	client *mongo.Client
+	Client *mongo.Client
 }
 
-func New() *Database {
-	db := new(Database)
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-	defer cancel()
-	client, err := mongo.Connect(ctx, options.Client().ApplyURI("mongodb://localhost:27017"))
+func NewDatabase() *Database {
+	c, err := mongo.Connect(context.TODO(), options.Client().ApplyURI("mongodb://localhost:27017"))
 	if err != nil {
 		panic(err)
 	}
-	db.client = client
-	return db
+
+	return &Database{Client: c}
 }
 
 func (db *Database) GetMaps() ([]GameMap, error) {
-	collection := db.client.Database("paserver").Collection("maps")
+	collection := db.Client.Database("paserver").Collection("maps")
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	cursor, err := collection.Find(ctx, bson.D{})
@@ -42,7 +39,7 @@ func (db *Database) GetMaps() ([]GameMap, error) {
 }
 
 func (db *Database) GetMapByFilename(filename string) (*GameMap, error) {
-	collection := db.client.Database("paserver").Collection("maps")
+	collection := db.Client.Database("paserver").Collection("maps")
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	var gameMap GameMap

@@ -2,7 +2,6 @@ package main
 
 import (
 	"bufio"
-	"context"
 	"crypto/cipher"
 	"encoding/binary"
 	"log"
@@ -10,7 +9,7 @@ import (
 	"sync"
 
 	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
+	database "xiloe.fr/paserver/db"
 	"xiloe.fr/paserver/internal/mcts"
 )
 
@@ -146,7 +145,7 @@ func (c *Client) handleConnection() {
 					size += nextSize
 					data = append(data, chunk...)
 
-					log.Printf("Received big packet: size:%d type:%d\n", size, packetType)
+					log.Printf("Received big packet: size:%d type:%d\n", len(data), packetType)
 					break
 				}
 			}
@@ -198,13 +197,10 @@ func (c *Client) processPacket() {
 }
 
 func main() {
-	mongoClient, err := mongo.Connect(context.TODO(), options.Client().ApplyURI("mongodb://localhost:27017"))
-	if err != nil {
-		panic(err)
-	}
+	db := database.NewDatabase()
 	log.Println("Connected to MongoDB!")
 
-	err = mcts.LoadFieldsFromFile("./data/fields.dat")
+	err := mcts.LoadFieldsFromFile("./data/fields.dat")
 	if err != nil {
 		panic(err)
 	}
@@ -214,7 +210,7 @@ func main() {
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
 
-	GServer = NewServer(":9000", mongoClient)
+	GServer = NewServer(":9000", db.Client)
 	err = GServer.start()
 	if err != nil {
 		log.Fatal("Error starting server:", err)
