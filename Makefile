@@ -5,13 +5,20 @@ WINDOWS_OUTPUT := $(BIN_DIR)\paserver.exe
 LINUX_OUTPUT := $(BIN_DIR)\paserver
 FIELDS_DAT := data\fields.dat
 FUNCTIONS_DAT := data\functions.dat
+DOCKER_COMPOSE := .docker\docker-compose.yml
 
 # Phony targets
-.PHONY: run build build-windows build-linux clean
+.PHONY: run build build-windows build-linux clean docker-up docker-down
 
 # Default target
 run: build
 	@$(WINDOWS_OUTPUT)
+
+docker-up:
+	@docker-compose -f $(DOCKER_COMPOSE) up -d
+
+docker-down:
+	@docker-compose -f $(DOCKER_COMPOSE) down
 
 # Build targets
 build: build-windows
