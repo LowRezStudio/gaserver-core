@@ -1,25 +1,44 @@
-run: build
-	@bin\paserver.exe
+# Define directories and files
+BIN_DIR := bin
+DATA_DIR := $(BIN_DIR)\data
+WINDOWS_OUTPUT := $(BIN_DIR)\paserver.exe
+LINUX_OUTPUT := $(BIN_DIR)\paserver
+FIELDS_DAT := data\fields.dat
+FUNCTIONS_DAT := data\functions.dat
 
+# Phony targets
+.PHONY: run build build-windows build-linux clean
+
+# Default target
+run: build
+	@$(WINDOWS_OUTPUT)
+
+# Build targets
 build: build-windows
 
-build-windows:
-	@go build -o bin\paserver.exe .\cmd\paserver
-	@if not exist bin mkdir bin
-	@if not exist bin\data mkdir bin\data
-	@if not exist bin\data\fields.dat copy data\fields.dat bin\data
-	@if not exist bin\data\functions.dat copy data\functions.dat bin\data
+build-windows: $(WINDOWS_OUTPUT) | $(BIN_DIR) $(DATA_DIR)
+	@if not exist $(DATA_DIR)\fields.dat copy $(FIELDS_DAT) $(DATA_DIR)
+	@if not exist $(DATA_DIR)\functions.dat copy $(FUNCTIONS_DAT) $(DATA_DIR)
 
-build-linux:
+$(WINDOWS_OUTPUT): .\cmd\paserver
+	@go build -o $(WINDOWS_OUTPUT) .\cmd\paserver
+
+build-linux: $(LINUX_OUTPUT) | $(BIN_DIR) $(DATA_DIR)
+	@if not exist $(DATA_DIR)\fields.dat copy $(FIELDS_DAT) $(DATA_DIR)
+	@if not exist $(DATA_DIR)\functions.dat copy $(FUNCTIONS_DAT) $(DATA_DIR)
+
+$(LINUX_OUTPUT): .\cmd\paserver
 	@set GOOS=linux
 	@set GOARCH=amd64
-	@go build -o bin\paserver .\cmd\paserver
-	@if not exist bin mkdir bin
-	@if not exist bin\data mkdir bin\data
-	@if not exist bin\data\fields.dat copy data\fields.dat bin\data
-	@if not exist bin\data\functions.dat copy data\functions.dat bin\data
+	@go build -o $(LINUX_OUTPUT) .\cmd\paserver
 
+# Directory targets
+$(BIN_DIR):
+	@mkdir $(BIN_DIR)
+
+$(DATA_DIR): | $(BIN_DIR)
+	@mkdir $(DATA_DIR)
+
+# Clean target
 clean:
-	@if exist bin (rmdir /s /q bin)
-
-.PHONY: run build build-windows build-linux clean
+	@if exist $(BIN_DIR) (rmdir /s /q $(BIN_DIR))
