@@ -16,21 +16,28 @@ run: build
 # Build targets
 build: build-windows
 
-build-windows: $(WINDOWS_OUTPUT) | $(BIN_DIR) $(DATA_DIR)
-	@if not exist $(DATA_DIR)\fields.dat copy $(FIELDS_DAT) $(DATA_DIR)
-	@if not exist $(DATA_DIR)\functions.dat copy $(FUNCTIONS_DAT) $(DATA_DIR)
-
-$(WINDOWS_OUTPUT): .\cmd\paserver
+build-windows: clean-windows | $(BIN_DIR) $(DATA_DIR)
 	@go build -o $(WINDOWS_OUTPUT) .\cmd\paserver
-
-build-linux: $(LINUX_OUTPUT) | $(BIN_DIR) $(DATA_DIR)
 	@if not exist $(DATA_DIR)\fields.dat copy $(FIELDS_DAT) $(DATA_DIR)
 	@if not exist $(DATA_DIR)\functions.dat copy $(FUNCTIONS_DAT) $(DATA_DIR)
 
-$(LINUX_OUTPUT): .\cmd\paserver
+build-linux: clean-linux | $(BIN_DIR) $(DATA_DIR)
 	@set GOOS=linux
 	@set GOARCH=amd64
 	@go build -o $(LINUX_OUTPUT) .\cmd\paserver
+	@if not exist $(DATA_DIR)\fields.dat copy $(FIELDS_DAT) $(DATA_DIR)
+	@if not exist $(DATA_DIR)\functions.dat copy $(FUNCTIONS_DAT) $(DATA_DIR)
+
+# Clean targets
+clean-windows:
+	@if exist $(WINDOWS_OUTPUT) (del /q $(WINDOWS_OUTPUT))
+# @if exist $(DATA_DIR)\fields.dat (del /q $(DATA_DIR)\fields.dat)
+# @if exist $(DATA_DIR)\functions.dat (del /q $(DATA_DIR)\functions.dat)
+
+clean-linux:
+	@if exist $(LINUX_OUTPUT) (rm -f $(LINUX_OUTPUT))
+# @if exist $(DATA_DIR)\fields.dat (rm -f $(DATA_DIR)\fields.dat)
+# @if exist $(DATA_DIR)\functions.dat (rm -f $(DATA_DIR)\functions.dat)
 
 # Directory targets
 $(BIN_DIR):
@@ -39,6 +46,6 @@ $(BIN_DIR):
 $(DATA_DIR): | $(BIN_DIR)
 	@mkdir $(DATA_DIR)
 
-# Clean target
+# Clean all
 clean:
 	@if exist $(BIN_DIR) (rmdir /s /q $(BIN_DIR))
