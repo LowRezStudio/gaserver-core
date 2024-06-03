@@ -90,7 +90,7 @@ func (c *Client) handleConnection() {
 		log.Printf("Client disconnected: %s, total clients: %d\n", c.conn.RemoteAddr(), len(GServer.clients))
 	}()
 
-	reader := bufio.NewReader(c.conn)
+	reader := bufio.NewReaderSize(c.conn, 0x802)
 	for {
 		packet := &mcts.Packet{}
 		header := make([]byte, 4)
@@ -102,23 +102,65 @@ func (c *Client) handleConnection() {
 		size := binary.LittleEndian.Uint16(header[0:2])
 		packetType := binary.BigEndian.Uint16(header[2:4])
 
-		data := make([]byte, size)
-		_, err = reader.Read(data)
-		if err != nil {
-			return
+		switch packetType {
+		case 0x0000, 0x0001, 0x0801:
+			// ok
+		// TODO: send ack for 0x0801
+		default:
+			// Unknown packet, ignore
+			continue
+		}
+
+		var data []byte
+		if size == 0 && (packetType == 0x0000 || packetType == 0x0001 || packetType == 0x0801) {
+			log.Printf("Received big packet: size:%d type:%d\n", size, packetType)
+			var nextSize uint16
+			for {
+				// Read 0x7FE chunks until we reach a non-zero chunk and read it
+				chunk := make([]byte, 0x7FE)
+				_, err = reader.Read(chunk)
+				if err != nil {
+					return
+				}
+
+				size += 0x7FE
+				data = append(data, chunk...)
+
+				// Read the next header
+				nextHeader := make([]byte, 4)
+				_, err = reader.Read(nextHeader)
+				if err != nil {
+					return
+				}
+
+				nextSize = binary.LittleEndian.Uint16(nextHeader[0:2])
+				_ = binary.BigEndian.Uint16(nextHeader[2:4])
+
+				if nextSize > 0 {
+					// Non-zero chunk, read it and break
+					chunk = make([]byte, nextSize)
+					_, err = reader.Read(chunk)
+					if err != nil {
+						return
+					}
+					size += nextSize
+					data = append(data, chunk...)
+
+					log.Printf("Received big packet: size:%d type:%d\n", size, packetType)
+					break
+				}
+			}
+		} else {
+			data = make([]byte, size)
+			_, err = reader.Read(data)
+			if err != nil {
+				return
+			}
 		}
 
 		packet.Size = size
 		packet.Encrypted = packetType
 		packet.Data = data
-
-		switch packet.Encrypted {
-		case 0x0000, 0x0001, 0x0801:
-			// ok
-		default:
-			// Unknown packet, ignore
-			continue
-		}
 
 		c.packets <- packet // enqueue packet
 	}

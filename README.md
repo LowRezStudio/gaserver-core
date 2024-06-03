@@ -5,6 +5,7 @@
 - [x] Send chat message to all players
 - [x] Enc/Dec object for every client (not global like it is right now)
 - [x] Fix big packets send
-- [ ] Fix big packets reveive
-- [x] Figure out what those 08 00 00 05 packets are? (kinda done)
+- [x] Fix big packets reveive
+- [ ] Figure out what those 08 00 00 05 packets are?
+- [ ] Send an ACK of the 08 01 packets (last 8bytes)
 - [ ] MongoDB utility/...
