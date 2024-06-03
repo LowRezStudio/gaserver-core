@@ -37,7 +37,16 @@ func (p *Packet) Encrypt(s cipher.Stream) {
 }
 
 func (p *Packet) Decrypt(s cipher.Stream) {
-	s.XORKeyStream(p.Data, p.Data)
+	const chunkSize = 0x7FE
+	dataSize := len(p.Data)
+	for offset := 0; offset < dataSize; offset += chunkSize {
+		end := offset + chunkSize
+		if end > dataSize {
+			end = dataSize
+		}
+		// Decrypt by chunks of 0x7FE bytes (big packets :LMAO:)
+		s.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
+	}
 }
 
 func (p *Packet) Send(conn net.Conn, s cipher.Stream) error {
