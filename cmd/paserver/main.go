@@ -8,27 +8,25 @@ import (
 	"net"
 	"sync"
 
-	"go.mongodb.org/mongo-driver/mongo"
-	database "xiloe.fr/paserver/db"
+	db "xiloe.fr/paserver/db"
 	"xiloe.fr/paserver/internal/mcts"
 )
 
-// bad ?
 var GServer *Server
 
 type Server struct {
-	address     string
-	listener    net.Listener
-	clients     []*Client
-	mongoClient *mongo.Client
-	mu          sync.Mutex
+	address  string
+	listener net.Listener
+	clients  []*Client
+	// mongoClient *mongo.Client
+	mu sync.Mutex
 }
 
-func NewServer(address string, c *mongo.Client) *Server {
+func NewServer(address string) *Server {
 	return &Server{
-		address:     address,
-		clients:     make([]*Client, 0),
-		mongoClient: c,
+		address: address,
+		clients: make([]*Client, 0),
+		// mongoClient: c,
 	}
 }
 
@@ -197,7 +195,9 @@ func (c *Client) processPacket() {
 }
 
 func main() {
-	db := database.NewDatabase()
+	if err := db.Init(); err != nil {
+		log.Fatal("Error initializing database:", err)
+	}
 	log.Println("Connected to MongoDB!")
 
 	err := mcts.LoadFieldsFromFile("./data/fields.dat")
@@ -210,7 +210,7 @@ func main() {
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
 
-	GServer = NewServer(":9000", db.Client)
+	GServer = NewServer(":9000")
 	err = GServer.start()
 	if err != nil {
 		log.Fatal("Error starting server:", err)

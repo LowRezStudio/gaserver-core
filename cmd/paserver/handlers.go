@@ -6,6 +6,7 @@ import (
 	"log"
 	"time"
 
+	db "xiloe.fr/paserver/db"
 	"xiloe.fr/paserver/internal/mcts"
 	"xiloe.fr/paserver/internal/salsa20"
 )
@@ -139,6 +140,43 @@ func handleChatMessage(p *mcts.Packet, c *Client) error {
 	message, err := p.Entries["MESSAGE"].ReadString()
 	if err != nil {
 		return err
+	}
+
+	if message == "!getmaps" {
+		maps, err := db.Mongo.GetMaps()
+		if err != nil {
+			return err
+		}
+
+		var msg string
+		for _, m := range maps {
+			msg += fmt.Sprintf("Name: %s\n", m.MAP_FILENAME)
+		}
+
+		packet := &mcts.Packet{
+			Encrypted:    0x1,
+			FunctionName: "SHOW_MESSAGE",
+			Entries: map[string]*mcts.Entry{
+				"MESSAGE": {
+					Type:  mcts.String,
+					Value: msg,
+					UTF32: true,
+				},
+			},
+		}
+
+		data, err := packet.Marshal()
+		if err != nil {
+			return err
+		}
+
+		packet.Data = data
+		err = packet.Send(c.conn, c.enc)
+		if err != nil {
+			return err
+		}
+
+		return nil
 	}
 
 	if err := chatMessage(c, int(chatType.(uint8)), message); err != nil {
