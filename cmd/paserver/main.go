@@ -210,7 +210,7 @@ func main() {
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
 
-	GServer = NewServer(":9000")
+	GServer = NewServer("127.0.0.1:9000")
 	err = GServer.start()
 	if err != nil {
 		log.Fatal("Error starting server:", err)
