@@ -8,7 +8,6 @@ import (
 	"net"
 	"sync"
 
-	db "xiloe.fr/paserver/db"
 	"xiloe.fr/paserver/internal/mcts"
 )
 
@@ -18,15 +17,13 @@ type Server struct {
 	address  string
 	listener net.Listener
 	clients  []*Client
-	// mongoClient *mongo.Client
-	mu sync.Mutex
+	mu       sync.Mutex
 }
 
 func NewServer(address string) *Server {
 	return &Server{
 		address: address,
 		clients: make([]*Client, 0),
-		// mongoClient: c,
 	}
 }
 
@@ -60,8 +57,6 @@ type Client struct {
 	conn       net.Conn
 	index      int
 	packets    chan *mcts.Packet
-	enc        cipher.Stream
-	dec        cipher.Stream
 	playerName string
 }
 
@@ -73,6 +68,7 @@ func NewClient(conn net.Conn, idx int) *Client {
 	}
 }
 
+// TODO: Fix this for Global Agenda
 func (c *Client) handleConnection() {
 	defer func() {
 		c.conn.Close()
@@ -165,15 +161,6 @@ func (c *Client) handleConnection() {
 
 func (c *Client) processPacket() {
 	for packet := range c.packets {
-		if (packet.Encrypted == 0x0001 || packet.Encrypted == 0x0801) && len(packet.Data) >= 5 {
-			// TODO: Figure out 0x0801 encrypted packets
-			if packet.Encrypted == 0x0801 && len(packet.Data) >= 15 {
-				packet.Size -= 8
-				packet.Data = packet.Data[:len(packet.Data)-8]
-			}
-			packet.Decrypt(c.dec)
-		}
-
 		err := packet.Unmarshal()
 		if err != nil {
 			log.Println("Error unmarshalling packet:", err)
@@ -195,11 +182,6 @@ func (c *Client) processPacket() {
 }
 
 func main() {
-	if err := db.Init(); err != nil {
-		log.Fatal("Error initializing database:", err)
-	}
-	log.Println("Connected to MongoDB!")
-
 	err := mcts.LoadFieldsFromFile("./data/fields.dat")
 	if err != nil {
 		panic(err)

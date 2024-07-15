@@ -1,4 +1,4 @@
-module xiloe.fr/paserver
+module xiloe.fr/gaserver
 
 go 1.22.2
 

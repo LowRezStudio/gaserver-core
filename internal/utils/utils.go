@@ -10,15 +10,6 @@ import (
 	"golang.org/x/text/encoding/unicode"
 )
 
-func FNV1_32(s string) uint32 {
-	hash := uint32(2166136261)
-	for _, c := range s {
-		hash *= 16777619
-		hash ^= uint32(c)
-	}
-	return hash
-}
-
 func FiletimeToTime(low, high uint32) time.Time {
 	nsec := int64(high)<<32 + int64(low)
 	nsec *= 100
