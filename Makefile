@@ -1,7 +1,7 @@
 # Define directories and files
 BIN_DIR := ./bin
 DATA_DIR := $(BIN_DIR)/data
-OUTPUT := $(BIN_DIR)/paserver
+OUTPUT := $(BIN_DIR)/gaserver
 FIELDS_DAT := ./data/fields.dat
 FUNCTIONS_DAT := ./data/functions.dat
 DOCKER_COMPOSE := ./.docker/docker-compose.yml
@@ -23,7 +23,7 @@ docker-down:
 build: clean | $(BIN_DIR) $(DATA_DIR)
 	@export GOOS=linux
 	@export GOARCH=amd64
-	@go build -o $(OUTPUT) ./cmd/paserver
+	@go build -o $(OUTPUT) ./cmd/gaserver
 	@[ -f $(DATA_DIR)/fields.dat ] || cp $(FIELDS_DAT) $(DATA_DIR)
 	@[ -f $(DATA_DIR)/functions.dat ] || cp $(FUNCTIONS_DAT) $(DATA_DIR)
 
