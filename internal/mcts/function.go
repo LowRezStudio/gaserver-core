@@ -13,7 +13,10 @@ type Function struct {
 	Name   string
 }
 
-var Functions = []string{}
+var (
+	Functions     = []string{}
+	FunctionIndex = map[string]uint16{}
+)
 
 func LoadFunctionsFromFile(filename string) error {
 	file, err := os.Open(filename)
@@ -23,6 +26,7 @@ func LoadFunctionsFromFile(filename string) error {
 	defer file.Close()
 
 	Functions = []string{}
+	FunctionIndex = map[string]uint16{}
 	reader := io.Reader(file)
 
 	index := uint16(0)
@@ -58,6 +62,7 @@ func LoadFunctionsFromFile(filename string) error {
 			Name:   functionName.String(),
 		}
 
+		FunctionIndex[function.Name] = index
 		Functions = append(Functions, function.Name)
 		index++
 	}

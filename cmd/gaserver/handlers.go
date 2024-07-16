@@ -17,7 +17,6 @@ var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
 
 func handleHello(p *mcts.Packet, c *Client) error {
 	packet := &mcts.Packet{
-		Encrypted:    1,
 		FunctionName: "HELLO",
 		Entries: map[string]*mcts.Entry{
 			"OPERATION": {
@@ -51,7 +50,6 @@ func handleHello(p *mcts.Packet, c *Client) error {
 
 func handlePing(p *mcts.Packet, c *Client) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x1,
 		FunctionName: "PING",
 		Entries: map[string]*mcts.Entry{
 			"START_TIME": {
@@ -84,7 +82,6 @@ func handlePlayerLogin(p *mcts.Packet, c *Client) error {
 	c.playerName = str
 
 	packet := &mcts.Packet{
-		Encrypted:    0x1,
 		FunctionName: "PLAYER_SVC_USER_LOGIN_RESPONSE",
 		Entries: map[string]*mcts.Entry{
 			"SUCCESS": {
@@ -133,7 +130,6 @@ func handleChatMessage(p *mcts.Packet, c *Client) error {
 
 func chatMessageId(c *Client, channel int, msgid int) error {
 	packet := &mcts.Packet{
-		Encrypted:    0x1,
 		FunctionName: "CHAT_MESSAGE",
 		Entries: map[string]*mcts.Entry{
 			"CHAT_CH_TYPE": {
@@ -166,7 +162,6 @@ func chatMessage(c *Client, channel int, message string) error {
 	log.Printf("Sending message '%s' on channel '%d' to all clients (%d)\n", message, channel, len(GServer.clients))
 	for _, client := range GServer.clients {
 		packet := &mcts.Packet{
-			Encrypted:    0x1,
 			FunctionName: "CHAT_MESSAGE",
 			Entries: map[string]*mcts.Entry{
 				"CHAT_CH_TYPE": {
@@ -176,7 +171,6 @@ func chatMessage(c *Client, channel int, message string) error {
 				"MESSAGE": {
 					Type:  mcts.String,
 					Value: c.playerName + ": " + message,
-					UTF32: true,
 				},
 			},
 		}

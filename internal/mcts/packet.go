@@ -12,7 +12,6 @@ import (
 
 type Packet struct {
 	Size         uint16            `json:"size"`
-	Encrypted    uint16            `json:"encrypted"`
 	FunctionId   uint16            `json:"-"`
 	FunctionName string            `json:"function_name"`
 	EntryCount   uint16            `json:"entry_count"`
@@ -21,7 +20,8 @@ type Packet struct {
 }
 
 func (p *Packet) Send(conn net.Conn) error {
-	if p.Size >= 0x7FE {
+	// TODO: check this
+	/*	if p.Size >= 0x7FE {
 		totalBytesSent := 0
 		buf := bytes.NewBuffer(make([]byte, 0, 0x5B4))
 		for p.Size > 0 {
@@ -30,7 +30,7 @@ func (p *Packet) Send(conn net.Conn) error {
 			for buf.Available() > 0 && p.Size > 0 {
 				var chunkSize int
 				if totalBytesSent%0x7FE == 0 {
-					packetHeader := []byte{0x00, 0x00, 0x00, byte(p.Encrypted)}
+					packetHeader := []byte{0x00, 0x00}
 
 					if p.Size >= 0x7FE {
 						chunkSize = buf.Available()
@@ -38,7 +38,7 @@ func (p *Packet) Send(conn net.Conn) error {
 						chunkSize = min(int(p.Size), buf.Available())
 						packetSize := make([]byte, 2)
 						binary.LittleEndian.PutUint16(packetSize, uint16(p.Size))
-						packetHeader = []byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}
+						packetHeader = []byte{packetSize[0], packetSize[1]}
 					}
 
 					buf.Write(packetHeader)
@@ -71,12 +71,12 @@ func (p *Packet) Send(conn net.Conn) error {
 		}
 
 		return nil
-	}
+	}*/
 
 	// Smaller packets handling
 	packetSize := make([]byte, 2)
 	binary.LittleEndian.PutUint16(packetSize, uint16(p.Size))
-	packetHeader := []byte{packetSize[0], packetSize[1], 0x00, byte(p.Encrypted)}
+	packetHeader := []byte{packetSize[0], packetSize[1]}
 	p.Data = append(packetHeader, p.Data...)
 
 	if _, err := conn.Write(p.Data); err != nil {
@@ -88,7 +88,7 @@ func (p *Packet) Send(conn net.Conn) error {
 }
 
 func (p *Packet) Unmarshal() error {
-	if len(p.Data) < 5 {
+	if len(p.Data) < 6 {
 		log.Printf("packet data is too short: %d, data: 0x%X", len(p.Data), p.Data)
 		return errors.New("packet data is too short")
 	}
@@ -127,23 +127,25 @@ func (p *Packet) Unmarshal() error {
 }
 
 func (p *Packet) Marshal() ([]byte, error) {
+	p.FunctionId = FunctionIndex[p.FunctionName]
+
+	// TODO: figure out if this could ever be 0
 	if p.FunctionName == "" && p.FunctionId == 0 {
 		return nil, errors.New("function name/id is zero")
 	}
 
 	buf := new(bytes.Buffer)
-	buf.WriteByte(0x00) // Add the first byte
 
-	// TODO: Write function ID
+	// Write the function ID
+	if err := binary.Write(buf, binary.LittleEndian, p.FunctionId); err != nil {
+		return nil, fmt.Errorf("failed to write entry count: %w", err)
+	}
 
 	// Write the entry count
 	p.EntryCount = uint16(len(p.Entries))
 	if err := binary.Write(buf, binary.LittleEndian, p.EntryCount); err != nil {
 		return nil, fmt.Errorf("failed to write entry count: %w", err)
 	}
-
-	// calculate the bytesize of each entry
-	calcEntriesByteSize(p.Entries)
 
 	var keys []string
 	for k := range p.Entries {
@@ -154,40 +156,11 @@ func (p *Packet) Marshal() ([]byte, error) {
 	// Write the entries
 	for _, k := range keys {
 		entry := p.Entries[k]
-		if !isGroupable(entry.Type) {
-			if err := entry.Marshal(k, buf); err != nil {
-				return nil, err
-			}
-		}
-	}
-
-	// Write the groups
-	groups := GroupByByteSize(p.Entries)
-	for _, group := range groups {
-		if err := group.Marshal(buf); err != nil {
+		if err := entry.Marshal(k, buf); err != nil {
 			return nil, err
 		}
 	}
 
 	p.Size = uint16(len(buf.Bytes()))
 	return buf.Bytes(), nil
-}
-
-func calcEntriesByteSize(entries map[string]*Entry) {
-	for _, entry := range entries {
-		switch entry.Value.(type) {
-		case []byte:
-			entry.ByteSize = len(entry.Value.([]byte))
-		default:
-			if isGroupable(entry.Type) {
-				if entry.Value != nil {
-					entry.ByteSize = calculateByteSize(entry.Value)
-				}
-			} else if entry.Type == DataSet {
-				for _, row := range entry.DataSet.Rows {
-					calcEntriesByteSize(row.Entries)
-				}
-			}
-		}
-	}
 }
