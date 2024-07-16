@@ -418,20 +418,24 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		entries[field.Name] = &Entry{Type: Word, Value: data}
 		return entries, nil
 
-	case Int, Dword:
+	case Int, Dword, Float:
+		fieldType := field.Type
+
 		var data uint32
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
 			return nil, fmt.Errorf("failed to read entry data: %w", err)
 		}
-		entries[field.Name] = &Entry{Type: Int, Value: data}
+		entries[field.Name] = &Entry{Type: fieldType, Value: data}
 		return entries, nil
 
 	case Qword, DateTime:
+		fieldType := field.Type
+
 		var data uint64
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
 			return nil, fmt.Errorf("failed to read entry data: %w", err)
 		}
-		entries[field.Name] = &Entry{Type: Qword, Value: data}
+		entries[field.Name] = &Entry{Type: fieldType, Value: data}
 		return entries, nil
 
 	case DataSet:
