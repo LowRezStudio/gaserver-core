@@ -378,6 +378,7 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 	}
 
 	field := FieldIndex[fieldIndex]
+	// log.Printf("Parsing field %s of type %s\n", field.Name, field.Type.String())
 
 	switch field.Type {
 	case String:
@@ -434,6 +435,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		return entries, nil
 
 	case DataSet:
+		entries[field.Name] = &Entry{Type: DataSet}
+
 		var rowCount uint16
 		if err := binary.Read(reader, binary.LittleEndian, &rowCount); err != nil {
 			return nil, fmt.Errorf("failed to read row count: %w", err)
@@ -465,6 +468,7 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 				Entries:    rowEntries,
 			})
 		}
+
 		entries[field.Name].DataSet = RowSet{
 			RowCount: rowCount,
 			Rows:     rows,

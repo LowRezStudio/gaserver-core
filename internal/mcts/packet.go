@@ -97,11 +97,11 @@ func (p *Packet) Unmarshal() error {
 
 	// Get the function id
 	if err := binary.Read(reader, binary.LittleEndian, &p.FunctionId); err != nil {
-		return fmt.Errorf("failed to read function hash: %w", err)
+		return fmt.Errorf("failed to read function id: %w", err)
 	}
 	p.FunctionName = Functions[p.FunctionId]
 	if p.FunctionName == "" {
-		log.Printf("unknown function hash: 0x%X ", p.FunctionId)
+		log.Printf("unknown function id: %d ", p.FunctionId)
 	}
 
 	// Get the field count
