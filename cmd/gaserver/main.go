@@ -2,13 +2,14 @@ package main
 
 import (
 	"bufio"
-	"crypto/cipher"
 	"encoding/binary"
+	"encoding/json"
+	"fmt"
 	"log"
 	"net"
 	"sync"
 
-	"xiloe.fr/paserver/internal/mcts"
+	"xiloe.fr/gaserver/internal/mcts"
 )
 
 var GServer *Server
@@ -192,9 +193,28 @@ func main() {
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
 
-	GServer = NewServer("127.0.0.1:9000")
-	err = GServer.start()
-	if err != nil {
-		log.Fatal("Error starting server:", err)
+	fmt.Printf("Fields: %v\n\n", mcts.FieldIndex)
+	fmt.Printf("Functions: %v\n", mcts.Functions)
+
+	testPacket := &mcts.Packet{
+		Data: []byte{0x84, 0x01, 0x03, 0x00, 0xB1, 0x02, 0x1F, 0x00, 0x68, 0x74, 0x74, 0x70, 0x73, 0x3A, 0x2F, 0x2F, 0x77, 0x77, 0x77, 0x2E, 0x67, 0x61, 0x70, 0x2E, 0x76, 0x69, 0x76, 0x6F, 0x78, 0x2E, 0x63, 0x6F, 0x6D, 0x2F, 0x61, 0x70, 0x69, 0x32, 0x2F, 0x2D, 0x05, 0x06, 0x00, 0x61, 0x61, 0x75, 0x73, 0x65, 0x72, 0xA8, 0x03, 0x00, 0x00},
 	}
+
+	err = testPacket.Unmarshal()
+	if err != nil {
+		log.Println("Error unmarshalling packet:", err)
+	}
+
+	jsonData, err := json.Marshal(testPacket)
+	if err != nil {
+		log.Println("Error marshalling packet:", err)
+	}
+
+	fmt.Println(string(jsonData))
+
+	// GServer = NewServer("127.0.0.1:9000")
+	// err = GServer.start()
+	// if err != nil {
+	// 	log.Fatal("Error starting server:", err)
+	// }
 }

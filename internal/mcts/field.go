@@ -12,59 +12,35 @@ import (
 type FieldType uint16
 
 const (
-	_ FieldType = iota + 1
-	Byte
-	Unsigned
-	Short
-	Int
+	String = iota
 	Float
-	Double
-	Long
-	Id
-	DateTime
-	_ // unknown
-	String
+	Int
+	_ // ID / Unknown
+	Word
+	Byte
 	DataSet
+	DateTime
+	Qword
 	Guid
 	Blob
-	AccountId   = 0x0209
-	CharacterId = 0x0309
-	ClanId      = 0x0409
-	InstanceId  = 0x0709
-	MatchId     = 0x0809
-	PlayerId    = 0x0909
-	QueueId     = 0x0A09
-	ServerId    = 0x0B09
-	TeamId      = 0x0C09
-	Custom      = 0xFFFE
-	Grouped     = 0xFFFF
+	AccountId = 0x0A03
+	// TODO: Add more ID fields
+	Custom = 0xFFFF
 )
 
 var fieldTypeToString = map[FieldType]string{
-	Byte:        "Byte",
-	Unsigned:    "Unsigned",
-	Short:       "Short",
-	Int:         "Int",
-	Float:       "Float",
-	Double:      "Double",
-	Long:        "Long",
-	Id:          "Id",
-	DateTime:    "DateTime",
-	String:      "String",
-	DataSet:     "DataSet",
-	Guid:        "Guid",
-	Blob:        "Blob",
-	AccountId:   "AccountId",
-	CharacterId: "CharacterId",
-	ClanId:      "ClanId",
-	InstanceId:  "InstanceId",
-	MatchId:     "MatchId",
-	PlayerId:    "PlayerId",
-	QueueId:     "QueueId",
-	ServerId:    "ServerId",
-	TeamId:      "TeamId",
-	Custom:      "Custom",
-	Grouped:     "Grouped",
+	String:    "String",
+	Float:     "Float",
+	Int:       "Int",
+	Word:      "Word",
+	Byte:      "Byte",
+	DataSet:   "DataSet",
+	DateTime:  "DateTime",
+	Qword:     "Qword",
+	Guid:      "Guid",
+	Blob:      "Blob",
+	AccountId: "AccountId",
+	Custom:    "Custom",
 }
 
 type Field struct {
@@ -80,8 +56,8 @@ var (
 )
 
 var customFields = []Field{
-	{Type: Custom, Name: "KEY", Index: 3731},
-	{Type: Custom, Name: "IV", Index: 3732},
+	// {Type: Custom, Name: "KEY", Index: 3731},
+	// {Type: Custom, Name: "IV", Index: 3732},
 }
 
 func (t FieldType) String() string {

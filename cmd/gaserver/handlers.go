@@ -1,14 +1,11 @@
 package main
 
 import (
-	"encoding/hex"
 	"fmt"
 	"log"
 	"time"
 
-	db "xiloe.fr/paserver/db"
-	"xiloe.fr/paserver/internal/mcts"
-	"xiloe.fr/paserver/internal/salsa20"
+	"xiloe.fr/gaserver/internal/mcts"
 )
 
 var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
@@ -19,21 +16,6 @@ var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
 }
 
 func handleHello(p *mcts.Packet, c *Client) error {
-	keyEntry, keyExists := p.Entries["KEY"]
-	ivEntry, ivExists := p.Entries["IV"]
-	if !keyExists || !ivExists || keyEntry == nil || ivEntry == nil {
-		return fmt.Errorf("missing or invalid KEY or IV entry in HELLO packet")
-	}
-
-	var key [32]byte
-	var iv [8]byte
-	copy(key[:], keyEntry.Value.([]byte))
-	copy(iv[:], ivEntry.Value.([]byte))
-
-	c.enc = salsa20.New(&key, iv[:])
-	c.dec = salsa20.New(&key, iv[:])
-	fmt.Printf("Received HELLO packet, key: %s, iv: %s\n", hex.EncodeToString(key[:]), hex.EncodeToString(iv[:]))
-
 	packet := &mcts.Packet{
 		Encrypted:    1,
 		FunctionName: "HELLO",
@@ -47,7 +29,7 @@ func handleHello(p *mcts.Packet, c *Client) error {
 				Value: 1,
 			},
 			"GAME_VERSION_RAW": {
-				Type:  mcts.Long,
+				Type:  mcts.Qword,
 				Value: 360540948091897600, // TODO: Figure out what this is (in the LANG file?), is it even useful ? prob not
 			},
 		},
@@ -59,7 +41,7 @@ func handleHello(p *mcts.Packet, c *Client) error {
 	}
 
 	packet.Data = data
-	err = packet.Send(c.conn, c.enc)
+	err = packet.Send(c.conn)
 	if err != nil {
 		return err
 	}
@@ -85,7 +67,7 @@ func handlePing(p *mcts.Packet, c *Client) error {
 	}
 
 	packet.Data = data
-	err = packet.Send(c.conn, c.enc)
+	err = packet.Send(c.conn)
 	if err != nil {
 		return err
 	}
@@ -118,7 +100,7 @@ func handlePlayerLogin(p *mcts.Packet, c *Client) error {
 	}
 
 	packet.Data = data
-	err = packet.Send(c.conn, c.enc)
+	err = packet.Send(c.conn)
 	if err != nil {
 		return err
 	}
@@ -140,43 +122,6 @@ func handleChatMessage(p *mcts.Packet, c *Client) error {
 	message, err := p.Entries["MESSAGE"].ReadString()
 	if err != nil {
 		return err
-	}
-
-	if message == "!getmaps" {
-		maps, err := db.Mongo.GetMaps()
-		if err != nil {
-			return err
-		}
-
-		var msg string
-		for _, m := range maps {
-			msg += fmt.Sprintf("Name: %s\n", m.MAP_FILENAME)
-		}
-
-		packet := &mcts.Packet{
-			Encrypted:    0x1,
-			FunctionName: "SHOW_MESSAGE",
-			Entries: map[string]*mcts.Entry{
-				"MESSAGE": {
-					Type:  mcts.String,
-					Value: msg,
-					UTF32: true,
-				},
-			},
-		}
-
-		data, err := packet.Marshal()
-		if err != nil {
-			return err
-		}
-
-		packet.Data = data
-		err = packet.Send(c.conn, c.enc)
-		if err != nil {
-			return err
-		}
-
-		return nil
 	}
 
 	if err := chatMessage(c, int(chatType.(uint8)), message); err != nil {
@@ -208,7 +153,7 @@ func chatMessageId(c *Client, channel int, msgid int) error {
 	}
 
 	packet.Data = data
-	err = packet.Send(c.conn, c.enc)
+	err = packet.Send(c.conn)
 	if err != nil {
 		return err
 	}
@@ -243,7 +188,7 @@ func chatMessage(c *Client, channel int, message string) error {
 
 		packet.Data = data
 
-		err = packet.Send(client.conn, client.enc)
+		err = packet.Send(client.conn)
 		if err != nil {
 			return err
 		}

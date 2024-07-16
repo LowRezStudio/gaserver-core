@@ -2,58 +2,25 @@ package mcts
 
 import (
 	"bytes"
-	"crypto/cipher"
 	"encoding/binary"
 	"errors"
 	"fmt"
 	"log"
 	"net"
 	"sort"
-
-	"xiloe.fr/paserver/internal/utils"
 )
 
 type Packet struct {
 	Size         uint16            `json:"size"`
 	Encrypted    uint16            `json:"encrypted"`
-	FunctionHash uint32            `json:"-"`
+	FunctionId   uint16            `json:"-"`
 	FunctionName string            `json:"function_name"`
 	EntryCount   uint16            `json:"entry_count"`
 	Data         []byte            `json:"-"`
 	Entries      map[string]*Entry `json:"entries,omitempty"`
 }
 
-func (p *Packet) Encrypt(s cipher.Stream) {
-	const chunkSize = 0x7FE
-	dataSize := len(p.Data)
-	for offset := 0; offset < dataSize; offset += chunkSize {
-		end := offset + chunkSize
-		if end > dataSize {
-			end = dataSize
-		}
-		// Encrypt by chunks of 0x7FE bytes (big packets :LMAO:)
-		s.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
-	}
-}
-
-func (p *Packet) Decrypt(s cipher.Stream) {
-	const chunkSize = 0x7FE
-	dataSize := len(p.Data)
-	for offset := 0; offset < dataSize; offset += chunkSize {
-		end := offset + chunkSize
-		if end > dataSize {
-			end = dataSize
-		}
-		// Decrypt by chunks of 0x7FE bytes (big packets :LMAO:)
-		s.XORKeyStream(p.Data[offset:end], p.Data[offset:end])
-	}
-}
-
-func (p *Packet) Send(conn net.Conn, s cipher.Stream) error {
-	if p.Encrypted == 0x0001 {
-		p.Encrypt(s)
-	}
-
+func (p *Packet) Send(conn net.Conn) error {
 	if p.Size >= 0x7FE {
 		totalBytesSent := 0
 		buf := bytes.NewBuffer(make([]byte, 0, 0x5B4))
@@ -127,20 +94,14 @@ func (p *Packet) Unmarshal() error {
 	}
 
 	reader := bytes.NewReader(p.Data)
-	zeroByte := make([]byte, 1)
-	if err := binary.Read(reader, binary.LittleEndian, &zeroByte); err == nil {
-		if zeroByte[0] != 0x00 {
-			return fmt.Errorf("zero byte is not 0x00: 0x%X", zeroByte[0])
-		}
-	}
 
-	// Get the function hash
-	if err := binary.Read(reader, binary.LittleEndian, &p.FunctionHash); err != nil {
+	// Get the function id
+	if err := binary.Read(reader, binary.LittleEndian, &p.FunctionId); err != nil {
 		return fmt.Errorf("failed to read function hash: %w", err)
 	}
-	p.FunctionName = Functions[p.FunctionHash]
+	p.FunctionName = Functions[p.FunctionId]
 	if p.FunctionName == "" {
-		log.Printf("unknown function hash: 0x%X ", p.FunctionHash)
+		log.Printf("unknown function hash: 0x%X ", p.FunctionId)
 	}
 
 	// Get the field count
@@ -166,20 +127,14 @@ func (p *Packet) Unmarshal() error {
 }
 
 func (p *Packet) Marshal() ([]byte, error) {
-	if p.FunctionName == "" && p.FunctionHash == 0 {
-		return nil, errors.New("function name/hash is empty")
+	if p.FunctionName == "" && p.FunctionId == 0 {
+		return nil, errors.New("function name/id is zero")
 	}
 
 	buf := new(bytes.Buffer)
 	buf.WriteByte(0x00) // Add the first byte
 
-	// Write the function hash
-	if p.FunctionHash == 0 {
-		p.FunctionHash = utils.FNV1_32(p.FunctionName)
-	}
-	if err := binary.Write(buf, binary.LittleEndian, p.FunctionHash); err != nil {
-		return nil, fmt.Errorf("failed to write function hash: %w", err)
-	}
+	// TODO: Write function ID
 
 	// Write the entry count
 	p.EntryCount = uint16(len(p.Entries))

@@ -6,17 +6,14 @@ import (
 	"io"
 	"os"
 	"strings"
-
-	"xiloe.fr/paserver/internal/utils"
 )
 
 type Function struct {
 	Header uint32
-	Hash   uint32
 	Name   string
 }
 
-var Functions = map[uint32]string{}
+var Functions = []string{}
 
 func LoadFunctionsFromFile(filename string) error {
 	file, err := os.Open(filename)
@@ -25,8 +22,10 @@ func LoadFunctionsFromFile(filename string) error {
 	}
 	defer file.Close()
 
-	Functions = map[uint32]string{}
+	Functions = []string{}
 	reader := io.Reader(file)
+
+	index := uint16(0)
 	for {
 		var functionHeader uint32
 		var functionName strings.Builder
@@ -56,11 +55,11 @@ func LoadFunctionsFromFile(filename string) error {
 
 		function := Function{
 			Header: functionHeader,
-			Hash:   utils.FNV1_32(functionName.String()),
 			Name:   functionName.String(),
 		}
 
-		Functions[function.Hash] = function.Name
+		Functions = append(Functions, function.Name)
+		index++
 	}
 
 	return nil
