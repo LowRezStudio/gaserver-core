@@ -10,22 +10,75 @@ import (
 	"golang.org/x/text/encoding/unicode"
 )
 
-func FiletimeToTime(low, high uint32) time.Time {
-	nsec := int64(high)<<32 + int64(low)
-	nsec *= 100
-	days := 369*365 + 89
-	secs := int64(days) * 24 * 60 * 60
-	offset := secs * int64(time.Second)
-	unixNsec := nsec - offset
-	return time.Unix(0, unixNsec)
+// UInt64ToOleDate converts a uint64 to an OLE Automation Date
+func UInt64ToOleDate(u uint64) float64 {
+	// Convert uint64 to time.Time
+	t := time.Unix(0, int64(u))
+
+	// OLE Automation Date epoch is December 30, 1899
+	oleEpoch := time.Date(1899, 12, 30, 0, 0, 0, 0, time.UTC)
+
+	// Calculate the difference in days
+	days := t.Sub(oleEpoch).Hours() / 24
+
+	// Add the fractional part for the time of day
+	fractionalDay := float64(t.Hour())/24.0 +
+		float64(t.Minute())/(24.0*60.0) +
+		float64(t.Second())/(24.0*60.0*60.0) +
+		float64(t.Nanosecond())/(24.0*60.0*60.0*1e9)
+
+	return days + fractionalDay
 }
 
-func TimeToFiletime(t uint64) (low, high uint32) {
-	days := 369*365 + 89
-	secs := uint64(days) * 24 * 60 * 60
-	offset := secs * uint64(time.Second)
-	nsec := t + offset
-	return uint32(nsec / 100), uint32(nsec / 100 >> 32)
+// OleDateToUInt64 converts an OLE Automation Date to a uint64
+func OleDateToUInt64(oleDate float64) uint64 {
+	// OLE Automation Date epoch is December 30, 1899
+	oleEpoch := time.Date(1899, 12, 30, 0, 0, 0, 0, time.UTC)
+
+	// Split the OLE date into days and fractional part
+	days := int64(oleDate)
+	fractionalDay := oleDate - float64(days)
+
+	// Calculate the time from the fractional part
+	nanoseconds := int64(fractionalDay * 24 * 60 * 60 * 1e9)
+
+	// Add the days and fractional part to the epoch
+	t := oleEpoch.Add(time.Duration(days*24*60*60*1e9 + nanoseconds))
+
+	return uint64(t.UnixNano())
+}
+
+// TimeToOleDate converts a time.Time to an OLE Automation Date
+func TimeToOleDate(t time.Time) float64 {
+	// OLE Automation Date epoch is December 30, 1899
+	oleEpoch := time.Date(1899, 12, 30, 0, 0, 0, 0, time.UTC)
+
+	// Calculate the difference in days
+	days := t.Sub(oleEpoch).Hours() / 24
+
+	// Add the fractional part for the time of day
+	fractionalDay := float64(t.Hour())/24.0 +
+		float64(t.Minute())/(24.0*60.0) +
+		float64(t.Second())/(24.0*60.0*60.0) +
+		float64(t.Nanosecond())/(24.0*60.0*60.0*1e9)
+
+	return days + fractionalDay
+}
+
+// OleDateToTime converts an OLE Automation Date to a time.Time
+func OleDateToTime(oleDate float64) time.Time {
+	// OLE Automation Date epoch is December 30, 1899
+	oleEpoch := time.Date(1899, 12, 30, 0, 0, 0, 0, time.UTC)
+
+	// Split the OLE date into days and fractional part
+	days := int64(oleDate)
+	fractionalDay := oleDate - float64(days)
+
+	// Calculate the time from the fractional part
+	nanoseconds := int64(fractionalDay * 24 * 60 * 60 * 1e9)
+
+	// Add the days and fractional part to the epoch
+	return oleEpoch.Add(time.Duration(days*24*60*60*1e9 + nanoseconds))
 }
 
 func UTF16toUTF8(data []byte) (string, error) {
