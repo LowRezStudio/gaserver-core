@@ -417,7 +417,7 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 		entries[field.Name] = &Entry{Type: Word, Value: data}
 		return entries, nil
 
-	case Int:
+	case Int, Dword:
 		var data uint32
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
 			return nil, fmt.Errorf("failed to read entry data: %w", err)
@@ -486,7 +486,7 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 	case Blob:
 		entries[field.Name] = &Entry{Type: Blob}
 
-		var length uint16
+		var length uint32
 		if err := binary.Read(reader, binary.LittleEndian, &length); err != nil {
 			return nil, fmt.Errorf("failed to read blob length: %w", err)
 		}

@@ -15,7 +15,7 @@ const (
 	String = iota
 	Float
 	Int
-	_ // ID / Unknown
+	Dword //_ // ID / Unknown
 	Word
 	Byte
 	DataSet
@@ -32,6 +32,7 @@ var fieldTypeToString = map[FieldType]string{
 	String:    "String",
 	Float:     "Float",
 	Int:       "Int",
+	Dword:     "Dword",
 	Word:      "Word",
 	Byte:      "Byte",
 	DataSet:   "DataSet",
