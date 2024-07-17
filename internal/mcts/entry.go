@@ -8,6 +8,8 @@ import (
 	"fmt"
 	"sort"
 	"unicode/utf8"
+
+	"xiloe.fr/gaserver/internal/utils"
 )
 
 type Row struct {
@@ -24,6 +26,7 @@ type Entry struct {
 	Type    FieldType   `json:"type"`
 	Value   interface{} `json:"value,omitempty"`
 	DataSet RowSet      `json:"dataset,omitempty"`
+	UTF16   bool        `json:"utf16,omitempty"`
 }
 
 type IndexedEntry struct {
@@ -93,8 +96,17 @@ func (e *Entry) ReadString() (string, error) {
 		return "", errors.New("entry value is not a byte array")
 	}
 
-	str := string(byteArray)
-	return str, nil
+	if e.UTF16 {
+		str, err := utils.UTF16toUTF8(byteArray)
+		if err != nil {
+			return "", err
+		}
+		return str, nil
+	} else {
+
+		str := string(byteArray)
+		return str, nil
+	}
 }
 
 // TODO: Date parsing
@@ -209,6 +221,7 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 			strLen = uint16(utf8.RuneCountInString(e.Value.(string)))
 		case []byte:
 			// TODO: Check this
+			// TODO: Add UTF16 support
 			strLen = uint16(len(e.Value.([]byte)) / 2)
 		default:
 			return errors.New("invalid string data type")
@@ -294,11 +307,12 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 	var fieldIndex uint16
 	if err := binary.Read(reader, binary.LittleEndian, &fieldIndex); err != nil {
-		return nil, fmt.Errorf("failed to read field index: %w", err)
+		offset := reader.Size() - int64(reader.Len())
+		return nil, fmt.Errorf("failed to read field index: %w, offset: %d", err, offset)
 	}
 
 	field := FieldIndex[fieldIndex]
-	// fmt.Printf("Parsing field %s of type %s\n", field.Name, field.Type.String())
+	// fmt.Printf("Parsing field %s of type %s at offset %X\n", field.Name, field.Type.String(), reader.Size()-int64(reader.Len()))
 
 	switch field.Type {
 	case String:
@@ -307,6 +321,26 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 			// TODO: Make a function to get the offset
 			offset := reader.Size() - int64(reader.Len())
 			return nil, fmt.Errorf("failed to read string length: %w, offset: %d", err, offset)
+		}
+
+		// This should only be a thing on lang/assembly files
+		isUTF16 := (length & 0x8000) != 0
+		if isUTF16 {
+			length &= 0x0FFF
+
+			if length == 0 {
+				entries[field.Name] = &Entry{Type: String, Value: ""}
+				return entries, nil
+			}
+
+			str := make([]byte, length*2)
+			if err := binary.Read(reader, binary.LittleEndian, &str); err != nil {
+				offset := reader.Size() - int64(reader.Len())
+				return nil, fmt.Errorf("failed to read UTF16 string data: %w, offset: %d", err, offset)
+			}
+
+			entries[field.Name] = &Entry{Type: String, Value: str, UTF16: true}
+			return entries, nil
 		}
 
 		if length == 0 {
@@ -318,7 +352,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 		str := make([]byte, length)
 		if err := binary.Read(reader, binary.LittleEndian, &str); err != nil {
-			return nil, fmt.Errorf("failed to read string data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read string data: %w, offset: %d", err, offset)
 		}
 
 		entries[field.Name] = &Entry{Type: String, Value: str}
@@ -327,7 +362,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 	case Byte:
 		var data uint8
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
-			return nil, fmt.Errorf("failed to read entry data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read entry data: %w, offset: %d", err, offset)
 		}
 		entries[field.Name] = &Entry{Type: Byte, Value: data}
 		return entries, nil
@@ -335,7 +371,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 	case Word:
 		var data uint16
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
-			return nil, fmt.Errorf("failed to read entry data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read entry data: %w, offset: %d", err, offset)
 		}
 		entries[field.Name] = &Entry{Type: Word, Value: data}
 		return entries, nil
@@ -345,7 +382,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 		var data uint32
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
-			return nil, fmt.Errorf("failed to read entry data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read entry data: %w, offset: %d", err, offset)
 		}
 		entries[field.Name] = &Entry{Type: fieldType, Value: data}
 		return entries, nil
@@ -355,7 +393,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 		var data uint64
 		if err := binary.Read(reader, binary.LittleEndian, &data); err != nil {
-			return nil, fmt.Errorf("failed to read entry data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read entry data: %w, offset: %d", err, offset)
 		}
 		entries[field.Name] = &Entry{Type: fieldType, Value: data}
 		return entries, nil
@@ -365,14 +404,16 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 		var rowCount uint16
 		if err := binary.Read(reader, binary.LittleEndian, &rowCount); err != nil {
-			return nil, fmt.Errorf("failed to read row count: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read row count: %w, offset: %d", err, offset)
 		}
 
 		rows := []Row{}
 		for len(rows) < int(rowCount) {
 			var entryCount uint16
 			if err := binary.Read(reader, binary.LittleEndian, &entryCount); err != nil {
-				return nil, fmt.Errorf("failed to read entry count: %w", err)
+				offset := reader.Size() - int64(reader.Len())
+				return nil, fmt.Errorf("failed to read entry count: %w, offset: %d", err, offset)
 			}
 
 			rowEntries := make(map[string]*Entry)
@@ -409,7 +450,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 			return nil, errors.New("invalid data type")
 		}
 		if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
-			return nil, fmt.Errorf("failed to read guid data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read guid data: %w, offset: %d", err, offset)
 		}
 		return entries, nil
 
@@ -418,7 +460,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 
 		var length uint32
 		if err := binary.Read(reader, binary.LittleEndian, &length); err != nil {
-			return nil, fmt.Errorf("failed to read blob length: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read blob length: %w, offset: %d", err, offset)
 		}
 
 		if length == 0 {
@@ -431,7 +474,8 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 			return nil, errors.New("invalid data type")
 		}
 		if err := binary.Read(reader, binary.LittleEndian, &dataBytes); err != nil {
-			return nil, fmt.Errorf("failed to read blob data: %w", err)
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read blob data: %w, offset: %d", err, offset)
 		}
 		return entries, nil
 

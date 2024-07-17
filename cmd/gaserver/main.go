@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"encoding/binary"
+	"encoding/json"
 	"flag"
 	"log"
 	"net"
@@ -183,24 +184,6 @@ func main() {
 	flag_host := flag.String("host", "127.0.0.1:9000", "Server TCP address")
 	flag.Parse()
 
-	log.Println("Starting server with flags:")
-	log.Println("Host:", *flag_host)
-	log.Println("Fields:", *flag_fields)
-	log.Println("Functions:", *flag_functions)
-
-	if *flag_dump {
-		if *flag_input == "" {
-			log.Fatal("No package file specified")
-		}
-
-		log.Printf("Dumping package: %s\n", *flag_input)
-		log.Printf("Encrypted: %t\n", *flag_encrypted)
-		log.Printf("Fields: %s\n", *flag_fields)
-		log.Printf("Functions: %s\n", *flag_functions)
-
-		os.Exit(0)
-	}
-
 	err := mcts.LoadFieldsFromFile(*flag_fields)
 	if err != nil {
 		panic(err)
@@ -210,6 +193,59 @@ func main() {
 		panic(err)
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
+
+	if *flag_dump {
+		if *flag_input == "" {
+			log.Fatal("No package file specified")
+		}
+
+		log.Println("Dump flags:")
+		log.Printf("Package   : %s\n", *flag_input)
+		log.Printf("Encrypted : %t\n", *flag_encrypted)
+		log.Printf("Fields    : %s\n", *flag_fields)
+		log.Printf("Functions : %s\n", *flag_functions)
+
+		if *flag_encrypted {
+			log.Println("Encrypted packages are not supported yet")
+			os.Exit(1)
+		}
+
+		// Read the file as a byte array
+		data, err := os.ReadFile(*flag_input)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		// Create a new packet
+		packet := &mcts.Packet{
+			Data: data,
+		}
+
+		// Unmarshal the packet
+		err = packet.Unmarshal()
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		// Dump the json data
+		jsonData, err := json.MarshalIndent(packet, "", "  ")
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		err = os.WriteFile(*flag_input+".json", jsonData, 0644)
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		os.Exit(0)
+	}
+
+	// Flags
+	log.Println("Server flags:")
+	log.Printf("Host      : %s\n", *flag_host)
+	log.Printf("Fields    : %s\n", *flag_fields)
+	log.Printf("Functions : %s\n", *flag_functions)
 
 	// testPacket := &mcts.Packet{
 	// 	Data: []byte{0x34, 0x00, 0x04, 0x00, 0xC5, 0x03, 0x0A, 0x00, 0x78, 0x69, 0x6C, 0x6F,
