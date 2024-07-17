@@ -3,7 +3,6 @@ package main
 import (
 	"bufio"
 	"encoding/binary"
-	"encoding/json"
 	"log"
 	"net"
 	"sync"
@@ -182,23 +181,23 @@ func main() {
 	}
 	log.Printf("Loaded %d fields and %d functions\n", len(mcts.Fields), len(mcts.Functions))
 
-	testPacket := &mcts.Packet{
-		Data: []byte{0x34, 0x00, 0x04, 0x00, 0xC5, 0x03, 0x0A, 0x00, 0x78, 0x69, 0x6C, 0x6F,
-			0x65, 0x78, 0x69, 0x6C, 0x6F, 0x65, 0x0C, 0x01, 0x00, 0x00, 0x80, 0x01,
-			0x00, 0x00, 0x36, 0x01, 0x00, 0x00},
-	}
-
-	err = testPacket.Unmarshal()
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	jsonData, err := json.Marshal(testPacket)
-	if err != nil {
-		log.Fatal(err)
-	}
-
-	log.Println(string(jsonData))
+	// testPacket := &mcts.Packet{
+	// 	Data: []byte{0x34, 0x00, 0x04, 0x00, 0xC5, 0x03, 0x0A, 0x00, 0x78, 0x69, 0x6C, 0x6F,
+	// 		0x65, 0x78, 0x69, 0x6C, 0x6F, 0x65, 0x0C, 0x01, 0x00, 0x00, 0x80, 0x01,
+	// 		0x00, 0x00, 0x36, 0x01, 0x00, 0x00},
+	// }
+	//
+	// err = testPacket.Unmarshal()
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	//
+	// jsonData, err := json.Marshal(testPacket)
+	// if err != nil {
+	// 	log.Fatal(err)
+	// }
+	//
+	// log.Println(string(jsonData))
 
 	GServer = NewServer("127.0.0.1:9000")
 	err = GServer.start()

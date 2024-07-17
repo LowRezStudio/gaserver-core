@@ -2,7 +2,7 @@
 
 - [x] Use function IDs instead of FNV hashes
 - [x] Rewrite parser to not use field headers
-- [ ] Figure out big packets send
+- [x] Figure out big packets send
 - [ ] Figure out big packets reveive
 - [ ] Fix FieldType 3
 - [x] Rewrite the Marshaller

@@ -8,7 +8,6 @@ import (
 	"log"
 	"net"
 	"sort"
-	"time"
 )
 
 type Packet struct {
@@ -21,30 +20,41 @@ type Packet struct {
 }
 
 func (p *Packet) Send(conn net.Conn) error {
-	conn.(*net.TCPConn).SetNoDelay(true)
-
 	// TODO: Might be wrong if a packet is exactly 0x562 bytes
+	// TODO: check edge case
 	if p.Size >= 0x562 {
-		packetHeader := []byte{0x00, 0x00}
-		data := append(packetHeader, p.Data[:0x562]...)
-
-		if _, err := conn.Write(data); err != nil {
-			return fmt.Errorf("failed to send packet: %w", err)
-		}
-
-		p.Size -= 0x562
-		p.Data = p.Data[0x562:]
-		for p.Size > 0 {
-			time.Sleep(100 * time.Millisecond)
-
-			bytesToSend := min(p.Size, 0x564)
-			data := p.Data[:bytesToSend]
+		for p.Size >= 0x562 {
+			packetHeader := []byte{0x00, 0x00}
+			bytesToSend := min(p.Size, 0x562)
+			data := append(packetHeader, p.Data[:bytesToSend]...)
 
 			if _, err := conn.Write(data); err != nil {
 				return fmt.Errorf("failed to send packet: %w", err)
 			}
+
 			p.Size -= bytesToSend
 			p.Data = p.Data[bytesToSend:]
+
+			bytesToSend = min(p.Size, 0x4E)
+			if _, err := conn.Write(p.Data[:bytesToSend]); err != nil {
+				return fmt.Errorf("failed to send packet: %w", err)
+			}
+
+			p.Size -= bytesToSend
+			p.Data = p.Data[bytesToSend:]
+		}
+
+		// TODO: check edge case
+		if p.Size == 0 {
+			return nil
+		}
+
+		packetSize := make([]byte, 2)
+		binary.LittleEndian.PutUint16(packetSize, uint16(p.Size))
+		packetHeader := []byte{packetSize[0], packetSize[1]}
+		p.Data = append(packetHeader, p.Data...)
+		if _, err := conn.Write(p.Data); err != nil {
+			return fmt.Errorf("failed to send packet: %w", err)
 		}
 
 		return nil
