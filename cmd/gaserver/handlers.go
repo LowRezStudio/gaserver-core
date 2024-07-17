@@ -102,7 +102,7 @@ func handleCharacterList(p *mcts.Packet, c *Client) error {
 								},
 								"MAP_NAME": {
 									Type:  mcts.String,
-									Value: "Xiloe map",
+									Value: "GAServer",
 								},
 								"PROFILE_ID": {
 									Type:  mcts.Dword,
@@ -111,6 +111,70 @@ func handleCharacterList(p *mcts.Packet, c *Client) error {
 								"SKILL_GROUP_SET_ID": {
 									Type:  mcts.Dword,
 									Value: 17,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"CHARACTER_ID": {
+									Type:  mcts.Dword,
+									Value: 1000003,
+								},
+								"GENDER_TYPE_VALUE_ID": {
+									Type:  mcts.Dword,
+									Value: 849,
+								},
+								"HAIR_ASM_ID": {
+									Type:  mcts.Dword,
+									Value: 1975,
+								},
+								"HEAD_ASM_ID": {
+									Type:  mcts.Dword,
+									Value: 1593,
+								},
+								"MAP_NAME": {
+									Type:  mcts.String,
+									Value: "GAServer",
+								},
+								"PROFILE_ID": {
+									Type:  mcts.Dword,
+									Value: 681,
+								},
+								"SKILL_GROUP_SET_ID": {
+									Type:  mcts.Dword,
+									Value: 17,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"CHARACTER_ID": {
+									Type:  mcts.Dword,
+									Value: 1000002,
+								},
+								"GENDER_TYPE_VALUE_ID": {
+									Type:  mcts.Dword,
+									Value: 853,
+								},
+								"HAIR_ASM_ID": {
+									Type:  mcts.Dword,
+									Value: 1975,
+								},
+								"HEAD_ASM_ID": {
+									Type:  mcts.Dword,
+									Value: 1580,
+								},
+								"MAP_NAME": {
+									Type:  mcts.String,
+									Value: "GAServer 123 123 123",
+								},
+								"PROFILE_ID": {
+									Type:  mcts.Dword,
+									Value: 567,
+								},
+								"SKILL_GROUP_SET_ID": {
+									Type:  mcts.Dword,
+									Value: 11,
 								},
 							},
 						},
@@ -204,8 +268,6 @@ func handleLoginResponse(p *mcts.Packet, c *Client) error {
 	if err != nil {
 		return err
 	}
-
-	fmt.Println("Login response size:", len(data))
 
 	packet.Data = data
 	err = packet.Send(c.conn)

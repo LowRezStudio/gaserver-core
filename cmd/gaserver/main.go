@@ -3,8 +3,10 @@ package main
 import (
 	"bufio"
 	"encoding/binary"
+	"flag"
 	"log"
 	"net"
+	"os"
 	"sync"
 
 	"xiloe.fr/gaserver/internal/mcts"
@@ -171,11 +173,39 @@ func (c *Client) processPacket() {
 }
 
 func main() {
-	err := mcts.LoadFieldsFromFile("./data/fields.dat")
+	// Process dump mode flags
+	flag_dump := flag.Bool("D", false, "Dump a CPackage")
+	flag_input := flag.String("i", "", "Path to input package file")
+	flag_encrypted := flag.Bool("e", false, "Is encrypted")
+	flag_fields := flag.String("fields", "./data/fields.dat", "Path to fields.dat")
+	flag_functions := flag.String("functions", "./data/functions.dat", "Path to functions.dat")
+	// Server mode flags
+	flag_host := flag.String("host", "127.0.0.1:9000", "Server TCP address")
+	flag.Parse()
+
+	log.Println("Starting server with flags:")
+	log.Println("Host:", *flag_host)
+	log.Println("Fields:", *flag_fields)
+	log.Println("Functions:", *flag_functions)
+
+	if *flag_dump {
+		if *flag_input == "" {
+			log.Fatal("No package file specified")
+		}
+
+		log.Printf("Dumping package: %s\n", *flag_input)
+		log.Printf("Encrypted: %t\n", *flag_encrypted)
+		log.Printf("Fields: %s\n", *flag_fields)
+		log.Printf("Functions: %s\n", *flag_functions)
+
+		os.Exit(0)
+	}
+
+	err := mcts.LoadFieldsFromFile(*flag_fields)
 	if err != nil {
 		panic(err)
 	}
-	err = mcts.LoadFunctionsFromFile("./data/functions.dat")
+	err = mcts.LoadFunctionsFromFile(*flag_functions)
 	if err != nil {
 		panic(err)
 	}
@@ -199,7 +229,7 @@ func main() {
 	//
 	// log.Println(string(jsonData))
 
-	GServer = NewServer("127.0.0.1:9000")
+	GServer = NewServer(*flag_host)
 	err = GServer.start()
 	if err != nil {
 		log.Fatal("Error starting server:", err)
