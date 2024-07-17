@@ -5,7 +5,7 @@
 - [ ] Figure out big packets send
 - [ ] Figure out big packets reveive
 - [ ] Fix FieldType 3
-- [ ] Rewrite the Marshaller
-- [ ] Figure out receiving packets
-- [ ] Figure out sending packets
+- [x] Rewrite the Marshaller
+- [x] Figure out receiving packets
+- [x] Figure out sending packets
 - [ ] Keep an eye on the DataSet length (paladins bs?)

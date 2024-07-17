@@ -8,6 +8,7 @@ import (
 	"log"
 	"net"
 	"sort"
+	"time"
 )
 
 type Packet struct {
@@ -20,58 +21,34 @@ type Packet struct {
 }
 
 func (p *Packet) Send(conn net.Conn) error {
-	// TODO: check this
-	/*	if p.Size >= 0x7FE {
-		totalBytesSent := 0
-		buf := bytes.NewBuffer(make([]byte, 0, 0x5B4))
+	conn.(*net.TCPConn).SetNoDelay(true)
+
+	// TODO: Might be wrong if a packet is exactly 0x562 bytes
+	if p.Size >= 0x562 {
+		packetHeader := []byte{0x00, 0x00}
+		data := append(packetHeader, p.Data[:0x562]...)
+
+		if _, err := conn.Write(data); err != nil {
+			return fmt.Errorf("failed to send packet: %w", err)
+		}
+
+		p.Size -= 0x562
+		p.Data = p.Data[0x562:]
 		for p.Size > 0 {
-			buf.Reset()
+			time.Sleep(100 * time.Millisecond)
 
-			for buf.Available() > 0 && p.Size > 0 {
-				var chunkSize int
-				if totalBytesSent%0x7FE == 0 {
-					packetHeader := []byte{0x00, 0x00}
+			bytesToSend := min(p.Size, 0x564)
+			data := p.Data[:bytesToSend]
 
-					if p.Size >= 0x7FE {
-						chunkSize = buf.Available()
-					} else {
-						chunkSize = min(int(p.Size), buf.Available())
-						packetSize := make([]byte, 2)
-						binary.LittleEndian.PutUint16(packetSize, uint16(p.Size))
-						packetHeader = []byte{packetSize[0], packetSize[1]}
-					}
-
-					buf.Write(packetHeader)
-
-				} else {
-					remainder := totalBytesSent % 0x7FE
-					chunkSize = 0x7FE - remainder
-					chunkSize = min(int(chunkSize), int(buf.Available()))
-					if p.Size < 0x7FE {
-						chunkSize = min(int(p.Size), chunkSize)
-					}
-				}
-
-				buf.Write(p.Data[:chunkSize])
-				p.Data = p.Data[chunkSize:]
-				p.Size -= uint16(chunkSize)
-
-				if totalBytesSent%0x7FE == 0 {
-					chunkSize += 4
-					totalBytesSent += chunkSize - 4
-				} else {
-					totalBytesSent += chunkSize
-				}
-			}
-
-			if _, err := conn.Write(buf.Bytes()); err != nil {
+			if _, err := conn.Write(data); err != nil {
 				return fmt.Errorf("failed to send packet: %w", err)
 			}
-			//fmt.Println("Sent packet:", len(buf.Bytes()))
+			p.Size -= bytesToSend
+			p.Data = p.Data[bytesToSend:]
 		}
 
 		return nil
-	}*/
+	}
 
 	// Smaller packets handling
 	packetSize := make([]byte, 2)
@@ -88,7 +65,7 @@ func (p *Packet) Send(conn net.Conn) error {
 }
 
 func (p *Packet) Unmarshal() error {
-	if len(p.Data) < 6 {
+	if len(p.Data) < 4 {
 		log.Printf("packet data is too short: %d, data: 0x%X", len(p.Data), p.Data)
 		return errors.New("packet data is too short")
 	}
@@ -138,7 +115,7 @@ func (p *Packet) Marshal() ([]byte, error) {
 
 	// Write the function ID
 	if err := binary.Write(buf, binary.LittleEndian, p.FunctionId); err != nil {
-		return nil, fmt.Errorf("failed to write entry count: %w", err)
+		return nil, fmt.Errorf("failed to write function id: %w", err)
 	}
 
 	// Write the entry count

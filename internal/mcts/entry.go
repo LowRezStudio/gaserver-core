@@ -127,45 +127,80 @@ func (e *Entry) ReadGuid() (string, error) {
 func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 	// Write the field index
 	if err := binary.Write(buf, binary.LittleEndian, Fields[key].Index); err != nil {
-		return fmt.Errorf("failed to write guid field index: %w", err)
+		return fmt.Errorf("failed to write field index: %w", err)
+	}
+
+	// this is kinda goofy
+	switch e.Value.(type) {
+	case int:
+		e.Value = uint64(e.Value.(int))
+	case int8:
+		e.Value = uint64(e.Value.(int8))
+	case int16:
+		e.Value = uint64(e.Value.(int16))
+	case int32:
+		e.Value = uint64(e.Value.(int32))
+	case int64:
+		e.Value = uint64(e.Value.(int64))
+	case uint:
+		e.Value = uint64(e.Value.(uint))
+	case uint8:
+		e.Value = uint64(e.Value.(uint8))
+	case uint16:
+		e.Value = uint64(e.Value.(uint16))
+	case uint32:
+		e.Value = uint64(e.Value.(uint32))
+	case uint64:
+		e.Value = uint64(e.Value.(uint64))
+	case float32:
+		e.Value = float32(e.Value.(float32))
+	case float64:
+		e.Value = float64(e.Value.(float64))
 	}
 
 	switch e.Type {
 	// TODO: prettier maybe?
 	case Byte:
-		if err := binary.Write(buf, binary.LittleEndian, e.Value.(uint8)); err != nil {
+		if err := binary.Write(buf, binary.LittleEndian, uint8(e.Value.(uint64))); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case Word:
-		if err := binary.Write(buf, binary.LittleEndian, e.Value.(uint16)); err != nil {
+		if err := binary.Write(buf, binary.LittleEndian, uint16(e.Value.(uint64))); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case Int, Dword:
-		if err := binary.Write(buf, binary.LittleEndian, e.Value.(uint32)); err != nil {
+		if err := binary.Write(buf, binary.LittleEndian, uint32(e.Value.(uint64))); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case Qword, Float:
 		if err := binary.Write(buf, binary.LittleEndian, e.Value.(uint64)); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case DateTime:
 		// TODO: DateTime
 		if err := binary.Write(buf, binary.LittleEndian, uint64(0)); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case Guid:
-		if err := binary.Write(buf, binary.LittleEndian, e.Value); err != nil {
+		if err := binary.Write(buf, binary.LittleEndian, e.Value.([]byte)); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case Blob:
 		// Write the size
 		if err := binary.Write(buf, binary.LittleEndian, uint32(len(e.Value.([]byte)))); err != nil {
 			return fmt.Errorf("failed to write blob length: %w", err)
 		}
 		// Write the data
-		if err := binary.Write(buf, binary.LittleEndian, e.Value); err != nil {
+		if err := binary.Write(buf, binary.LittleEndian, e.Value.([]byte)); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
+		return nil
 	case String:
 		var strLen uint16
 
@@ -246,9 +281,10 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 		}
 		return nil
 	}
-	if err := binary.Write(buf, binary.LittleEndian, e.Value); err != nil {
-		return fmt.Errorf("failed to write entry data: %w", err)
-	}
+
+	// if err := binary.Write(buf, binary.LittleEndian, e.Value); err != nil {
+	// 	return fmt.Errorf("failed to write entry data: %w", err)
+	// }
 
 	return nil
 }
@@ -262,13 +298,15 @@ func UnmarshalEntry(reader *bytes.Reader) (map[string]*Entry, error) {
 	}
 
 	field := FieldIndex[fieldIndex]
-	// log.Printf("Parsing field %s of type %s\n", field.Name, field.Type.String())
+	// fmt.Printf("Parsing field %s of type %s\n", field.Name, field.Type.String())
 
 	switch field.Type {
 	case String:
 		var length uint16
 		if err := binary.Read(reader, binary.LittleEndian, &length); err != nil {
-			return nil, fmt.Errorf("failed to read string length: %w", err)
+			// TODO: Make a function to get the offset
+			offset := reader.Size() - int64(reader.Len())
+			return nil, fmt.Errorf("failed to read string length: %w, offset: %d", err, offset)
 		}
 
 		if length == 0 {
