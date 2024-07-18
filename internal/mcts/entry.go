@@ -187,6 +187,7 @@ func (e *Entry) Marshal(key string, buf *bytes.Buffer) error {
 			return fmt.Errorf("failed to write entry data: %w", err)
 		}
 		return nil
+		// TODO: Support floats
 	case Qword, Float:
 		if err := binary.Write(buf, binary.LittleEndian, e.Value.(uint64)); err != nil {
 			return fmt.Errorf("failed to write entry data: %w", err)

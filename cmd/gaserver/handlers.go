@@ -7,9 +7,10 @@ import (
 )
 
 var PacketHandlers = map[string]func(*mcts.Packet, *Client) error{
-	"RELAY_LOG":          handleRelayLog,
-	"GSC_USER_LOGIN":     handleLogin,
-	"GSC_CHARACTER_LIST": handleCharacterList,
+	"RELAY_LOG":            handleRelayLog,
+	"GSC_USER_LOGIN":       handleLogin,
+	"GSC_CHARACTER_LIST":   handleCharacterList,
+	"GSC_SELECT_CHARACTER": handleSelectCharacter,
 }
 
 func handleRelayLog(p *mcts.Packet, c *Client) error {
@@ -67,6 +68,177 @@ func handleLogin(p *mcts.Packet, c *Client) error {
 	return nil
 }
 
+func handleSelectCharacter(p *mcts.Packet, c *Client) error {
+	// Ignore packet for now
+	_ = p
+
+	packet := &mcts.Packet{
+		FunctionName: "GSC_SELECT_CHARACTER",
+		Entries: map[string]*mcts.Entry{
+			"AGENCY_ID": {
+				Type:  mcts.Dword,
+				Value: 10000,
+			},
+			"AGENCY_NAME": {
+				Type:  mcts.String,
+				Value: "GASA",
+			},
+			"ALLIANCE_ID": {
+				Type:  mcts.Dword,
+				Value: 10000,
+			},
+			"CHARACTER_ID": {
+				Type:  mcts.Dword,
+				Value: 1000000,
+			},
+			"CHAT_NET_ADDR": {
+				Type:  mcts.Qword,
+				Value: 5585191874888663000,
+			},
+			"CLASS_MSG_ID": {
+				Type:  mcts.Dword,
+				Value: 22976,
+			},
+			"HOME_MAP_GAME_ID": {
+				Type:  mcts.Dword,
+				Value: 1390,
+			},
+			"LEVEL": {
+				Type:  mcts.Dword,
+				Value: 999,
+			},
+			"MAP_NAME_MSG_ID": {
+				Type:  mcts.Dword,
+				Value: 0,
+			},
+			"OFFLINE_FLAG": {
+				Type:  mcts.Byte,
+				Value: 0,
+			},
+			"PLAYER_NAME": {
+				Type:  mcts.String,
+				Value: "GAServer Player",
+			},
+			"PROFILE_ID": {
+				Type:  mcts.Dword,
+				Value: 597,
+			},
+			"SKILL_RATING": {
+				Type:  mcts.Dword, // TODO: This is a float, but we don't support them yet
+				Value: 0,
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		return err
+	}
+
+	packet.Data = data
+	err = packet.Send(c.conn)
+	if err != nil {
+		return err
+	}
+
+	// Send player to the server
+	handleGoPlay(c, p)
+
+	return nil
+}
+
+func handleGoPlay(c *Client, p *mcts.Packet) error {
+	// Ignore packet for now
+	_ = p
+
+	packet := &mcts.Packet{
+		FunctionName: "GSC_GO_PLAY",
+		Entries: map[string]*mcts.Entry{
+			"CHARACTER_ID": {
+				Type:  mcts.Dword,
+				Value: 1000000,
+			},
+			"DESC_MSG_ID": {
+				Type:  mcts.Dword,
+				Value: 0,
+			},
+			"ENTRY_BACKGROUND_IMAGE_RES_ID": {
+				Type:  mcts.Dword,
+				Value: 6848,
+			},
+			"FRIENDLY_NAME_MSG_ID": {
+				Type:  mcts.Dword,
+				Value: 51918,
+			},
+			"HOST_NET_ADDR": {
+				Type:  mcts.Qword,
+				Value: 5585191876583162000,
+			},
+			"MAP_FILENAME": {
+				Type:  mcts.String,
+				Value: "SD_Zone_P.ut3",
+			},
+			"MAP_GAME_ID": {
+				Type:  mcts.Dword,
+				Value: 1390,
+			},
+			"MAP_INSTANCE_ID": {
+				Type:  mcts.Dword,
+				Value: 21916154,
+			},
+			"MAP_TYPE": {
+				Type:  mcts.Dword,
+				Value: 1362,
+			},
+			"MAX_PLAYERS_PER_TEAM": {
+				Type:  mcts.Dword,
+				Value: 10,
+			},
+			"NAME_MSG_ID": {
+				Type:  mcts.Dword,
+				Value: 51918,
+			},
+			"NON_COMBAT": {
+				Type:  mcts.Byte,
+				Value: 0,
+			},
+			"PARAMETERS": {
+				Type:  mcts.String,
+				Value: "",
+			},
+			"PLAYER_CAP_HARD": {
+				Type:  mcts.Dword,
+				Value: 25,
+			},
+			"PLAYER_CAP_SOFT": {
+				Type:  mcts.Dword,
+				Value: 20,
+			},
+			"PLAYER_COUNT": {
+				Type:  mcts.Dword,
+				Value: 3,
+			},
+			"SEQUENCE_NUMBER": {
+				Type:  mcts.Dword,
+				Value: 1,
+			},
+		},
+	}
+
+	data, err := packet.Marshal()
+	if err != nil {
+		return err
+	}
+
+	packet.Data = data
+	err = packet.Send(c.conn)
+	if err != nil {
+		return err
+	}
+
+	return nil
+}
+
 func handleCharacterList(p *mcts.Packet, c *Client) error {
 	// Ignore packet for now
 	_ = p
@@ -106,7 +278,39 @@ func handleCharacterList(p *mcts.Packet, c *Client) error {
 								},
 								"PROFILE_ID": {
 									Type:  mcts.Dword,
-									Value: 681,
+									Value: 1318,
+								},
+								"SKILL_GROUP_SET_ID": {
+									Type:  mcts.Dword,
+									Value: 17,
+								},
+							},
+						},
+						{
+							Entries: map[string]*mcts.Entry{
+								"CHARACTER_ID": {
+									Type:  mcts.Dword,
+									Value: 1000000,
+								},
+								"GENDER_TYPE_VALUE_ID": {
+									Type:  mcts.Dword,
+									Value: 852,
+								},
+								"HAIR_ASM_ID": {
+									Type:  mcts.Dword,
+									Value: 1975,
+								},
+								"HEAD_ASM_ID": {
+									Type:  mcts.Dword,
+									Value: 1593,
+								},
+								"MAP_NAME": {
+									Type:  mcts.String,
+									Value: "GAServer",
+								},
+								"PROFILE_ID": {
+									Type:  mcts.Dword,
+									Value: 1326,
 								},
 								"SKILL_GROUP_SET_ID": {
 									Type:  mcts.Dword,
